@@ -14,12 +14,13 @@ export const hero = {
   eyebrow: 'People Chief Economist Office',
   title: 'How much will improving learning increase earnings & GDP?',
   lede:
-    'The Human Capital Index Plus (HCI+) quantifies by how much GDP per capita ' +
-    'will increase if human capital increases. For modest changes, a 10-point ' +
-    'increase in the HCI+ maps onto an increase in future earnings of about 10 ' +
-    'percent and, in the long term, a similar increase in GDP per capita. But ' +
-    'the gains take time to arrive. This page shows the pace of improvement for ' +
-    'any country with HCI+ data.'
+    'Many countries have learning outcomes that lag behind comparable countries. ' +
+    'These learning deficits imply significant losses in future income. The Human ' +
+    'Capital Index Plus (HCI+) quantifies by how much GDP per capita will increase ' +
+    'if human capital increases. For modest changes, a 10-point increase in the ' +
+    'HCI+ maps onto an increase in future earnings of about 10 percent. Using the ' +
+    'HCI+, this page shows how improvements in learning outcomes translate into ' +
+    'higher wages and GDP per capita.'
 };
 
 export function heroFinding(ctx) {
