@@ -87,7 +87,7 @@
         <div class="frame" bind:this={gainsFrame}>
           <GainsChart
             rows={ctx.pace.results}
-            visible={['entrant_wage_gain', 'gdp_capital']}
+            visible={['entrant_wage_gain', 'workforce_gain', 'gdp_capital']}
             labels={{ gdp_capital: 'GDP per capita' }}
             longRun={ctx.pace.long_run_gain}
           />
