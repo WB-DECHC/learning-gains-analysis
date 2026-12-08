@@ -194,7 +194,7 @@ export const methodology = {
     ],
     [
       'GDP per capita',
-      'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−β</sup>(1 + <em>w</em>)<sup>β</sup>, where <em>w</em> is the workforce earnings gain, β the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, a share of GDP that converges from its recent level toward 22 percent, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
+      'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−α</sup>(1 + <em>w</em>)<sup>α</sup>, where <em>w</em> is the workforce earnings gain, α the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, a share of GDP that converges from its recent level toward 22 percent, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
       'The long-run gain is the level GDP per capita approaches once every worker has been educated under the path and capital has adjusted; it arrives only in the next century.'
     ],
     [

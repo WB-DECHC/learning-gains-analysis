@@ -1,21 +1,20 @@
 <script>
+  import { fade } from 'svelte/transition';
   import Scroller from '../Scroller.svelte';
   import ChapterHead from './ChapterHead.svelte';
   import PaceToggle from '../PaceToggle.svelte';
   import GainsChart from '../charts/GainsChart.svelte';
+  import PyramidChart from '../charts/PyramidChart.svelte';
   import { story4 } from '../copy.js';
 
-  let { ctx, pace = $bindable() } = $props();
+  let { country, ctx, pace = $bindable() } = $props();
   let step = $state(0);
   let text = $derived(story4(ctx));
 
-  let visible = $derived(step >= 2 ? ['entrant_wage_gain', 'treated_share'] : ['entrant_wage_gain']);
+  // Steps 1-2: wages of new workers. Steps 3-4: workers by age, with the
+  // cohorts educated under the path coloured.
   let markers = $derived(
-    step === 1
-      ? [{ key: 'entrant_wage_gain', year: 2050 }, { key: 'entrant_wage_gain', year: 2060 }]
-      : step >= 3
-        ? [{ key: 'treated_share', year: 2050 }]
-        : []
+    step === 1 ? [{ key: 'entrant_wage_gain', year: 2050 }, { key: 'entrant_wage_gain', year: 2060 }] : []
   );
 </script>
 
@@ -24,19 +23,34 @@
 </ChapterHead>
 <Scroller steps={text.steps} bind:step>
   {#snippet graphic()}
-    <GainsChart
-      rows={ctx.pace.results}
-      {visible}
-      faded={step >= 3 ? ['entrant_wage_gain'] : []}
-      yLabel={step >= 2 ? 'Wage increase, or share of workers aged 20-64' : undefined}
-      {markers}
-      firstWork={step === 0 ? 2031 : null}
-    />
+    {#if step < 2}
+      <div class="layer" transition:fade={{ duration: 300 }}>
+        <GainsChart
+          rows={ctx.pace.results}
+          visible={['entrant_wage_gain']}
+          {markers}
+          firstWork={step === 0 ? 2031 : null}
+        />
+      </div>
+    {:else}
+      <div class="layer" transition:fade={{ duration: 300 }}>
+        <PyramidChart
+          population={country.population}
+          results={ctx.pace.results}
+          year={step === 2 ? 2040 : 2050}
+          showGain={step >= 3}
+        />
+      </div>
+    {/if}
   {/snippet}
 </Scroller>
 
 <style>
   .control {
     margin-top: 1.6rem;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
   }
 </style>

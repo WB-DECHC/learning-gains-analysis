@@ -71,7 +71,7 @@
       <Hero countries={core.countries} {ctx} bind:iso {goTo} />
       <Story2 {core} {ctx} />
       <Story3 {country} {ctx} />
-      <Story4 {ctx} bind:pace />
+      <Story4 {country} {ctx} bind:pace />
       <Story5 {ctx} />
       <Closing {goTo} />
     {:else if tab === 'explore'}

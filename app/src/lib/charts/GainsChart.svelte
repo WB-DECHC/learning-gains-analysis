@@ -14,7 +14,6 @@
   let {
     rows,
     visible = ['entrant_wage_gain', 'gdp_no_capital', 'gdp_capital'],
-    faded = [],
     markers = [],
     longRun = null,
     firstWork = null,
@@ -32,7 +31,7 @@
     Math.max(
       0.05,
       longRun ?? 0,
-      ...visible.filter((k) => !faded.includes(k)).flatMap((k) => rows.map((r) => r[k]))
+      ...visible.flatMap((k) => rows.map((r) => r[k]))
     ) * 1.08
   );
   const yMax = new Tween(0.4, { duration: 700, easing: cubicOut });
@@ -98,7 +97,6 @@
           stroke={SERIES[key].color}
           stroke-width="3.5"
           stroke-dasharray={SERIES[key].dash}
-          stroke-opacity={faded.includes(key) ? 0.25 : 1}
           stroke-linecap="round"
           class="series"
         />
@@ -111,7 +109,6 @@
           x={iw + 10}
           y={l.y}
           fill={l.color}
-          fill-opacity={faded.includes(l.key) ? 0.35 : 1}
         >
           {#each l.label.split(', ') as part, i}
             <tspan x={iw + 10} dy={i === 0 ? '-0.2em' : '1.15em'}>{part}{i === 0 && l.label.includes(', ') ? ',' : ''}</tspan>
@@ -132,9 +129,6 @@
 </div>
 
 <style>
-  .series {
-    transition: stroke-opacity 0.4s;
-  }
   .ref {
     stroke: var(--grey);
     stroke-width: 1.5;

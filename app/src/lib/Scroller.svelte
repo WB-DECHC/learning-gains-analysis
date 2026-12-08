@@ -62,6 +62,7 @@
   }
   /* Landscape chart, centred in the sticky area. */
   .frame {
+    position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     max-height: 100%;
