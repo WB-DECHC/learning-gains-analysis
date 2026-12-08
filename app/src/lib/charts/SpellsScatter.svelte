@@ -3,7 +3,7 @@
   period of sustained change, with the pace curves.
 -->
 <script>
-  import { scaleLinear, line, curveMonotoneX } from 'd3';
+  import { scaleLinear, line, curveMonotoneX, Delaunay } from 'd3';
   import { fade, draw } from 'svelte/transition';
   import Axis from './Axis.svelte';
   import { PACES, NAVY, COPPER, dodge } from '../theme.js';
@@ -44,6 +44,20 @@
       .filter((hl) => hl.d)
   );
   let isHighlighted = (s) => found.some((hl) => hl.d === s);
+
+  // Hover: nearest dot within 24px of the pointer
+  let hovered = $state(null);
+  let delaunay = $derived(Delaunay.from(spells, (s) => x(s.level), (s) => y(s.gain)));
+  function onMove(event) {
+    if (!showDots) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = event.clientX - rect.left - m.left;
+    const py = event.clientY - rect.top - m.top;
+    const i = delaunay.find(px, py);
+    const s = spells[i];
+    hovered = s && Math.hypot(x(s.level) - px, y(s.gain) - py) < 24 ? s : null;
+  }
+  const fmtGain = (g) => (g >= 0 ? '+' : '−') + Math.abs(g).toFixed(1);
   let last = $derived(curve[curve.length - 1]);
   let paceLabelY = $derived(
     Object.fromEntries(
@@ -53,7 +67,14 @@
 </script>
 
 <div class="chart" bind:clientWidth={w} bind:clientHeight={h}>
-  <svg width={w} height={h} role="img" aria-label="Annual change in test scores by starting level">
+  <svg
+    width={w}
+    height={h}
+    role="img"
+    aria-label="Annual change in test scores by starting level"
+    onpointermove={onMove}
+    onpointerleave={() => (hovered = null)}
+  >
     <g transform="translate({m.left},{m.top})">
       <g transform="translate(0,{ih})">
         <Axis scale={x} grid={ih} ticks={6} label="Test score at the start of the period" />
@@ -109,6 +130,15 @@
         </g>
       {/each}
 
+      {#if hovered && showDots}
+        <circle
+          class="hover-dot"
+          cx={x(hovered.level)}
+          cy={y(hovered.gain)}
+          r="6"
+        />
+      {/if}
+
       {#if marker !== null}
         <g transition:fade transform="translate({x(marker)},0)">
           <line class="marker" y1="0" y2={ih} />
@@ -117,9 +147,70 @@
       {/if}
     </g>
   </svg>
+  {#if hovered && showDots}
+    {@const left = m.left + x(hovered.level)}
+    {@const top = m.top + y(hovered.gain)}
+    <div
+      class="tip"
+      style:left="{left}px"
+      style:top="{top}px"
+      class:flip={left > w * 0.6}
+      class:below={top < 110}
+    >
+      <strong>{hovered.country}</strong>
+      <span class="tip-test">{hovered.test}, {hovered.start_year}-{hovered.end_year}</span>
+      <span>Starting score: {Math.round(hovered.level)}</span>
+      <span>Change: {fmtGain(hovered.gain)} points a year</span>
+    </div>
+  {/if}
 </div>
 
 <style>
+  .chart {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .hover-dot {
+    fill: var(--navy);
+    stroke: white;
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  .tip {
+    position: absolute;
+    transform: translate(12px, calc(-100% - 10px));
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0.45rem 0.65rem;
+    background: white;
+    border: 1px solid #d9dee6;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 32, 64, 0.12);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--ink, #1a2433);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tip.flip {
+    transform: translate(calc(-100% - 12px), calc(-100% - 10px));
+  }
+  .tip.below {
+    transform: translate(12px, 10px);
+  }
+  .tip.flip.below {
+    transform: translate(calc(-100% - 12px), 10px);
+  }
+  .tip strong {
+    font-size: 0.9rem;
+    color: var(--navy);
+  }
+  .tip-test {
+    color: #6b7686;
+  }
   .dot {
     fill: #9aa6b5;
     transition: fill-opacity 0.4s;
