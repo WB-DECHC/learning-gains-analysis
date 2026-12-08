@@ -43,6 +43,7 @@ spells <- read_table(table_dir, "growth_spells.csv")
 paths <- read_table(table_dir, "learning_paths.csv") |> filter(year <= 2100)
 gains <- read_table(table_dir, "wage_gdp_gains.csv")
 long_run <- read_table(table_dir, "long_run_gains.csv")
+milestones <- read_table(table_dir, "learning_path_milestones.csv")
 
 # Model parameters ------------------------------------------------------------
 write_app_json(list(
@@ -69,8 +70,11 @@ write_app_json(list(support = as.list(support), curve = growth_curve),
 write_app_json(spells, file.path(app_dir, "growth_spells.json"))
 
 # Country list ----------------------------------------------------------------
-write_app_json(select(countries, iso3c, country, region, income_group,
-                      hlo_2025, eys_total),
+# earnings_gain_10: earnings gain of a cohort whose HLO is 10 points higher.
+write_app_json(countries |>
+                 transmute(iso3c, country, region, income_group, hlo_2025,
+                           eys_total,
+                           earnings_gain_10 = earnings_gain(10, eys_total)),
                file.path(app_dir, "countries.json"))
 
 # One file per country: inputs, population and default results -----------------
@@ -86,7 +90,13 @@ walk(countries$iso3c, function(iso) {
         filter(iso3c == iso, pace == p) |>
         select(-iso3c, -pace),
       long_run_gain = long_run$long_run_gain[long_run$iso3c == iso &
-                                               long_run$pace == p]
+                                               long_run$pace == p],
+      milestones = as.list(milestones |>
+                             filter(iso3c == iso, pace == p) |>
+                             select(year_400, year_450, year_500,
+                                    year_oecd_average, hlo_plateau,
+                                    year_plateau, hlo_2030, hlo_2050,
+                                    hlo_2100))
     )
   })
   write_app_json(list(
