@@ -229,6 +229,20 @@ browser needs to port four short functions from `cohort_model.R`:
 `learning_path()`, `earnings_gain()`, `simulate_workforce()` and
 `gdp_gains()`, including `investment_path()`.
 
+### The explorer prototype (`app/`)
+
+`app/` holds a scrollytelling prototype built on these files: Svelte 5,
+Vite and d3, in the style of the Atlas. Its text follows the December 2026
+note. It walks through four points: years of school, the pace of
+improvement, workforce turnover and capital adjustment. An Explore panel
+offers a country selector and a choice of pace.
+
+- To run it: `cd app`, `npm install`, then `npm run dev`. See
+  `app/README.md`.
+- `.github/workflows/deploy-app.yml` publishes it to GitHub Pages.
+- A Pages site is public even from a private repository, and the app data
+  include internal HLO and HCI+ values. Clear publication first.
+
 ## Requirements
 
 - Windows 11; R 4.5.1.
@@ -256,6 +270,10 @@ browser needs to port four short functions from `cohort_model.R`:
 learning-gains-analysis
   ├── .here
   ├── README.md
+  ├── .github/workflows   GitHub Pages deployment of the app
+  ├── app                 explorer prototype (Svelte + Vite)
+  │   ├── src
+  │   └── scripts
   ├── code
   │   ├── 00_master.R ... 05_export_app_data.R
   │   └── functions

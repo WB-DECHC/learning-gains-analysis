@@ -1,0 +1,51 @@
+/* Design tokens follow the World Bank Atlas (sdga2025): Open Sans, dark
+   text, light greys; navy and copper from the analysis figures. */
+:root {
+  --text: #100e2b;
+  --navy: #002244;
+  --copper: #c46a2b;
+  --accent: #c46a2b;
+  --grey: #8a969f;
+  --grey-light: #ced4de;
+  --grey-lightest: #ebeef4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', system-ui, sans-serif;
+  color: var(--text);
+  background: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+b {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.chart {
+  width: 100%;
+  height: 100%;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+  font-family: 'Open Sans', system-ui, sans-serif;
+}
+
+/* White outline that keeps chart labels readable over lines and dots. */
+.halo {
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}

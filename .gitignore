@@ -4,3 +4,6 @@
 renv/library/
 *.docx
 ~$*
+app/node_modules/
+app/dist/
+app/public/data/
