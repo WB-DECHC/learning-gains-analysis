@@ -39,7 +39,99 @@ There are three steps.
 
 Run `code/00_master.R` to reproduce everything (about 30 seconds).
 
-### Main results (India, HLO 399 in 2025)
+## Background: why this approach
+
+This package grew out of estimates of the cost of low learning in Latin
+America and the Caribbean (LAC), prepared in November 2026. Those estimates
+raised test scores at Peru's pace (3.9 HLO points a year on PISA,
+2009-2018) until a country reached the 80th percentile of scores for its
+income, and then stopped. The approach had two weaknesses. First, the pace
+came from a single country. Second, the hard stop is unrealistic:
+countries that improve quickly do not stop once they cross a threshold.
+This package replaces both with a pace that depends on where a country
+starts, and applies it to every country with HCI+ data.
+
+Translating better learning into higher GDP involves four steps, each with
+its own delay.
+
+1. **Learning raises earnings, by more where children spend longer in
+   school.**
+   - The HCI+ links test scores to future earnings through
+     learning-adjusted years of school.
+   - A 10-point rise in HLO (close to 10 PISA points) raises earnings by
+     about 2 percent with 11 expected years of school, and by less where
+     fewer children attend or they leave early.
+   - The same improvement in school quality is therefore worth more in
+     Brazil or China than in Afghanistan or Yemen.
+2. **A realistic pace of improvement depends on the starting level.**
+   - The data are every period of sustained change: three rounds of the
+     same assessment over at least six years, up to 2019 to avoid
+     COVID-19 disruptions. That gives 480 periods in 110 countries,
+     including declines (Cameroon and Malaysia fell sharply).
+   - Countries with lower scores improve faster (Figure 1). The 75th and
+     95th percentile curves trace "improving rapidly" and "among the
+     fastest observed" at each level, and the median traces typical
+     experience.
+   - A few cases stand out. Qatar gained 17 points a year on TIMSS
+     (2007-2015), starting far below what its income would predict. South
+     Africa gained 9.6 (2003-2015), partly because it changed the grade
+     tested. Peru's 3.9 points a year is close to the 75th percentile at
+     its starting level (3.7).
+   - A path is built one year at a time. Each year the score rises by the
+     curve's gain for the score reached the year before, so gains start
+     fast and slow as learning improves.
+   - Above about 552 (between Hong Kong SAR and Macao SAR, below Korea)
+     too few countries have been observed to say what fast progress looks
+     like, and the path stops there.
+3. **Wages respond only as better-educated cohorts reach the workforce.**
+   - In the model, the first improved cohort is 15 in 2026 and starts
+     work five years later. Cohorts educated early in the path gain least,
+     because scores have risen little by the time they reach 15.
+   - Workers already in the labor force are unaffected (general
+     equilibrium effects are ignored, as in the HCI+).
+   - With working ages 20-64, it takes about 45 years before every worker
+     has been educated under the path. In India, improved cohorts are 12
+     percent of workers after five cohorts and 44 percent by 2050.
+4. **GDP needs physical capital to catch up.**
+   - In the long run a 1 percent rise in human capital raises GDP per
+     capita by 1 percent, but only once physical capital (a complement in
+     production) has adjusted.
+   - Capital accumulates gradually, at a speed set mainly by the
+     investment rate. The package links the HCI+ to the World Bank
+     Long-Term Growth Model (LTGM) to trace this adjustment.
+
+**A worked example: India at the 80th percentile pace** (December 2026
+note)
+
+India starts at an HLO of 399 (2017 National Achievement Survey). At the
+80th percentile pace its scores would rise by about 100 points over three
+decades, reaching the current OECD average (503) around 2056.
+
+| Year | Test score (age 15) | Wages of new workers | GDP per capita |
+|---|---|---|---|
+| 2035 | 438 | 4% | 0.2% |
+| 2040 | 456 | 9% | 0.7% |
+| 2050 | 488 | 17% | 2.6% |
+| 2060 | 511 | 24% | 5.8% |
+| 2080 | 539 | 33% | 15.8% |
+| 2100 | 552 | 38% | 25.8% |
+
+Wages and GDP per capita are increases over a path with no improvement in
+learning, with capital accumulating as in the LTGM. The full gain of about
+38 percent arrives only in the next century, once every worker has been
+educated under the path and capital has adjusted. To reproduce the
+example, set `pace_quantiles <- c(0.50, 0.80)` and `figure_pace <- "q80"`
+in `code/functions/settings.R`.
+
+The lesson is that assumptions should be realistic at each step: how fast
+reforms raise achievement, how achievement raises wages, and how wages
+raise GDP. This is not an argument against reform. It is hard to see how
+any country can raise incomes without raising the skills of its
+workforce, and young people educated under a reform gain much sooner than
+the economy as a whole. But the economy-wide return is collected largely
+by the next generation.
+
+## Main results (India, HLO 399 in 2025)
 
 | Pace | HLO 2050 | Reaches OECD average (503) | GDP per capita 2050 | GDP per capita 2060 | Long run |
 |---|---|---|---|---|---|
