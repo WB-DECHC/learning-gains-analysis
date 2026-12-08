@@ -9,7 +9,9 @@ import { paceById } from './theme.js';
  */
 export function makeContext(country, core, pace) {
   const inputs = country.inputs;
-  const { lower, upper } = core.support;
+  const { lower } = core.support;
+  // Scores stop rising at the ceiling (550 by default, code/functions/settings.R).
+  const upper = core.parameters.hlo_ceiling;
 
   const paceData = (id) => {
     const d = country.paces[id];

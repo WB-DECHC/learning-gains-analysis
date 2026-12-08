@@ -60,12 +60,15 @@ write_app_json(list(
   quick_capital_lag = quick_capital_lag,
   extended_end = extended_end,
   oecd_average = mean(countries$hlo_2025[countries$oecd]),
+  hlo_ceiling = hlo_ceiling,
   paces = tibble(id = pace_names, quantile = pace_quantiles,
                  label = unname(pace_labels))
 ), file.path(app_dir, "parameters.json"))
 
 # Growth curve and the spells behind it ---------------------------------------
-write_app_json(list(support = as.list(support), curve = growth_curve),
+# The curve is cut at the ceiling, as in the paths.
+write_app_json(list(support = as.list(support),
+                    curve = filter(growth_curve, level <= hlo_ceiling)),
                file.path(app_dir, "growth_curve.json"))
 write_app_json(spells, file.path(app_dir, "growth_spells.json"))
 

@@ -87,7 +87,7 @@ export function story3(ctx) {
       title: `A learning path for ${ctx.name}`,
       steps: [
         `${b(ctx.name)} scores ${num(ctx.hlo)} in 2025, among the highest in the world.`,
-        `Beyond a score of about ${num(ctx.ceiling)}, too few countries have been observed to say what fast progress looks like, so the paths here stay flat. Choose another country to see a path.`
+        `Beyond a score of ${num(ctx.ceiling)}, too few countries have been observed to say what fast progress looks like, so the paths here stay flat. Choose another country to see a path.`
       ]
     };
   }
@@ -99,7 +99,7 @@ export function story3(ctx) {
       `The path is built one year at a time: each year, the score rises by the gain observed at the score reached the year before. Gains start fast and slow as learning improves. At the ${b('typical')} pace, ${ctx.name} would score ${num(p.q50.milestones.hlo_2050)} in 2050.`,
       `At a ${b('rapid')} pace, ${ctx.name} would score ${b(num(p.q75.milestones.hlo_2050))} in 2050, ${oecdText('q75')}.`,
       `${b('Among the fastest')}, it would score ${num(p.q95.milestones.hlo_2050)} in 2050, ${oecdText('q95')}. This is a very ambitious path: only one in twenty of the changes observed was faster.`,
-      `Beyond a score of about ${b(num(ctx.ceiling))} (between Hong Kong SAR and Macao SAR), too few countries have been observed to say what fast progress looks like, so the paths stop there.`
+      `Beyond a score of ${b(num(ctx.ceiling))}, about the level of Hong Kong SAR today, too few countries have been observed to say what fast progress looks like, so the paths stop there.`
     ]
   };
 }
@@ -150,7 +150,7 @@ export const assumptions = {
   items: [
     ['Pace of improvement', 'Each year, test scores rise by the typical, rapid or fastest change observed among countries at the same level of learning.'],
     ['Starting point', 'Harmonized test scores in the HCI+ (2025). The first cohort to benefit is aged 15 in 2026.'],
-    ['Ceiling', 'Scores stop rising at about 552, the highest level observed in enough countries to say what fast progress looks like.'],
+    ['Ceiling', 'Scores stop rising at 550, close to the highest level observed in enough countries to say what fast progress looks like.'],
     ['Return to learning', 'Earnings rise by 12 percent for each additional learning-adjusted year of school, as in the HCI+.'],
     ['Years of school', 'Held at their 2025 level, so all gains come from learning.'],
     ['Workers', 'Ages 20 to 64, from the UN World Population Prospects 2024.'],
@@ -171,7 +171,7 @@ export const about = {
   paragraphs: [
     'Test scores are Harmonized Learning Outcomes (HLO), which put international and regional assessments on a common scale (400 is the low international benchmark, 625 advanced). Changes are measured within the same assessment (PISA, TIMSS, PIRLS, LLECE, PASEC, SACMEQ or PILNA) over three consecutive rounds spanning at least six years, up to 2019 to avoid the disruption of COVID-19 school closures. The paces are quantile regressions of the annual change on the starting level, following Mahler and others (2026).',
     'Starting scores and expected years of school come from the HCI+ (2026). Working-age population comes from the UN World Population Prospects 2024, and capital parameters from the World Bank Long-Term Growth Model (v5.74).',
-    'The paths describe what fast improvers have achieved, not what a specific policy would deliver. Long-run gains depend on the ceiling of 552; results for 2050 and 2060 are less sensitive to it. Countries already above the ceiling show no gain.'
+    'The paths describe what fast improvers have achieved, not what a specific policy would deliver. Long-run gains depend on the ceiling of 550; results for 2050 and 2060 are less sensitive to it. Countries already above the ceiling show no gain.'
   ],
   note: 'Prototype. Human Capital Project, World Bank. Figures are preliminary.'
 };

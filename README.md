@@ -24,7 +24,8 @@ There are three steps.
      (HLO 330 to 552).
 2. **Learning paths.** L[t+1] = L[t] + g(L[t]), starting from the 2025 HLO in
    the HCI+. Growth slows as the level rises. It is held at the lower-bound
-   value below 330 and stops at 552, the upper bound.
+   value below 330 and stops at 550 (`hlo_ceiling`), a round number just
+   below the upper bound of 552.
 3. **Wages and GDP.**
    - The cohort aged 15 in year c scores L[c] - L[2025] higher and starts
      work at 20.
@@ -80,8 +81,8 @@ its own delay.
    - A path is built one year at a time. Each year the score rises by the
      curve's gain for the score reached the year before, so gains start
      fast and slow as learning improves.
-   - Above about 552 (between Hong Kong SAR and Macao SAR, below Korea)
-     too few countries have been observed to say what fast progress looks
+   - Above 550 (about the level of Hong Kong SAR, below Korea) too few
+     countries have been observed to say what fast progress looks
      like, and the path stops there.
 3. **Wages respond only as better-educated cohorts reach the workforce.**
    - In the model, the first improved cohort is 15 in 2026 and starts
@@ -120,8 +121,9 @@ Wages and GDP per capita are increases over a path with no improvement in
 learning, with capital accumulating as in the LTGM. The full gain of about
 38 percent arrives only in the next century, once every worker has been
 educated under the path and capital has adjusted. To reproduce the
-example, set `pace_quantiles <- c(0.50, 0.80)` and `figure_pace <- "q80"`
-in `code/functions/settings.R`.
+example, set `pace_quantiles <- c(0.50, 0.80)`, `figure_pace <- "q80"`
+and `hlo_ceiling <- 552` (the note's end point) in
+`code/functions/settings.R`.
 
 The lesson is that assumptions should be realistic at each step: how fast
 reforms raise achievement, how achievement raises wages, and how wages
@@ -141,16 +143,16 @@ by the next generation.
 
 **Caveats**
 
-- Paths stop at 552, so the long-run gain depends on that end point. Results
+- Paths stop at 550, so the long-run gain depends on that end point. Results
   for 2050 and 2060 depend much less on it.
-- Countries already at or above 552 (Japan, Korea, Macao SAR, Russia,
-  Singapore) show no gain.
+- Countries already at or above 550 (Japan, Korea, Macao SAR, Russia,
+  Singapore) show no gain, and Hong Kong SAR (549.9) almost none.
 - The curves describe what past improvers achieved, not what a specific
   policy would deliver.
 
 ### Checks
 
-- With an 80th percentile pace, the code reproduces the earlier India note
+- With an 80th percentile pace and `hlo_ceiling <- 552`, the code reproduces the earlier India note
   exactly: HLO 488 in 2050, the OECD average in 2056, GDP gains of 2.6%
   (2050) and 5.8% (2060), and 38% in the long run. The earlier analysis is
   in OneDrive, `GGHCE/HCI/Analysis/Learning_Gains_Analysis`.

@@ -7,6 +7,11 @@ pace_names <- paste0("q", round(100 * pace_quantiles))
 pace_labels <- setNames(
   paste0(round(100 * pace_quantiles), "th percentile pace"), pace_names)
 
+# Ceiling: test scores stop rising here. A round number just below the
+# upper bound of the curve's support (HLO 552, the highest level observed in
+# at least 10 countries).
+hlo_ceiling <- 550
+
 # Pace shown in the wage and GDP chart.
 figure_pace <- "q75"
 

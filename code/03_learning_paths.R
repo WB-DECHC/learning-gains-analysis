@@ -28,8 +28,12 @@ path_years <- base_year:extended_end
 milestone_levels <- c(400, 450, 500)
 report_years <- c(2030, 2040, 2050, 2060, 2075, 2100)
 
+# Paths stop at the ceiling (settings.R): the curve is cut there, and
+# learning_path() holds growth at zero from its last level.
 growth_curve <- read_csv(file.path(table_dir, "growth_curve.csv"),
-                         show_col_types = FALSE)
+                         show_col_types = FALSE) |>
+  filter(level <= hlo_ceiling)
+stopifnot(max(growth_curve$level) == hlo_ceiling)
 countries <- read_csv(file.path(input_dir, "country_inputs.csv"),
                       show_col_types = FALSE)
 oecd_average <- mean(countries$hlo_2025[countries$oecd])
