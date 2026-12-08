@@ -71,7 +71,7 @@ function pastText(ctx) {
   const change = Math.abs(rate) < 0.1
     ? 'little change'
     : `${rate > 0 ? 'a gain' : 'a fall'} of about ${num(Math.abs(rate), 1)} points a year`;
-  return `The solid line is the past. In the HCI+, ${b(ctx.name)} scored ${num(first.hlo)} in ${first.year} and ${now}, ${change}. Past scores come from whichever tests the country took, so part of a change can reflect a change of test.`;
+  return `The solid line is the historic trajectory for ${ctx.name}. On the harmonized international test scale used by the HCI+, ${b(ctx.name)} scored ${num(first.hlo)} in ${first.year} and ${now}, ${change}. Note that score changes in some cases can reflect a change of test program.`;
 }
 
 export function story3(ctx) {
@@ -110,7 +110,7 @@ export function story4(ctx) {
   const p = ctx.pace;
   const pace = `${ctx.paceInfo.name.toLowerCase()} pace`;
   return {
-    eyebrow: 'Second',
+    eyebrow: 'Wages',
     title: 'Wages rise only as better-educated cohorts start work',
     steps: [
       `The effects on wages will not materialize instantaneously. Students who learn more start work years later: in this model, the first improved cohort is 15 in 2026 and starts work about ${b('five years after the reform')}.`,
@@ -126,11 +126,11 @@ export function story4(ctx) {
 export function story5(ctx) {
   const p = ctx.pace;
   return {
-    eyebrow: 'Third',
+    eyebrow: 'GDP per capita',
     title: 'GDP needs physical capital to catch up',
     steps: [
       `For higher earnings to become higher GDP per capita, physical capital also has to adjust. Without that response, GDP per capita in ${ctx.name} would be only ${b(pct(p.at(2050, 'gdp_no_capital'), 1))} higher in 2050.`,
-      `Physical and human capital are complements in production, but capital adjusts gradually, at a pace that depends mainly on the investment rate. Here the HCI+ is married to the World Bank's ${b('Long-Term Growth Model')} (LTGM).`,
+      `Physical and human capital are complements in production, but capital adjusts gradually, at a pace that depends mainly on the investment rate. Here the HCI+ is combined with the World Bank's ${b('Long-Term Growth Model')} (LTGM).`,
       `GDP per capita would be ${b(pct(p.at(2050, 'gdp_capital'), 1))} higher in 2050 and ${b(pct(p.at(2060, 'gdp_capital'), 1))} higher in 2060. The full gain of about ${b(pct(p.long_run_gain))} arrives only in the next century, once every worker has been educated under the path and capital has adjusted.`
     ]
   };
@@ -159,11 +159,8 @@ export const assumptions = {
 };
 
 export const closing = {
-  title: 'Be realistic, and start early',
-  paragraphs: [
-    'The upshot is that we need to be realistic in the assumptions we make about how reforms increase achievement, how higher achievement increases wages, and how the increase in wages raises GDP per capita.',
-    'This is not to say that countries should not embark on the reforms needed. It is hard to see how any country will be able to compete and raise aggregate income without gradually increasing the skills of its workforce. And for the young people who are the focus of much of the attention of policymakers, the benefits will materialize much more quickly.'
-  ]
+  title: 'Explore the data and methodology',
+  paragraphs: []
 };
 
 export const methodology = {
@@ -194,13 +191,9 @@ export const methodology = {
     ],
     [
       'GDP per capita',
-      'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−α</sup>(1 + <em>w</em>)<sup>α</sup>, where <em>w</em> is the workforce earnings gain, α the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, a share of GDP that converges from its recent level toward 22 percent, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
-      'The long-run gain is the level GDP per capita approaches once every worker has been educated under the path and capital has adjusted; it arrives only in the next century.'
-    ],
-    [
-      'What the results do and do not show',
-      'The paths describe what countries at the same level of learning have achieved, not what a specific policy would deliver. Long-run gains depend on the ceiling of 550; results for 2050 and 2060 are less sensitive to it. Countries already above the ceiling show no gain.'
+      'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−α</sup>(1 + <em>w</em>)<sup>α</sup>, where <em>w</em> is the workforce earnings gain, α the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
+      'The long-run gain is the level GDP per capita approaches once every worker has been educated under the path and capital has adjusted.'
     ]
   ],
-  note: 'Prototype. Human Capital Project, World Bank. Figures are preliminary. Code and data: learning-gains-analysis repository.'
+  note: 'Prototype. People Chief Economist Office, World Bank. Figures are preliminary.'
 };

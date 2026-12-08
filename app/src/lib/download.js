@@ -4,7 +4,7 @@
 import { PACES } from './theme.js';
 
 const SOURCE = [
-  'Source: Learning gains explorer (prototype), Human Capital Project, World Bank.',
+  'Source: Learning gains explorer (prototype), People Chief Economist Office, World Bank.',
   'Data: HCI+ (2026), Harmonized Learning Outcomes, UN WPP 2024, LTGM v5.74.'
 ];
 
