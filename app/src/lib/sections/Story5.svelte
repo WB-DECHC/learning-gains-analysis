@@ -9,7 +9,7 @@
   let text = $derived(story5(ctx));
 
   let visible = $derived(
-    step === 0 ? ['entrant_wage_gain', 'gdp_no_capital'] : ['entrant_wage_gain', 'gdp_no_capital', 'gdp_capital']
+    step === 0 ? ['gdp_no_capital'] : ['gdp_no_capital', 'gdp_capital']
   );
   let markers = $derived(
     step === 0
@@ -29,7 +29,6 @@
     <GainsChart
       rows={ctx.pace.results}
       {visible}
-      faded={['entrant_wage_gain']}
       {markers}
       longRun={step >= 2 ? ctx.pace.long_run_gain : null}
     />

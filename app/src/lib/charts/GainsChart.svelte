@@ -55,6 +55,8 @@
       36
     )
   );
+  // Lines are clipped to the plot while the y axis rescales.
+  const clipId = `gains-clip-${Math.random().toString(36).slice(2, 8)}`;
   let valueAt = (year, key) => rows.find((r) => r.year === year)?.[key];
 </script>
 
@@ -86,6 +88,8 @@
         </g>
       {/if}
 
+      <clipPath id={clipId}><rect x="-4" y="-8" width={iw + 8} height={ih + 12} /></clipPath>
+      <g clip-path="url(#{clipId})">
       {#each visible as key (key)}
         <path
           in:draw={{ duration: 1400 }}
@@ -99,6 +103,7 @@
           class="series"
         />
       {/each}
+      </g>
       {#each endLabels as l (l.key)}
         <text
           in:fade={{ delay: 1100 }}

@@ -18,6 +18,7 @@
       years={country.path_years}
       paces={country.paces}
       start={ctx.hlo}
+      history={ctx.history}
       {visible}
       oecd={step >= 2 || ctx.frontier ? ctx.oecd : null}
       ceiling={step >= 4 || (ctx.frontier && step >= 1) ? ctx.ceiling : null}

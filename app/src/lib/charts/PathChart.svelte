@@ -1,4 +1,7 @@
-<!-- A country's test scores to 2100 along each pace. -->
+<!--
+  A country's test scores: the past in the HCI+ (solid) and the paths to
+  2100 along each pace (dashed, over the shaded projection area).
+-->
 <script>
   import { scaleLinear, line } from 'd3';
   import { fade, draw } from 'svelte/transition';
@@ -9,6 +12,7 @@
     years,
     paces,
     start,
+    history = [],
     visible = ['q50', 'q75', 'q95'],
     emphasize = null,
     oecd = null,
@@ -23,8 +27,17 @@
   let ih = $derived(Math.max(h - m.top - m.bottom, 120));
 
   let n = $derived(years.indexOf(lastYear) + 1);
-  let yMin = $derived(Math.floor(Math.min(start, oecd ?? start) / 25) * 25 - 10);
-  let x = $derived(scaleLinear().domain([years[0], lastYear]).range([0, iw]));
+  let past = $derived(history.filter((d) => d.year < years[0]));
+  let firstYear = $derived(past.length ? past[0].year : years[0]);
+  let low = $derived(Math.min(start, oecd ?? start, ...past.map((d) => d.hlo)));
+  let yMin = $derived(Math.floor(low / 25) * 25 - 10);
+  let x = $derived(scaleLinear().domain([firstYear, lastYear]).range([0, iw]));
+  let ticks = $derived([2010, 2025, 2050, 2075, 2100].filter((t) => t >= firstYear));
+  let pastPath = $derived(
+    line()
+      .x((d) => x(d.year))
+      .y((d) => y(d.hlo))([...past, { year: years[0], hlo: start }])
+  );
   let y = $derived(scaleLinear().domain([yMin, 575]).range([ih, 0]));
 
   let shown = $derived(PACES.filter((p) => visible.includes(p.id)));
@@ -46,20 +59,22 @@
   <svg width={w} height={h} role="img" aria-label="Test score paths to 2100">
     <g transform="translate({m.left},{m.top})">
       <g transform="translate(0,{ih})">
-        <Axis scale={x} ticks={6} tickValues={[2030, 2040, 2050, 2060, 2070, 2080, 2090, 2100]} />
+        <Axis scale={x} tickValues={ticks} format={(d) => String(d)} />
       </g>
+      <rect class="future" x={x(years[0])} y="0" width={iw - x(years[0])} height={ih} />
+      <text class="future-label" x={x(years[0]) + 8} y="16">Projections</text>
       <Axis scale={y} orient="left" grid={iw} ticks={6} label="Harmonized test score (15-year-olds)" />
 
       {#if oecd !== null}
         <g transition:fade>
           <line class="ref" x1="0" x2={iw} y1={y(oecd)} y2={y(oecd)} />
-          <text class="halo ref-label" x={iw - 4} y={y(oecd) + 18} text-anchor="end">Current OECD average: {Math.round(oecd)}</text>
+          <text class="halo ref-label" x="6" y={y(oecd) + 18}>Current OECD average: {Math.round(oecd)}</text>
         </g>
       {/if}
       {#if ceiling !== null}
         <g transition:fade>
           <line class="ref ceiling" x1="0" x2={iw} y1={y(ceiling)} y2={y(ceiling)} />
-          <text class="halo ref-label" x="6" y={y(ceiling) - 8}>Edge of the evidence: {Math.round(ceiling)}</text>
+          <text class="halo ref-label" x="6" y={y(ceiling) + 18}>Edge of the evidence: {Math.round(ceiling)}</text>
         </g>
       {/if}
 
@@ -69,7 +84,8 @@
           d={pathFor(paces[pace.id].hlo, x, y)}
           fill="none"
           stroke={pace.color}
-          stroke-width={emphasize === pace.id ? 4.5 : 3.5}
+          stroke-width={emphasize === pace.id ? 4 : 3}
+          stroke-dasharray="7 5"
           stroke-opacity={opacity(pace.id)}
           stroke-linecap="round"
           class="path"
@@ -89,9 +105,15 @@
         </text>
       {/each}
 
+      {#if past.length}
+        <path d={pastPath} fill="none" stroke={COPPER} stroke-width="3.5" stroke-linejoin="round" />
+        <text class="halo start-label" x={x(past[0].year)} y={y(past[0].hlo) + 24} fill={COPPER}>
+          {Math.round(past[0].hlo)} in {past[0].year}
+        </text>
+      {/if}
       <g transform="translate({x(years[0])},{y(start)})">
-        <circle r="7" fill={COPPER} stroke="white" stroke-width="2" />
-        <text class="halo start-label" x="12" y="20" fill={COPPER}>{Math.round(start)} in {years[0]}</text>
+        <rect x="-7" y="-7" width="14" height="14" fill={COPPER} stroke="white" stroke-width="2" />
+        <text class="halo start-label" x="12" y="24" fill={COPPER}>{Math.round(start)} in {years[0]}</text>
       </g>
     </g>
   </svg>
@@ -100,6 +122,14 @@
 <style>
   .path {
     transition: stroke-opacity 0.3s, stroke-width 0.3s;
+  }
+  .future {
+    fill: var(--grey-lightest);
+  }
+  .future-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--grey);
   }
   .ref {
     stroke: var(--grey);

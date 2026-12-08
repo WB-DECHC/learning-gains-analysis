@@ -1,5 +1,5 @@
 <script>
-  import { closing, about } from '../copy.js';
+  import { closing, methodology } from '../copy.js';
 </script>
 
 <section class="closing">
@@ -9,11 +9,15 @@
   </div>
 </section>
 
-<section class="about">
+<section class="method" id="methodology">
   <div class="inner">
-    <h3>{about.title}</h3>
-    {#each about.paragraphs as p}<p>{p}</p>{/each}
-    <p class="note">{about.note}</p>
+    <h3>{methodology.title}</h3>
+    <p class="intro">{methodology.intro}</p>
+    {#each methodology.sections as [heading, ...paragraphs]}
+      <h4>{heading}</h4>
+      {#each paragraphs as p}<p>{@html p}</p>{/each}
+    {/each}
+    <p class="note">{methodology.note}</p>
   </div>
 </section>
 
@@ -36,18 +40,29 @@
     line-height: 1.65;
     font-weight: 300;
   }
-  .about {
+  .method {
     padding: 4rem 2rem 6rem;
+    background: var(--grey-lightest);
   }
   h3 {
-    font-size: 1.3rem;
+    font-size: 1.6rem;
+    margin: 0 0 0.5rem;
   }
-  .about p {
+  h4 {
+    font-size: 1.05rem;
+    margin: 2rem 0 0.4rem;
+    color: var(--navy);
+  }
+  .method p {
     line-height: 1.65;
     color: #3c3a55;
+    margin: 0 0 0.8rem;
+  }
+  .intro {
+    font-size: 1.05rem;
   }
   .note {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
     font-size: 0.85rem;
     color: var(--grey);
   }

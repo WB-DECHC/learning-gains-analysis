@@ -48,7 +48,7 @@
 {:else}
   <main>
     <Hero countries={core.countries} {ctx} bind:iso />
-    <Story1 {core} {ctx} />
+    <Story1 {ctx} />
     <Story2 {core} {ctx} />
     <Story3 {country} {ctx} />
     <Story4 {ctx} bind:pace />

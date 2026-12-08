@@ -47,7 +47,9 @@ ltgm <- read_raw("ltgm_country_parameters.csv") |>
 # Expected years of school include pre-primary, as in the HCI+.
 countries <- read_raw("hci_plus_index.csv") |>
   transmute(iso3c, country = wbcountryname, region = wbregion,
-            income_group = wbincomegroup, hlo_2025 = hlo_mf_2025,
+            income_group = wbincomegroup, hlo_2010 = hlo_mf_2010,
+            hlo_2015 = hlo_mf_2015, hlo_2020 = hlo_mf_2020,
+            hlo_2025 = hlo_mf_2025,
             eys_total = eys_pp_mf_2025 + eys_mf_2025) |>
   filter(!is.na(hlo_2025), !is.na(eys_total)) |>
   left_join(ltgm, by = "iso3c") |>
@@ -66,7 +68,7 @@ countries <- countries |>
   arrange(iso3c)
 
 stopifnot(
-  !anyNA(select(countries, -income_group)),
+  !anyNA(select(countries, -income_group, -hlo_2010, -hlo_2015, -hlo_2020)),
   !anyDuplicated(countries$iso3c),
   sum(countries$oecd) == nrow(oecd_members)
 )

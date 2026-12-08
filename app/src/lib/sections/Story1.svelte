@@ -1,23 +1,25 @@
+<!-- Point 1 of the note, as text only: the payoff depends on years of school. -->
 <script>
-  import Scroller from '../Scroller.svelte';
   import ChapterHead from './ChapterHead.svelte';
-  import ReturnStrip from '../charts/ReturnStrip.svelte';
   import { story1 } from '../copy.js';
 
-  let { core, ctx } = $props();
-  let step = $state(0);
+  let { ctx } = $props();
   let text = $derived(story1(ctx));
-  const highlights = [[], [], ['AFG'], ['AFG', 'BRA', 'CHN'], []];
 </script>
 
 <ChapterHead eyebrow={text.eyebrow} title={text.title} />
-<Scroller steps={text.steps} bind:step>
-  {#snippet graphic()}
-    <ReturnStrip
-      countries={core.countries}
-      showDots={step >= 1}
-      highlight={highlights[step] ?? []}
-      selected={step >= 4 ? ctx.iso : null}
-    />
-  {/snippet}
-</Scroller>
+<div class="prose">
+  {#each text.paragraphs as p}<p>{@html p}</p>{/each}
+</div>
+
+<style>
+  .prose {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 2rem 8vh;
+  }
+  p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+  }
+</style>

@@ -35,18 +35,14 @@ export function heroFinding(ctx) {
   return `If ${b(ctx.name)} improved learning at a rapid pace, ${reach}, and GDP per capita would be ${b(pct(p.at(2060, 'gdp_capital'), 1))} higher in 2060.`;
 }
 
-// Story 1: the payoff depends on years of school (point 1) ---------------------
+// Story 1: the payoff depends on years of school (point 1), text only --------
 
 export function story1(ctx) {
   return {
     eyebrow: 'First',
     title: 'The payoff from better learning depends on how long children stay in school',
-    steps: [
-      'What matters here is the effect of changing one component of the HCI+, learning, or, if you prefer, the effect of not changing it: the cost of poor learning outcomes, the learning crisis.',
-      `Raising harmonized test scores by 10 points (close to raising a country's PISA scores by 10 points) increases future earnings. Each dot is a country. The effect differs across countries because it depends on ${b('expected years of schooling')}.`,
-      'If very few people go to school, or go for only a few years, the increase in earnings of the average person will be a lot lower than if everyone attends school for 12 years.',
-      `Put differently, the effect of increasing school quality by 10 points will be a lot larger in, say, ${b('Brazil')} or ${b('China')} than in ${b('Afghanistan')}.`,
-      `In ${b(ctx.name)}, with ${num(ctx.eys, 1)} expected years of school, a 10-point increase in test scores raises earnings by ${b(pct(ctx.gain10, 1))}.`
+    paragraphs: [
+      `What matters here is the effect of changing one component of the HCI+, learning, or, if you prefer, the cost of poor learning outcomes: the learning crisis. Raising harmonized test scores by 10 points (close to raising a country's PISA scores by 10 points) increases future earnings, but by how much depends on ${b('expected years of schooling')}. If very few people go to school, or go for only a few years, the increase in earnings of the average person will be a lot lower than if everyone attends school for 12 years. The effect of increasing school quality by 10 points will be a lot larger in, say, Brazil or China than in Afghanistan. In ${b(ctx.name)}, with ${num(ctx.eys, 1)} expected years of school, a 10-point increase in test scores raises earnings by ${b(pct(ctx.gain10, 1))}.`
     ]
   };
 }
@@ -74,6 +70,20 @@ export function story2(ctx) {
 
 // Story 3: the learning path (India illustration in the note) -------------------
 
+// Opening step: where the country has come from, using the HCI+ series.
+function pastText(ctx) {
+  const first = ctx.history[0];
+  const now = `${b(num(ctx.hlo))} in 2025`;
+  if (!first || first.year >= 2025) {
+    return `${b(ctx.name)} starts at a harmonized test score of ${now}, from the HCI+.`;
+  }
+  const rate = (ctx.hlo - first.hlo) / (2025 - first.year);
+  const change = Math.abs(rate) < 0.1
+    ? 'little change'
+    : `${rate > 0 ? 'a gain' : 'a fall'} of about ${num(Math.abs(rate), 1)} points a year`;
+  return `The solid line is the past. In the HCI+, ${b(ctx.name)} scored ${num(first.hlo)} in ${first.year} and ${now}, ${change}. Past scores come from whichever tests the country took, so part of a change can reflect a change of test.`;
+}
+
 export function story3(ctx) {
   const p = ctx.paces;
   const oecdText = (id) => {
@@ -95,7 +105,7 @@ export function story3(ctx) {
     eyebrow: 'A path',
     title: `A learning path for ${ctx.name}`,
     steps: [
-      `${b(ctx.name)} starts at a harmonized test score of ${b(num(ctx.hlo))} in 2025, from the HCI+.`,
+      pastText(ctx),
       `The path is built one year at a time: each year, the score rises by the gain observed at the score reached the year before. Gains start fast and slow as learning improves. At the ${b('typical')} pace, ${ctx.name} would score ${num(p.q50.milestones.hlo_2050)} in 2050.`,
       `At a ${b('rapid')} pace, ${ctx.name} would score ${b(num(p.q75.milestones.hlo_2050))} in 2050, ${oecdText('q75')}.`,
       `${b('Among the fastest')}, it would score ${num(p.q95.milestones.hlo_2050)} in 2050, ${oecdText('q95')}. This is a very ambitious path: only one in twenty of the changes observed was faster.`,
@@ -166,12 +176,41 @@ export const closing = {
   ]
 };
 
-export const about = {
-  title: 'About the data',
-  paragraphs: [
-    'Test scores are Harmonized Learning Outcomes (HLO), which put international and regional assessments on a common scale (400 is the low international benchmark, 625 advanced). Changes are measured within the same assessment (PISA, TIMSS, PIRLS, LLECE, PASEC, SACMEQ or PILNA) over three consecutive rounds spanning at least six years, up to 2019 to avoid the disruption of COVID-19 school closures. The paces are quantile regressions of the annual change on the starting level, following Mahler and others (2026).',
-    'Starting scores and expected years of school come from the HCI+ (2026). Working-age population comes from the UN World Population Prospects 2024, and capital parameters from the World Bank Long-Term Growth Model (v5.74).',
-    'The paths describe what fast improvers have achieved, not what a specific policy would deliver. Long-run gains depend on the ceiling of 550; results for 2050 and 2060 are less sensitive to it. Countries already above the ceiling show no gain.'
+export const methodology = {
+  title: 'Methodology',
+  intro:
+    'The simulations follow four steps: measure how fast learning has improved at each level, build a learning path for each country, translate the path into earnings, and translate earnings into GDP per capita as physical capital adjusts.',
+  sections: [
+    [
+      'Test scores',
+      'Test scores are Harmonized Learning Outcomes (HLO), which put international and regional assessments on a common scale (400 is the low international benchmark, 625 advanced). Scores for 2010 to 2025 come from the HCI+ (2026).'
+    ],
+    [
+      'How fast learning improves',
+      'A change in learning is measured within the same assessment (PISA, TIMSS, PIRLS, LLECE, PASEC, SACMEQ or PILNA) over three consecutive rounds spanning at least six years, up to 2019 to avoid the disruption of COVID-19 school closures. This gives 480 periods in 110 countries, with starting scores from about 330 to 550.',
+      'The paces are quantile regressions of the annual change in scores on the starting score, at the 50th (typical), 75th (rapid) and 95th (among the fastest) percentiles, following Mahler and others (2026). The starting score enters as a flexible curve (a B-spline), so the pace can differ at each level.'
+    ],
+    [
+      'Learning paths',
+      'Each path starts from the 2025 score. Each year, the score rises by the gain observed at the score reached the year before. Below the lowest starting score observed, the gain is held at its value there. Scores stop rising at 550, close to the highest level observed in enough countries to say what fast progress looks like. Past scores are shown for context and do not enter the projections.'
+    ],
+    [
+      'Earnings',
+      'The first cohort to benefit is aged 15 in 2026; each later cohort carries the score reached in the year it turns 15. A cohort\'s earnings rise by exp(0.12 × <em>S</em> × Δ<em>HLO</em> / 625) − 1, where 0.12 is the HCI+ return to an additional learning-adjusted year of school, <em>S</em> is expected years of school (pre-primary included) and Δ<em>HLO</em> the gain in test scores. Years of school are held at their 2025 level, so all gains come from learning.'
+    ],
+    [
+      'Workers',
+      'Cohorts start work at 20 and retire at 65. The earnings gain of the workforce averages the gains of workers aged 20 to 64, weighted by population from the UN World Population Prospects 2024. Workers already in the labor force are not affected, and general equilibrium effects on wages are ignored, as in the HCI+.'
+    ],
+    [
+      'GDP per capita',
+      'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−β</sup>(1 + <em>w</em>)<sup>β</sup>, where <em>w</em> is the workforce earnings gain, β the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, a share of GDP that converges from its recent level toward 22 percent, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
+      'The long-run gain is the level GDP per capita approaches once every worker has been educated under the path and capital has adjusted; it arrives only in the next century.'
+    ],
+    [
+      'What the results do and do not show',
+      'The paths describe what countries at the same level of learning have achieved, not what a specific policy would deliver. Long-run gains depend on the ceiling of 550; results for 2050 and 2060 are less sensitive to it. Countries already above the ceiling show no gain.'
+    ]
   ],
-  note: 'Prototype. Human Capital Project, World Bank. Figures are preliminary.'
+  note: 'Prototype. Human Capital Project, World Bank. Figures are preliminary. Code and data: learning-gains-analysis repository.'
 };

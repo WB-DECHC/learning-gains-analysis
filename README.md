@@ -223,7 +223,7 @@ here.
 | `growth_curve.json` | Support bounds and the curve grid (1-point steps) for each pace and the mean |
 | `growth_spells.json` | The scatter points behind the curves |
 | `countries.json` | Country list with HLO and EYS, for the selector |
-| `countries/<iso3c>.json` | Country inputs (HLO, EYS, LTGM parameters), working-age population (years × ages 20-64), and default paths and results by pace |
+| `countries/<iso3c>.json` | Country inputs (HLO, EYS, LTGM parameters), past HLO in the HCI+ (2010-2025, `history`), working-age population (years × ages 20-64), and default paths and results by pace |
 
 These files are enough to rerun the model in the browser when a user
 changes the pace, the return to learning or the capital parameters. The
@@ -262,6 +262,7 @@ offers a country selector and a choice of pace.
 | `03_learning_paths.R` | Paths for every country and pace, milestones, Figure 2 |
 | `04_wage_gdp_gains.R` | Cohort model for every country and pace, long-run gains, Figure 3 |
 | `05_export_app_data.R` | JSON for an interactive tool |
+| `compare_curve_forms.R` | Sensitivity, not in the master script: quadratic against B-spline growth curves, with India's paths under each |
 | `functions/settings.R` | Paces, focus country, figure pace |
 | `functions/cohort_model.R` | Model constants, path rule, cohort and LTGM model |
 | `functions/plot_functions.R` | Figures 1-3 |

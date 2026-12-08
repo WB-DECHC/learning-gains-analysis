@@ -61,6 +61,7 @@
             years={country.path_years}
             paces={country.paces}
             start={ctx.hlo}
+            history={ctx.history}
             emphasize={pace}
             oecd={ctx.oecd}
             ceiling={ctx.ceiling}

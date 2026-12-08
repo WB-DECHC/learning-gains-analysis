@@ -17,6 +17,7 @@ library(here)
 library(dplyr)
 library(readr)
 library(purrr)
+library(tidyr)
 library(jsonlite)
 
 source(here("code", "functions", "settings.R"))
@@ -103,7 +104,16 @@ walk(countries$iso3c, function(iso) {
     )
   })
   write_app_json(list(
-    inputs = as.list(filter(countries, iso3c == iso)),
+    inputs = as.list(filter(countries, iso3c == iso) |>
+                       select(-hlo_2010, -hlo_2015, -hlo_2020)),
+    # Past HLO in the HCI+ (2010-2025), for the history on the path chart.
+    history = countries |>
+      filter(iso3c == iso) |>
+      select(starts_with("hlo_")) |>
+      pivot_longer(everything(), names_to = "year", names_prefix = "hlo_",
+                   values_to = "hlo") |>
+      filter(!is.na(hlo)) |>
+      mutate(year = as.integer(year)),
     path_years = sort(unique(paths$year)),
     population = list(years = pop$year,
                       ages = work_age_min:work_age_max,

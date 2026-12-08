@@ -54,8 +54,8 @@ enabling Pages.
 |---|---|
 | `src/App.svelte` | Loads data, holds the selected country and pace, lays out the sections |
 | `src/lib/copy.js` | All page text |
-| `src/lib/sections/` | Hero, five scroll stories, Explore panel, closing and data note |
-| `src/lib/charts/` | Earnings-gain strip, spells scatter, path chart, gains chart, axis |
+| `src/lib/sections/` | Hero, a text section on years of school, four scroll stories, Explore panel, closing and methodology |
+| `src/lib/charts/` | Spells scatter, path chart (past scores and projections), gains chart, axis |
 | `src/lib/Scroller.svelte` | Sticky graphic with scrolling steps |
 | `src/lib/context.js` | Values about the selected country used by text and charts |
 | `src/lib/theme.js` | Colours, paces and chart series |
