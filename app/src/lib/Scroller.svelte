@@ -84,18 +84,16 @@
   }
   .card {
     background: white;
-    border-left: 4px solid var(--grey-light);
     border-radius: 6px;
     padding: 1.4rem 1.5rem;
     font-size: 1.12rem;
     line-height: 1.6;
     box-shadow: 0 6px 24px rgba(16, 14, 43, 0.08);
     opacity: 0.35;
-    transition: opacity 0.4s, border-color 0.4s;
+    transition: opacity 0.4s;
   }
   .active .card {
     opacity: 1;
-    border-left-color: var(--accent);
   }
 
   @media (max-width: 900px) {

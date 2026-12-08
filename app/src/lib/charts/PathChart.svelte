@@ -74,7 +74,7 @@
       {#if ceiling !== null}
         <g transition:fade>
           <line class="ref ceiling" x1="0" x2={iw} y1={y(ceiling)} y2={y(ceiling)} />
-          <text class="halo ref-label" x="6" y={y(ceiling) + 18}>Edge of the evidence: {Math.round(ceiling)}</text>
+          <text class="halo ref-label" x="6" y={y(ceiling) + 18}>Level of top performers globally: {Math.round(ceiling)}</text>
         </g>
       {/if}
 
@@ -107,7 +107,7 @@
 
       {#if past.length}
         <path d={pastPath} fill="none" stroke={COPPER} stroke-width="3.5" stroke-linejoin="round" />
-        <text class="halo start-label" x={x(past[0].year)} y={y(past[0].hlo) + 24} fill={COPPER}>
+        <text class="halo start-label" x={x(past[0].year)} y={y(past[0].hlo) + (past[0].hlo > start ? -12 : 24)} fill={COPPER}>
           {Math.round(past[0].hlo)} in {past[0].year}
         </text>
       {/if}

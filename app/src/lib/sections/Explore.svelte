@@ -55,7 +55,7 @@
       {#each cards as card}
         <div class="card">
           <span class="card-label">{card.label}</span>
-          <span class="card-value">{card.value}</span>
+          <span class="card-value" class:words={/[a-z]/i.test(card.value)}>{card.value}</span>
           <span class="card-sub">{card.sub}</span>
         </div>
       {/each}
@@ -197,7 +197,6 @@
   }
   .frontier {
     background: white;
-    border-left: 4px solid var(--copper);
     padding: 0.9rem 1.2rem;
     border-radius: 6px;
   }
@@ -208,9 +207,10 @@
     margin-bottom: 1.5rem;
   }
   .card {
-    background: white;
+    background: linear-gradient(160deg, #ffffff 0%, #f7efe7 100%);
+    border: 1px solid #efe1d3;
     border-radius: 10px;
-    padding: 1.1rem 1.3rem;
+    padding: 1.2rem 1.4rem;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -221,12 +221,16 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--grey);
+    color: var(--copper);
   }
   .card-value {
-    font-size: 2rem;
+    font-size: 2.4rem;
     font-weight: 700;
     color: var(--navy);
+  }
+  .card-value.words {
+    font-size: 1.7rem;
+    line-height: 1.35;
   }
   .card-sub {
     font-size: 0.85rem;
@@ -234,8 +238,8 @@
   }
   .charts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
   figure {
     margin: 0;
@@ -250,7 +254,7 @@
     padding-left: 0.5rem;
   }
   .frame {
-    height: 440px;
+    height: 460px;
   }
   .assumptions {
     margin-top: 2rem;

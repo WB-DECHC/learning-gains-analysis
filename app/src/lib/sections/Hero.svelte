@@ -67,7 +67,6 @@
     padding: 1rem 1.3rem;
     background: white;
     border-radius: 8px;
-    border-left: 4px solid var(--copper);
     box-shadow: 0 6px 24px rgba(16, 14, 43, 0.06);
   }
   .actions {

@@ -141,7 +141,7 @@ export function story5(ctx) {
       ...base,
       steps: [
         ...exposure,
-        `${b(ctx.name)} already scores at the edge of the evidence, so the paths here show no gain in wages or GDP per capita.`
+        `${b(ctx.name)} already scores at the level of top performers globally, so the paths here show no gain in wages or GDP per capita.`
       ]
     };
   }
