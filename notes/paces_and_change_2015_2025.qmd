@@ -1,0 +1,316 @@
+---
+title: "Paces of learning improvement, and the change in test scores from 2015 to 2025"
+date: today
+date-format: "D MMMM YYYY"
+format:
+  docx:
+    toc: false
+    fig-dpi: 300
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r locale}
+# Quarto can start R in the C locale, which garbles the dashes and minus
+# signs below. Run first, before those strings are parsed.
+if (!l10n_info()$`UTF-8`) invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
+```
+
+```{r setup}
+library(here)
+library(dplyr)
+library(readr)
+library(tidyr)
+library(flextable)
+
+source(here("code", "functions", "settings.R"))
+
+spells <- read_csv(here("output", "tables", "growth_spells.csv"),
+                   show_col_types = FALSE)
+curve <- read_csv(here("output", "tables", "growth_curve.csv"),
+                  show_col_types = FALSE)
+countries <- read_csv(here("data", "inputs", "country_inputs.csv"),
+                      show_col_types = FALSE)
+panel <- read_csv(here("data", "raw", "hlo_test_panel.csv"),
+                  show_col_types = FALSE)
+wpp <- read_csv(here("data", "raw", "wpp_population_single_age.csv"),
+                show_col_types = FALSE)
+
+# flextable needs pandoc: use the copy bundled with Quarto if none is on the
+# path.
+if (!rmarkdown::pandoc_available("2") &&
+    nzchar(Sys.getenv("QUARTO_BIN_PATH"))) {
+  pandoc <- list.files(file.path(Sys.getenv("QUARTO_BIN_PATH"), "tools"),
+                       pattern = "^pandoc(\\.exe)?$", recursive = TRUE,
+                       full.names = TRUE)
+  pandoc <- c(grep(R.version$arch, pandoc, value = TRUE), pandoc)[1]
+  invisible(rmarkdown::find_pandoc(dir = dirname(pandoc)))
+}
+
+set_flextable_defaults(font.family = "Calibri", font.size = 9, padding = 3)
+
+# Numbers with one decimal and a true minus sign.
+num <- function(x, digits = 1) {
+  sub("^-", "−", formatC(x, format = "f", digits = digits))
+}
+pct <- function(x) paste0(round(100 * x), "%")
+
+note_table <- function(df, numeric_cols) {
+  flextable(df) |>
+    theme_booktabs() |>
+    align(j = numeric_cols, align = "right", part = "all") |>
+    autofit()
+}
+```
+
+```{r paces}
+n_spells_all <- nrow(spells)
+
+# Pace at each spell's starting level, within the curve's support.
+pace_at <- function(level, pace) approx(curve$level, curve[[pace]], level)$y
+spells <- spells |>
+  filter(level >= min(curve$level), level <= max(curve$level)) |>
+  mutate(q50 = pace_at(level, "q50"), q75 = pace_at(level, "q75"),
+         q95 = pace_at(level, "q95"))
+share_above <- sapply(pace_names, \(p) mean(spells$gain >= spells[[p]]))
+
+# Examples: spells within 0.35 points a year of each curve, chosen to cover
+# the range of levels and assessments.
+max_gap <- 0.35
+examples <- tribble(
+  ~pace, ~iso3c, ~test, ~start_year,
+  "q50", "ZAF", "TIMSS", 2011,
+  "q50", "ECU", "LLECE", 2006,
+  "q50", "IDN", "PISA", 2009,
+  "q50", "MEX", "PISA", 2006,
+  "q50", "CHL", "PISA", 2006,
+  "q50", "ROU", "TIMSS", 2003,
+  "q50", "GBR", "PISA", 2012,
+  "q75", "BWA", "TIMSS", 2007,
+  "q75", "BRA", "PISA", 2003,
+  "q75", "JOR", "PISA", 2012,
+  "q75", "MDA", "PISA", 2009,
+  "q75", "PRT", "PISA", 2000,
+  "q75", "LVA", "PISA", 2006,
+  "q75", "USA", "TIMSS", 2007,
+  "q95", "QAT", "PISA", 2006,
+  "q95", "BHR", "TIMSS", 2011,
+  "q95", "TUR", "PISA", 2006,
+  "q95", "ISR", "PISA", 2006,
+  "q95", "BGR", "TIMSS", 2007,
+  "q95", "POL", "PISA", 2000,
+  "q95", "MAC", "PISA", 2009
+) |>
+  inner_join(spells, by = c("iso3c", "test", "start_year")) |>
+  mutate(curve_pace = case_when(pace == "q50" ~ q50, pace == "q75" ~ q75,
+                                pace == "q95" ~ q95))
+stopifnot(nrow(examples) == 21,
+          all(abs(examples$gain - examples$curve_pace) < max_gap))
+
+n_near <- sapply(pace_names, \(p) sum(abs(spells$gain - spells[[p]]) < max_gap))
+
+example_table <- function(p) {
+  examples |>
+    filter(pace == p) |>
+    transmute(Country = country, Test = test,
+              Period = paste0(start_year, "–", end_year),
+              `Starting HLO` = num(level, 0),
+              `Gain a year` = num(gain), `Curve pace` = num(curve_pace)) |>
+    note_table(numeric_cols = 4:6)
+}
+```
+
+```{r change}
+# Weights: population aged 15 in 2025, the cohort the HLO describes.
+pop <- wpp |>
+  filter(year == 2025) |>
+  transmute(iso3c, pop15 = age_15,
+            pop15_19 = age_15 + age_16 + age_17 + age_18 + age_19,
+            pop15_64 = rowSums(across(age_15:age_64)))
+change <- countries |>
+  filter(!is.na(hlo_2015), !is.na(hlo_2025)) |>
+  mutate(change = hlo_2025 - hlo_2015) |>
+  left_join(pop, by = "iso3c")
+stopifnot(!anyNA(change$pop15))
+
+chn_in_sample <- "CHN" %in% change$iso3c
+chn_2015 <- countries$hlo_2015[countries$iso3c == "CHN"]
+ind <- change |>
+  mutate(share = pop15 / sum(pop15)) |>
+  filter(iso3c == "IND")
+
+# Assessment behind each HCI+ value: the panel round with the same HLO (the
+# latest, if several match).
+sources <- change |>
+  select(iso3c, hlo_2015, hlo_2025) |>
+  pivot_longer(-iso3c, names_to = "hci_year", values_to = "hlo") |>
+  inner_join(panel, by = "iso3c", relationship = "many-to-many") |>
+  filter(abs(hlo - hlo_mf) < 0.01) |>
+  group_by(iso3c, hci_year) |>
+  slice_max(year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  select(iso3c, hci_year, test, year) |>
+  pivot_wider(names_from = hci_year, values_from = c(test, year))
+same_test <- change |>
+  inner_join(sources, by = "iso3c") |>
+  filter(test_hlo_2015 == test_hlo_2025, year_hlo_2025 > year_hlo_2015)
+
+summarise_change <- function(df, label) {
+  tibble(Sample = label, Countries = nrow(df),
+         Average = mean(df$change), Median = median(df$change),
+         Weighted = weighted.mean(df$change, df$pop15),
+         Improved = sum(df$change > 0), Declined = sum(df$change < 0))
+}
+change_summary <- bind_rows(
+  summarise_change(change, "All countries with an HLO in 2015 and 2025"),
+  summarise_change(filter(change, iso3c != "CHN"), "Excluding China"),
+  summarise_change(filter(change, iso3c != "IND"), "Excluding India"),
+  summarise_change(same_test, "Same assessment in both years")
+)
+all_c <- change_summary[1, ]
+no_ind <- change_summary[3, ]
+same <- change_summary[4, ]
+
+band <- 5
+largest_falls <- change |> arrange(change) |> head(4)
+unchanged <- change$country[change$change == 0]
+```
+
+## Summary
+
+- **Paces.** The 50th, 75th and 95th percentile curves describe real
+  episodes. At a starting HLO near 400, a typical pace is about
+  `r num(pace_at(400, "q50"))` points a year (Indonesia in PISA,
+  2009–2015). The 75th percentile is about `r num(pace_at(400, "q75"))`
+  (Brazil in PISA, 2003–2009). The 95th percentile is about
+  `r num(pace_at(400, "q95"))`, a pace reached only by a handful of
+  countries, such as Qatar and Bahrain.
+- **2015 to 2025.** Of `r all_c$Countries` countries with an HLO in both
+  years, `r all_c$Declined` declined and `r all_c$Improved` improved. The
+  average change was `r num(all_c$Average)` HLO points
+  (`r num(all_c$Average / 10)` a year).
+- **Weighting.** The population-weighted average is
+  `r num(all_c$Weighted)` points, close to zero only because of India.
+  Without India it is `r num(no_ind$Weighted)`. China has no 2015 HLO, so
+  excluding it changes nothing.
+
+## 1. What each pace looks like
+
+The growth curves are quantile regressions of the yearly change in HLO on
+the starting level. They are fitted to `r n_spells_all` spells. A spell is three consecutive rounds of the same international or
+regional assessment, spanning at least six years and ending by 2019. Its
+gain is the slope of HLO on year.
+
+The curves fit the spells well. Of the `r nrow(spells)` spells within the
+curves' support (HLO `r min(curve$level)` to `r max(curve$level)`),
+`r pct(share_above["q50"])` lie at or above the 50th percentile curve,
+`r pct(share_above["q75"])` above the 75th and `r pct(share_above["q95"])`
+above the 95th.
+
+```{r fig-curve}
+#| fig-cap: "Yearly change in HLO against the starting level, with the 50th, 75th and 95th percentile curves and the mean"
+knitr::include_graphics(here("output", "figures", "fig1_growth_curve.png"))
+```
+
+The tables below list spells whose gain was within `r max_gap` points a
+year of each curve at their starting level. "Curve pace" is the curve's
+value at that level. Paces fall as the level rises, so the same percentile
+means a much smaller gain in a high-scoring country.
+
+**Table 1. Spells at the 50th percentile pace (typical)**
+
+```{r tab-q50}
+example_table("q50")
+```
+
+**Table 2. Spells at the 75th percentile pace**
+
+```{r tab-q75}
+example_table("q75")
+```
+
+**Table 3. Spells at the 95th percentile pace (among the fastest)**
+
+```{r tab-q95}
+example_table("q95")
+```
+
+Few countries reach the 95th percentile pace. Only `r n_near["q95"]`
+spells lie within `r max_gap` points a year of that curve, against
+`r n_near["q50"]` for the 50th percentile. Qatar, Poland, Bulgaria and
+Macao SAR, China account for most of them.
+
+## 2. Change in test scores, 2015 to 2025
+
+The change is the HCI+ HLO in 2025 minus the HCI+ HLO in 2015. The
+population weights are each country's population aged 15 in 2025 (UN WPP
+2024), the cohort the HLO describes. A change of more than zero counts as
+an improvement.
+
+**Table 4. Change in HLO from 2015 to 2025 (points)**
+
+```{r tab-change}
+change_summary |>
+  mutate(across(c(Average, Median, Weighted), num)) |>
+  rename(`Population-weighted` = Weighted) |>
+  note_table(numeric_cols = 2:7) |>
+  width(j = 1, width = 1.8) |>
+  width(j = 5, width = 0.95) |>
+  add_footer_lines(paste(
+    "China has no 2015 HLO in the HCI+, so it is not in any row.",
+    "Same assessment: both values come from rounds of the same assessment,",
+    "the 2025 one later than the 2015 one."))
+```
+
+- **Countries improving and declining.** `r all_c$Improved` countries
+  improved and `r all_c$Declined` declined. `r knitr::combine_words(unchanged)` did
+  not change. Counting changes smaller than `r band` points
+  either way as flat gives `r sum(change$change >= band)` up,
+  `r sum(change$change <= -band)` down and
+  `r sum(abs(change$change) < band)` flat.
+- **Yearly rates.** Over ten years, the simple average is
+  `r num(all_c$Average / 10)` points a year. The population-weighted
+  average is `r num(all_c$Weighted / 10)` points a year, or
+  `r num(no_ind$Weighted / 10)` without India.
+- **Choice of weights.** Weighting by ages 15–19 instead gives
+  `r num(weighted.mean(change$change, change$pop15_19))` points. Weighting
+  by ages 15–64 gives `r num(weighted.mean(change$change, change$pop15_64))`.
+
+### Three things to know before using these numbers
+
+1. **Excluding China changes nothing.** China's HCI+ HLO is
+   `r if (length(chn_2015) == 1 && is.na(chn_2015)) "missing" else num(chn_2015, 0)`
+   for 2015, so China is not in the comparison.
+2. **India drives the weighted average.** India carries
+   `r pct(ind$share)` of the weight and rose by `r num(ind$change)` points.
+   That rise comes from a change of source: India's 2015 value is PISA 2009
+   (two states) and its 2025 value is the extrapolated National Achievement
+   Survey 2017. Without India, the weighted average is
+   `r num(no_ind$Weighted)` points.
+3. **Many changes compare different assessments.** Each HCI+ value is the
+   latest test available in that year, often carried forward from an
+   earlier round. The largest falls,
+   `r paste0(largest_falls$country, " (", num(largest_falls$change, 0), ")", collapse = ", ")`,
+   mostly compare 2006 rounds of PASEC or LLECE with later rounds or with a
+   MICS module. Keeping only the `r same$Countries` countries whose two
+   values come from the same assessment makes the decline larger: an
+   average of `r num(same$Average)`, a weighted average of
+   `r num(same$Weighted)`, with `r same$Improved` countries improving and
+   `r same$Declined` declining.
+
+## Data and methods
+
+- **Spells and curves.** `output/tables/growth_spells.csv` and
+  `growth_curve.csv`, from `code/02_growth_curve.R`. They follow Mahler,
+  Serajuddin, Wadhwa and Yonzan (2026, PRWP 11350).
+- **HLO, 2015 and 2025.** HCI+ 2026, `hlo_mf_2015` and `hlo_mf_2025`
+  (October 2026 vintage).
+- **Population.** UN World Population Prospects 2024, medium variant,
+  single ages, 2025.
+- **Assessment behind each HCI+ value.** The round in the HLO panel with
+  the same score. `r nrow(sources)` of `r all_c$Countries` countries match
+  in at least one year.
+- **Reproduce.** Run `code/00_master.R`, then render this file with
+  `quarto render notes/paces_and_change_2015_2025.qmd`.
