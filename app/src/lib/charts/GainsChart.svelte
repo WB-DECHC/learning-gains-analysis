@@ -16,6 +16,7 @@
     visible = ['entrant_wage_gain', 'gdp_no_capital', 'gdp_capital'],
     markers = [],
     labels = {},
+    lag = null,
     longRun = null,
     firstWork = null,
     yLabel = "Increase over no improvement in learning"
@@ -117,6 +118,16 @@
         </text>
       {/each}
 
+      {#if lag !== null}
+        <g transition:fade>
+          <line class="lag" x1={x(lag.from)} x2={x(lag.to)} y1={y(lag.value)} y2={y(lag.value)} />
+          <path class="lag-head" d="M{x(lag.to) - 9},{y(lag.value) - 5} L{x(lag.to)},{y(lag.value)} L{x(lag.to) - 9},{y(lag.value) + 5}" />
+          <text class="halo lag-label" x={(x(lag.from) + x(lag.to)) / 2} y={y(lag.value) - 10} text-anchor="middle">
+            {lag.label}
+          </text>
+        </g>
+      {/if}
+
       {#each markers as mk (mk.key + mk.year)}
         <g transition:fade transform="translate({x(mk.year)},{y(valueAt(mk.year, mk.key))})">
           <circle r="6" fill={SERIES[mk.key].color} stroke="white" stroke-width="2" />
@@ -143,6 +154,21 @@
   .end-label {
     font-size: 13px;
     font-weight: 700;
+  }
+  .lag {
+    stroke: var(--text);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+  }
+  .lag-head {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  .lag-label {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--text);
   }
   .marker-label {
     font-size: 14px;

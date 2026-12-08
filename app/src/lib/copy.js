@@ -117,27 +117,45 @@ export function story4(ctx) {
       'The wage gains that come from improved learning in school also depend on the number of years children spend in school. Each additional learning-adjusted year of school is assumed to raise earnings by 12 percent.',
     steps: [
       `The effects on wages will not materialize instantaneously. Students who learn more start work years later: in this model, the first improved cohort is 15 in 2026 and starts work about ${b('five years after the reform')}.`,
-      `At the ${pace}, workers starting work in 2050 would earn ${b(pct(p.at(2050, 'entrant_wage_gain')))} more than without the improvement, and those starting in 2060, ${b(pct(p.at(2060, 'entrant_wage_gain')))} more.`,
-      'Workers already in the labor force are not affected (ignoring general equilibrium effects, as the HCI+ does). With working lives from 20 to 64, it takes about 45 years before all current workers are replaced by more highly skilled workers.',
-      `Improved cohorts make up ${b(pct(p.at(2050, 'treated_share')))} of workers aged 20-64 in 2050, and the earliest of them gained least, because learning had improved only a little by the time they finished school.`,
-      `By 2060, improved cohorts make up ${b(pct(p.at(2060, 'treated_share')))} of workers.`,
-      `By 2070, the share reaches ${b(pct(p.at(2070, 'treated_share')))}. Only workers aged 60 and over finished school before the reform began.`,
-      `From 2075, ${b('every worker')} aged 20-64 has been educated under the path, nearly 50 years after the reform began.`
+      `At the ${pace}, workers starting work in 2050 would earn ${b(pct(p.at(2050, 'entrant_wage_gain')))} more than without the improvement, and those starting in 2060, ${b(pct(p.at(2060, 'entrant_wage_gain')))} more.`
     ]
   };
 }
 
-// Story 5: capital adjusts gradually (point 4) ----------------------------------
+// Story 5: GDP per capita lags behind the wages of new workers ------------------
 
 export function story5(ctx) {
   const p = ctx.pace;
+  const share = (year) => b(pct(ctx.exposedShare(year)));
+  const exposure = [
+    `GDP per capita depends on the earnings of all workers, not only new ones. Workers already in the labor force are not affected (ignoring general equilibrium effects, as the HCI+ does). With working lives from 20 to 64, it takes about 45 years before all current workers are replaced by more highly skilled workers.`,
+    `Improved cohorts make up ${share(2050)} of workers aged 20-64 in 2050, and the earliest of them gained least, because learning had improved only a little by the time they finished school.`,
+    `By 2060, improved cohorts make up ${share(2060)} of workers.`,
+    `By 2070, the share reaches ${share(2070)}. Only workers aged 60 and over finished school before the reform began.`,
+    `From 2075, ${b('every worker')} aged 20-64 has been educated under the path, nearly 50 years after the reform began.`
+  ];
+  const base = { eyebrow: 'GDP per capita', title: 'GDP per capita lags behind the wages of new workers' };
+  if (ctx.frontier) {
+    return {
+      ...base,
+      steps: [
+        ...exposure,
+        `${b(ctx.name)} already scores at the edge of the evidence, so the paths here show no gain in wages or GDP per capita.`
+      ]
+    };
+  }
+  const wage = p.at(2050, 'entrant_wage_gain');
+  const lag = ctx.lagYear(wage);
   return {
-    eyebrow: 'GDP per capita',
-    title: 'GDP needs physical capital to catch up',
+    ...base,
     steps: [
-      `For higher earnings to become higher GDP per capita, physical capital also has to adjust. Without that response, GDP per capita in ${ctx.name} would be only ${b(pct(p.at(2050, 'gdp_no_capital'), 1))} higher in 2050.`,
-      `Physical and human capital are complements in production, but capital adjusts gradually, at a pace that depends mainly on the investment rate. Here the HCI+ is combined with the World Bank's ${b('Long-Term Growth Model')} (LTGM).`,
-      `GDP per capita would be ${b(pct(p.at(2050, 'gdp_capital'), 1))} higher in 2050 and ${b(pct(p.at(2060, 'gdp_capital'), 1))} higher in 2060. The full gain of about ${b(pct(p.long_run_gain))} arrives only in the next century, once every worker has been educated under the path and capital has adjusted.`
+      ...exposure,
+      `So in 2050, while new workers earn ${b(pct(wage))} more, average earnings across all workers aged 20-64 rise by only ${b(pct(p.at(2050, 'workforce_gain'), 1))}.`,
+      `GDP per capita rises by less still, ${b(pct(p.at(2050, 'gdp_capital'), 1))} in 2050. Earnings are about ${pct(ctx.laborShare)} of national income in ${ctx.name}, and physical capital adjusts only gradually to a more skilled workforce.`,
+      lag
+        ? `GDP per capita reaches the ${pct(wage)} gain of 2050's new workers only around ${b(lag)}, a lag of about ${b(`${Math.round((lag - 2050) / 5) * 5} years`)}.`
+        : `GDP per capita does not reach the ${pct(wage)} gain of 2050's new workers before 2100.`,
+      `The gap closes only once every worker has been exposed and capital has adjusted. The full gain of about ${b(pct(p.long_run_gain))} arrives in the next century.`
     ]
   };
 }

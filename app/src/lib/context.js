@@ -27,8 +27,23 @@ export function makeContext(country, core, pace) {
     Math.abs(r.level - level) < Math.abs(best.level - level) ? r : best
   );
 
+  // Share of workers aged 20-64 who were 15 or younger in the first reform
+  // year (2026), as in the age chart.
+  const exposedShare = (year) => {
+    const row = country.population.values[country.population.years.indexOf(year)];
+    if (!row) return null;
+    const total = row.reduce((s, v) => s + v, 0);
+    const exposed = row.reduce(
+      (s, v, i) => s + (year - country.population.ages[i] + 15 >= 2026 ? v : 0),
+      0
+    );
+    return exposed / total;
+  };
+
   return {
     iso: inputs.iso3c,
+    laborShare: inputs.labor_share,
+    exposedShare,
     name: inputs.country,
     hlo: inputs.hlo_2025,
     eys: inputs.eys_total,
@@ -40,6 +55,8 @@ export function makeContext(country, core, pace) {
     paceId: pace,
     paceInfo: paceById[pace],
     pace: paceData(pace),
+    // First year GDP per capita (capital adjusting) reaches a given gain.
+    lagYear: (gain) => paceData(pace).results.find((r) => r.gdp_capital >= gain)?.year ?? null,
     paces: { q50: paceData('q50'), q75: paceData('q75'), q95: paceData('q95') },
     gainAtStart: { q50: curveRow.q50, q75: curveRow.q75, q95: curveRow.q95 }
   };

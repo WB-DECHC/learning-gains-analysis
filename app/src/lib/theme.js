@@ -18,6 +18,7 @@ export const paceById = Object.fromEntries(PACES.map((p) => [p.id, p]));
 // Series of the wage and GDP chart (columns of the country results).
 export const SERIES = {
   entrant_wage_gain: { label: 'Wages of new workers', color: COPPER, dash: null },
+  workforce_gain: { label: 'Average wages, all workers', color: '#E3A97E', dash: null },
   treated_share: { label: 'Workers educated under the path', color: GREY, dash: '2 5' },
   gdp_no_capital: { label: 'GDP per capita, no capital response', color: NAVY, dash: '7 5' },
   gdp_capital: { label: 'GDP per capita, capital adjusts', color: NAVY, dash: null }
