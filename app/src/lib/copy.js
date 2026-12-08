@@ -99,7 +99,7 @@ export function story3(ctx) {
       `The path is built one year at a time: each year, the score rises by the gain observed at the score reached the year before. Gains start fast and slow as learning improves. At the ${b('typical')} pace, ${ctx.name} would score ${num(p.q50.milestones.hlo_2050)} in 2050.`,
       `At a ${b('rapid')} pace, ${ctx.name} would score ${b(num(p.q75.milestones.hlo_2050))} in 2050, ${oecdText('q75')}.`,
       `${b('Among the fastest')}, it would score ${num(p.q95.milestones.hlo_2050)} in 2050, ${oecdText('q95')}. This is a very ambitious path: only one in twenty of the changes observed was faster.`,
-      `Beyond a score of ${b(num(ctx.ceiling))}, about the level of Hong Kong SAR today, too few countries have been observed to say what fast progress looks like, so the paths stop there.`
+      `Beyond a score of ${b(num(ctx.ceiling))}, about the level of Hong Kong SAR today, too few countries have been observed to say what fast progress looks like, so the paths stop there. The Methodology tab explains this limit.`
     ]
   };
 }
@@ -111,7 +111,10 @@ export function story4(ctx) {
   const pace = `${ctx.paceInfo.name.toLowerCase()} pace`;
   return {
     eyebrow: 'Wages',
-    title: 'Wages rise only as better-educated cohorts start work',
+    title: 'Wages rise as better-educated cohorts start work',
+    lede: 'As test scores improve, so will earnings for new workers.',
+    finding:
+      'The wage gains that come from improved learning in school also depend on the number of years children spend in school. Each additional learning-adjusted year of school is assumed to raise earnings by 12 percent.',
     steps: [
       `The effects on wages will not materialize instantaneously. Students who learn more start work years later: in this model, the first improved cohort is 15 in 2026 and starts work about ${b('five years after the reform')}.`,
       `At the ${pace}, workers starting work in 2050 would earn ${b(pct(p.at(2050, 'entrant_wage_gain')))} more than without the improvement, and those starting in 2060, ${b(pct(p.at(2060, 'entrant_wage_gain')))} more.`,
@@ -183,6 +186,11 @@ export const methodology = {
     [
       'Learning paths',
       'Each path starts from the 2025 score. Each year, the score rises by the gain observed at the score reached the year before. Below the lowest starting score observed, the gain is held at its value there. Scores stop rising at 550, close to the highest level observed in enough countries to say what fast progress looks like. Past scores are shown for context and do not enter the projections.'
+    ],
+    [
+      'Why scores stop at 550',
+      'The paces can only be estimated where enough countries have been observed. The growth curves use starting scores observed in at least 10 countries, which run from about 330 to 552. Above that range, too few countries have sustained test records to say how fast top performers can still improve, and extending the curves would mean extrapolating beyond the data. Paths therefore stop rising at 550, a round number at the top of that range and about the level of Hong Kong SAR today. Only a handful of education systems score higher (Japan, Korea, Macao SAR, Russia and Singapore), and the paths show no further gain for them.',
+      'The limit matters mainly for the long run. Results for 2050 and 2060 depend less on it, because at the typical and rapid paces most countries are still well below 550 by then. The long-run gain, by contrast, rises with the end point: a higher limit would raise it for every country whose path reaches 550.'
     ],
     [
       'Earnings',
