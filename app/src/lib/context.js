@@ -33,7 +33,6 @@ export function makeContext(country, core, pace) {
     hlo: inputs.hlo_2025,
     eys: inputs.eys_total,
     history: country.history ?? [],
-    gain10: core.countries.find((c) => c.iso3c === inputs.iso3c)?.earnings_gain_10,
     oecd: core.parameters.oecd_average,
     ceiling: upper,
     frontier: inputs.hlo_2025 >= upper,

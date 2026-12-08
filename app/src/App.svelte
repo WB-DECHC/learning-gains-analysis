@@ -2,7 +2,6 @@
   import { loadCore, loadCountry } from './lib/data.js';
   import { makeContext } from './lib/context.js';
   import Hero from './lib/sections/Hero.svelte';
-  import Story1 from './lib/sections/Story1.svelte';
   import Story2 from './lib/sections/Story2.svelte';
   import Story3 from './lib/sections/Story3.svelte';
   import Story4 from './lib/sections/Story4.svelte';
@@ -70,7 +69,6 @@
   <main>
     {#if tab === 'story'}
       <Hero countries={core.countries} {ctx} bind:iso {goTo} />
-      <Story1 {ctx} />
       <Story2 {core} {ctx} />
       <Story3 {country} {ctx} />
       <Story4 {ctx} bind:pace />

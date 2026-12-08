@@ -30,7 +30,7 @@
 </script>
 
 <section class="scroller">
-  <div class="graphic" class:active>{@render graphic()}</div>
+  <div class="graphic" class:active><div class="frame">{@render graphic()}</div></div>
   <div class="steps" bind:this={stepsEl}>
     {#each steps as text, i}
       <div class="step" class:active={i === step} data-index={i} bind:this={stepEls[i]}>
@@ -43,10 +43,10 @@
 <style>
   .scroller {
     display: grid;
-    grid-template-columns: minmax(280px, 400px) 1fr;
+    grid-template-columns: minmax(260px, 340px) 1fr;
     grid-template-areas: 'steps graphic';
-    gap: 3rem;
-    max-width: 1280px;
+    gap: 2.5rem;
+    max-width: 1480px;
     margin: 0 auto;
     padding: 0 2rem;
   }
@@ -57,6 +57,14 @@
     height: calc(94vh - var(--bar));
     opacity: 0;
     transition: opacity 0.5s;
+    display: flex;
+    align-items: center;
+  }
+  /* Landscape chart, centred in the sticky area. */
+  .frame {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 100%;
   }
   .graphic.active {
     opacity: 1;
@@ -97,6 +105,10 @@
     .graphic {
       top: var(--bar);
       height: 58vh;
+    }
+    .frame {
+      aspect-ratio: auto;
+      height: 100%;
       background: white;
       z-index: 0;
     }

@@ -11,15 +11,15 @@ const b = (x) => `<b>${x}</b>`;
 // Hero -----------------------------------------------------------------------
 
 export const hero = {
-  eyebrow: 'Human Capital Project',
-  title: 'By how much will better learning raise GDP?',
+  eyebrow: 'People Chief Economist Office',
+  title: 'How much will improving learning increase earnings & GDP?',
   lede:
     'The Human Capital Index Plus (HCI+) quantifies by how much GDP per capita ' +
     'will increase if human capital increases. For modest changes, a 10-point ' +
     'increase in the HCI+ maps onto an increase in future earnings of about 10 ' +
     'percent and, in the long term, a similar increase in GDP per capita. But ' +
-    'the gains take time to arrive. This page shows how long, for any country ' +
-    'with HCI+ data.'
+    'the gains take time to arrive. This page shows the pace of improvement for ' +
+    'any country with HCI+ data.'
 };
 
 export function heroFinding(ctx) {
@@ -27,24 +27,14 @@ export function heroFinding(ctx) {
     return `Students in ${b(ctx.name)} already score ${num(ctx.hlo)}, at the edge of what fast improvers have been observed to achieve, so the paths here show no further gain.`;
   }
   const p = ctx.paces.q75;
-  const reach = ctx.aboveOecd
-    ? `its students already score above the current OECD average`
-    : p.milestones.year_oecd_average
-      ? `its students would reach the current OECD average around ${b(p.milestones.year_oecd_average)}`
-      : `its students would approach, but not reach, the current OECD average`;
-  return `If ${b(ctx.name)} improved learning at a rapid pace, ${reach}, and GDP per capita would be ${b(pct(p.at(2060, 'gdp_capital'), 1))} higher in 2060.`;
-}
-
-// Story 1: the payoff depends on years of school (point 1), text only --------
-
-export function story1(ctx) {
-  return {
-    eyebrow: 'First',
-    title: 'The payoff from better learning depends on how long children stay in school',
-    paragraphs: [
-      `What matters here is the effect of changing one component of the HCI+, learning, or, if you prefer, the cost of poor learning outcomes: the learning crisis. Raising harmonized test scores by 10 points (close to raising a country's PISA scores by 10 points) increases future earnings, but by how much depends on ${b('expected years of schooling')}. If very few people go to school, or go for only a few years, the increase in earnings of the average person will be a lot lower than if everyone attends school for 12 years. The effect of increasing school quality by 10 points will be a lot larger in, say, Brazil or China than in Afghanistan. In ${b(ctx.name)}, with ${num(ctx.eys, 1)} expected years of school, a 10-point increase in test scores raises earnings by ${b(pct(ctx.gain10, 1))}.`
-    ]
-  };
+  const gdp = b(pct(p.at(2060, 'gdp_capital'), 1));
+  if (ctx.aboveOecd) {
+    return `${b(ctx.name)} already sits above the current OECD average. With further improvements, GDP per capita would be ${gdp} higher in 2060.`;
+  }
+  const reach = p.milestones.year_oecd_average
+    ? `its students would reach the current OECD average around ${b(p.milestones.year_oecd_average)}`
+    : `its students would approach, but not reach, the current OECD average`;
+  return `If ${b(ctx.name)} improved learning at the pace seen for the top improving countries, ${reach}, and GDP per capita would be ${gdp} higher in 2060.`;
 }
 
 // Story 2: a realistic pace of improvement (point 2) ---------------------------
@@ -58,11 +48,11 @@ export function story2(ctx) {
     eyebrow: 'Second',
     title: 'How fast can learning realistically improve?',
     steps: [
-      'To come up with numbers, you have to assume how quickly a country can improve its education system. The Democratic Republic of Congo will not match learning levels in Japan overnight. So what is a realistic rate of improvement from one year to the next?',
-      `Each dot is a ${b('sustained change in learning')} in one country: three rounds of the same international or regional test (such as PISA or TIMSS) over at least six years, up to 2019. There are 480 such periods in 110 countries.`,
-      `Earlier estimates for Latin America took the country in the region that improved most quickly over a sustained period, ${b('Peru')}, at about 4 points a year, as the maximum achievable. (The state of Ceará in Northeast Brazil improved learning even faster over a decade, through performance-based financing and technical assistance to schools.)`,
-      `Not every country improved. ${b('Cameroon')} and ${b('Malaysia')} saw very large declines. A few improved much faster than Peru: ${b('Qatar')}, starting far below what its income would predict, and ${b('South Africa')}, where the grade tested also changed.`,
-      `Improvements are a lot easier at low levels of learning than when a country is trying to excel and move to the frontier. The lines show the pace at each level: ${b('typical')} (the median), ${b('rapid')} (75th percentile) and ${b('among the fastest')} (95th percentile) of the changes observed.`,
+      'Learning cannot improve overnight. For example, the Democratic Republic of Congo will not match learning levels in Japan over a short period. So what is a realistic rate of improvement from one year to the next?',
+      `Each dot is a ${b('sustained change in learning')} in one country. To be included, a country must have three rounds of the same international or regional test (such as PISA or TIMSS) over at least six years. There are 480 such periods in 110 countries.`,
+      `For example, ${b('Peru')} improved learning at a rate of about 4 points a year. The state of Ceará in Northeast Brazil improved learning even faster over a decade (approximately 10 points per year), through performance-based financing and technical assistance to schools.`,
+      `Countries have seen a range of outcomes, and not every country improved. ${b('Cameroon')} and ${b('Malaysia')} saw large declines. A few improved much faster than Peru: ${b('Qatar')}, starting far below what its income would predict, and ${b('South Africa')}, although the grade tested also changed.`,
+      `Improvements may be faster at low levels of learning compared to a country already close to the frontier. The lines show the pace at each level: ${b('typical')} (the median), ${b('rapid')} (75th percentile) and ${b('among the fastest')} (95th percentile) of the changes observed.`,
       last
     ]
   };
@@ -120,7 +110,7 @@ export function story4(ctx) {
   const p = ctx.pace;
   const pace = `${ctx.paceInfo.name.toLowerCase()} pace`;
   return {
-    eyebrow: 'Third',
+    eyebrow: 'Second',
     title: 'Wages rise only as better-educated cohorts start work',
     steps: [
       `The effects on wages will not materialize instantaneously. Students who learn more start work years later: in this model, the first improved cohort is 15 in 2026 and starts work about ${b('five years after the reform')}.`,
@@ -136,7 +126,7 @@ export function story4(ctx) {
 export function story5(ctx) {
   const p = ctx.pace;
   return {
-    eyebrow: 'Fourth',
+    eyebrow: 'Third',
     title: 'GDP needs physical capital to catch up',
     steps: [
       `For higher earnings to become higher GDP per capita, physical capital also has to adjust. Without that response, GDP per capita in ${ctx.name} would be only ${b(pct(p.at(2050, 'gdp_no_capital'), 1))} higher in 2050.`,
