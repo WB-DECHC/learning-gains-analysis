@@ -11,8 +11,9 @@
   let step = $state(0);
   let text = $derived(story4(ctx));
 
-  // Steps 1-2: wages of new workers. Steps 3-4: workers by age, with the
-  // cohorts educated under the path coloured.
+  // Steps 1-2: wages of new workers. Steps 3-7: workers by age, one year per
+  // step, with the cohorts educated under the path coloured.
+  const pyramidYears = [2040, 2050, 2060, 2070, 2080];
   let markers = $derived(
     step === 1 ? [{ key: 'entrant_wage_gain', year: 2050 }, { key: 'entrant_wage_gain', year: 2060 }] : []
   );
@@ -37,7 +38,7 @@
         <PyramidChart
           population={country.population}
           results={ctx.pace.results}
-          year={step === 2 ? 2040 : 2050}
+          year={pyramidYears[Math.min(step - 2, pyramidYears.length - 1)]}
           showGain={step >= 3}
         />
       </div>

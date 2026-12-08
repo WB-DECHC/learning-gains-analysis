@@ -116,7 +116,10 @@ export function story4(ctx) {
       `The effects on wages will not materialize instantaneously. Students who learn more start work years later: in this model, the first improved cohort is 15 in 2026 and starts work about ${b('five years after the reform')}.`,
       `At the ${pace}, workers starting work in 2050 would earn ${b(pct(p.at(2050, 'entrant_wage_gain')))} more than without the improvement, and those starting in 2060, ${b(pct(p.at(2060, 'entrant_wage_gain')))} more.`,
       'Workers already in the labor force are not affected (ignoring general equilibrium effects, as the HCI+ does). With working lives from 20 to 64, it takes about 45 years before all current workers are replaced by more highly skilled workers.',
-      `Improved cohorts make up ${b(pct(p.at(2050, 'treated_share')))} of workers aged 20-64 in 2050, and the earliest of them gained least, because learning had improved only a little by the time they finished school.`
+      `Improved cohorts make up ${b(pct(p.at(2050, 'treated_share')))} of workers aged 20-64 in 2050, and the earliest of them gained least, because learning had improved only a little by the time they finished school.`,
+      `By 2060, improved cohorts make up ${b(pct(p.at(2060, 'treated_share')))} of workers.`,
+      `By 2070, the share reaches ${b(pct(p.at(2070, 'treated_share')))}. Only workers aged 60 and over finished school before the reform began.`,
+      `From 2075, ${b('every worker')} aged 20-64 has been educated under the path, nearly 50 years after the reform began.`
     ]
   };
 }
