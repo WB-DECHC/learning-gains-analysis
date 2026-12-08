@@ -85,7 +85,12 @@
           <button class="dl" onclick={() => savePng(gainsFrame, 'wages_gdp', gainsTitle)}>PNG</button>
         </div>
         <div class="frame" bind:this={gainsFrame}>
-          <GainsChart rows={ctx.pace.results} longRun={ctx.pace.long_run_gain} />
+          <GainsChart
+            rows={ctx.pace.results}
+            visible={['entrant_wage_gain', 'gdp_capital']}
+            labels={{ gdp_capital: 'GDP per capita' }}
+            longRun={ctx.pace.long_run_gain}
+          />
         </div>
       </figure>
     </div>

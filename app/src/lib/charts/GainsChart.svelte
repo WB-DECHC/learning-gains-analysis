@@ -15,6 +15,7 @@
     rows,
     visible = ['entrant_wage_gain', 'gdp_no_capital', 'gdp_capital'],
     markers = [],
+    labels = {},
     longRun = null,
     firstWork = null,
     yLabel = "Increase over no improvement in learning"
@@ -50,7 +51,7 @@
   let last = $derived(rows[rows.length - 1]);
   let endLabels = $derived(
     dodge(
-      visible.map((k) => ({ key: k, ...SERIES[k], y: y(last[k]) })),
+      visible.map((k) => ({ key: k, ...SERIES[k], label: labels[k] ?? SERIES[k].label, y: y(last[k]) })),
       36
     )
   );

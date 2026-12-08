@@ -83,21 +83,21 @@
       {/if}
 
       {#if narrow}
-        <text class="share-line" x="0" y="-36">{pct(share)} educated under the path</text>
+        <text class="share-line" x="0" y="-36">{pct(share)} exposed to improved learning</text>
       {:else}
       <g transform="translate({iw + 16},0)">
         <text class="halo share" y={ih * 0.72}>
           <tspan x="0" class="share-value">{pct(share)}</tspan>
           <tspan x="0" dy="1.4em">of workers aged 20-64</tspan>
-          <tspan x="0" dy="1.25em">educated under the path</tspan>
+          <tspan x="0" dy="1.25em">exposed to improved learning</tspan>
         </text>
         <g transform="translate(0,{ih * 0.08})">
           <rect width="14" height="14" fill={COPPER} />
-          <text class="key" x="22" y="11">Educated under the path</text>
+          <text class="key" x="22" y="11">Exposed to improved learning</text>
           <rect y="24" width="14" height="14" fill="var(--grey-light)" />
-          <text class="key" x="22" y="35">Older than 15 in 2026</text>
+          <text class="key" x="22" y="35">Not exposed<tspan class="note" x="22" dy="1.2em">(older than 15 in 2026)</tspan></text>
           {#if showGain}
-            <text class="key note" y="62">Darker: larger earnings gain</text>
+            <text class="key note" y="78">Darker: larger earnings gain</text>
           {/if}
         </g>
       </g>
