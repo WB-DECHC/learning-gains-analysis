@@ -17,9 +17,10 @@ There are three steps.
      spans at least six years and ends by 2019.
    - Gain is the OLS slope of HLO on year. Level is the fitted HLO at the
      start of the period. Declines are kept.
-   - Quantile regressions of the gain on a B-spline of the level (4 degrees
-     of freedom) give the 50th, 75th and 95th percentile paces, plus the
-     mean.
+   - Quantile regressions of the gain on a quadratic in the level give the
+     50th, 75th and 95th percentile paces, plus the mean. The quadratic
+     replaced a B-spline (4 degrees of freedom), which spiked at the ends of
+     the support where data are thin (`compare_curve_forms.R`).
    - The curves are used only over levels observed in at least 10 countries
      (HLO 330 to 552).
 2. **Learning paths.** L[t+1] = L[t] + g(L[t]), starting from the 2025 HLO in
@@ -123,7 +124,9 @@ learning, with capital accumulating as in the LTGM. The full gain of about
 educated under the path and capital has adjusted. To reproduce the
 example, set `pace_quantiles <- c(0.50, 0.80)`, `figure_pace <- "q80"`
 and `hlo_ceiling <- 552` (the note's end point) in
-`code/functions/settings.R`.
+`code/functions/settings.R`, and use the B-spline curve of the note
+(`curve_formula <- gain ~ splines::bs(level, df = 4)` in
+`code/02_growth_curve.R`).
 
 The lesson is that assumptions should be realistic at each step: how fast
 reforms raise achievement, how achievement raises wages, and how wages
@@ -137,12 +140,14 @@ by the next generation.
 
 | Pace | HLO 2050 | Reaches OECD average (503) | GDP per capita 2050 | GDP per capita 2060 | Long run |
 |---|---|---|---|---|---|
-| 50th percentile | 436 | 2146 | 1.0% | 2.3% | 27% |
-| 75th percentile | 474 | 2064 | 2.1% | 4.8% | 38% |
-| 95th percentile | 520 | 2046 | 3.6% | 8.1% | 38% |
+| 50th percentile | 434 | 2184 | 1.0% | 2.2% | 25% |
+| 75th percentile | 465 | 2072 | 1.9% | 4.3% | 38% |
+| 95th percentile | 523 | 2045 | 4.0% | 8.7% | 38% |
 
 **Caveats**
 
+- At the 50th percentile, the quadratic gain falls to about zero near 550,
+  so the typical path levels off around 506 rather than at the ceiling.
 - Paths stop at 550, so the long-run gain depends on that end point. Results
   for 2050 and 2060 depend much less on it.
 - Countries already at or above 550 (Japan, Korea, Macao SAR, Russia,
@@ -152,7 +157,7 @@ by the next generation.
 
 ### Checks
 
-- With an 80th percentile pace and `hlo_ceiling <- 552`, the code reproduces the earlier India note
+- With an 80th percentile pace, `hlo_ceiling <- 552` and the B-spline curve, the code reproduces the earlier India note
   exactly: HLO 488 in 2050, the OECD average in 2056, GDP gains of 2.6%
   (2050) and 5.8% (2060), and 38% in the long run. The earlier analysis is
   in OneDrive, `GGHCE/HCI/Analysis/Learning_Gains_Analysis`.
@@ -235,9 +240,14 @@ browser needs to port four short functions from `cohort_model.R`:
 
 `app/` holds a scrollytelling prototype built on these files: Svelte 5,
 Vite and d3, in the style of the Atlas. Its text follows the December 2026
-note. It walks through four points: years of school, the pace of
-improvement, workforce turnover and capital adjustment. An Explore panel
-offers a country selector and a choice of pace.
+note. Three tabs organize the page:
+
+- **The story** walks through four points: years of school, the pace of
+  improvement, workforce turnover and capital adjustment.
+- **Country dashboard** offers a country selector and a choice of pace,
+  with downloads of the charts (PNG) and of the country's test score paths
+  and wage and GDP gains for all three paces (CSV).
+- **Methodology** describes the data and each step of the model.
 
 - To run it: `cd app`, `npm install`, then `npm run dev`. See
   `app/README.md`.
@@ -249,7 +259,7 @@ offers a country selector and a choice of pace.
 
 - Windows 11; R 4.5.1.
 - R packages: here, dplyr, tidyr, readr, purrr, ggplot2, ggrepel, scales,
-  quantreg, splines, jsonlite.
+  quantreg, splines (sensitivity only), jsonlite.
 - No internet access needed. Runtime about 30 seconds. Storage about 35 MB.
 
 ## Code description

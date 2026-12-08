@@ -188,7 +188,7 @@ export const methodology = {
     [
       'How fast learning improves',
       'A change in learning is measured within the same assessment (PISA, TIMSS, PIRLS, LLECE, PASEC, SACMEQ or PILNA) over three consecutive rounds spanning at least six years, up to 2019 to avoid the disruption of COVID-19 school closures. This gives 480 periods in 110 countries, with starting scores from about 330 to 550.',
-      'The paces are quantile regressions of the annual change in scores on the starting score, at the 50th (typical), 75th (rapid) and 95th (among the fastest) percentiles, following Mahler and others (2026). The starting score enters as a flexible curve (a B-spline), so the pace can differ at each level.'
+      'The paces are quantile regressions of the annual change in scores on the starting score, at the 50th (typical), 75th (rapid) and 95th (among the fastest) percentiles, following Mahler and others (2026). The starting score enters as a quadratic, so the pace can slow smoothly as learning improves, without spikes at the ends of the data.'
     ],
     [
       'Learning paths',

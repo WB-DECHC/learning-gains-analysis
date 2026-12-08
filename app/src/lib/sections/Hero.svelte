@@ -2,7 +2,7 @@
   import CountrySelect from '../CountrySelect.svelte';
   import { hero, heroFinding } from '../copy.js';
 
-  let { countries, ctx, iso = $bindable() } = $props();
+  let { countries, ctx, iso = $bindable(), goTo } = $props();
 </script>
 
 <section class="hero">
@@ -16,13 +16,16 @@
     {#if ctx}
       <p class="finding">{@html heroFinding(ctx)}</p>
     {/if}
-    <div class="scroll-cue" aria-hidden="true">Scroll to see how<span>↓</span></div>
+    <div class="actions">
+      <div class="scroll-cue" aria-hidden="true">Scroll to see how<span>↓</span></div>
+      <button class="jump" onclick={() => goTo('explore')}>Or go straight to the country dashboard →</button>
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    min-height: 100vh;
+    min-height: calc(100vh - var(--bar));
     display: flex;
     align-items: center;
     background:
@@ -67,8 +70,28 @@
     border-left: 4px solid var(--copper);
     box-shadow: 0 6px 24px rgba(16, 14, 43, 0.06);
   }
-  .scroll-cue {
+  .actions {
     margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .jump {
+    font: inherit;
+    font-weight: 700;
+    color: var(--navy);
+    background: white;
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    padding: 0.7rem 1.2rem;
+    cursor: pointer;
+  }
+  .jump:hover {
+    background: var(--navy);
+    color: white;
+  }
+  .scroll-cue {
     color: var(--grey);
     font-size: 0.95rem;
     display: flex;

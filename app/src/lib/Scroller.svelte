@@ -53,8 +53,8 @@
   .graphic {
     grid-area: graphic;
     position: sticky;
-    top: 8vh;
-    height: 84vh;
+    top: calc(var(--bar) + 3vh);
+    height: calc(94vh - var(--bar));
     opacity: 0;
     transition: opacity 0.5s;
   }
@@ -95,7 +95,7 @@
       padding: 0 1rem;
     }
     .graphic {
-      top: 0;
+      top: var(--bar);
       height: 58vh;
       background: white;
       z-index: 0;

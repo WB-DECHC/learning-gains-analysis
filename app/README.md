@@ -26,7 +26,8 @@ npm run preview   # serve app/dist
 `code/05_export_app_data.R`) into `public/data`. After rerunning the R code,
 rerun `npm run dev` or `npm run build` to pick up the new numbers.
 
-To open a given country, add it to the link, for example `?country=BRA`.
+To open a given country or tab, add it to the link, for example
+`?country=BRA&tab=explore` (tabs: `story`, `explore`, `methodology`).
 
 ## Publish to GitHub Pages
 
@@ -54,7 +55,9 @@ enabling Pages.
 |---|---|
 | `src/App.svelte` | Loads data, holds the selected country and pace, lays out the sections |
 | `src/lib/copy.js` | All page text |
-| `src/lib/sections/` | Hero, a text section on years of school, four scroll stories, Explore panel, closing and methodology |
+| `src/lib/sections/` | Story tab (hero, a text section on years of school, four scroll stories, closing), dashboard (`Explore`) and `Methodology` |
+| `src/lib/TabBar.svelte` | Sticky bar with the three tabs |
+| `src/lib/download.js` | CSV downloads of the country data and PNG export of the charts |
 | `src/lib/charts/` | Spells scatter, path chart (past scores and projections), gains chart, axis |
 | `src/lib/Scroller.svelte` | Sticky graphic with scrolling steps |
 | `src/lib/context.js` | Values about the selected country used by text and charts |

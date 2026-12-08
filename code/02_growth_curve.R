@@ -1,8 +1,10 @@
 # 02_growth_curve.R
 # How fast do test scores rise at each level of learning? Following Mahler et
 # al. (2026, PRWP 11350), the annual change in harmonized test scores (HLO) is
-# modelled as a function of the HLO level with quantile regressions on
-# B-splines. The 50th, 75th and 95th quantiles (settings.R) give paces of
+# modelled as a function of the HLO level with quantile regressions on a
+# quadratic in the level. The quadratic avoids the spikes a B-spline shows at
+# the ends of the support, where data are thin (compare_curve_forms.R). The
+# 50th, 75th and 95th quantiles (settings.R) give paces of
 # improvement from typical to among the fastest observed at the same level.
 #
 # 1. Sample: international and regional assessments, rounds up to 2019
@@ -11,7 +13,7 @@
 #    three consecutive rounds spanning at least six years. Gain = OLS slope of
 #    HLO on year (points a year); level = fitted HLO at the window start.
 #    Declines are kept: the quantiles describe all trends, not only gains.
-# 3. Curves: rq(gain ~ bs(level, df = 4)) at each pace quantile, and the mean
+# 3. Curves: rq(gain ~ level + level^2) at each pace quantile, and the mean
 #    (least squares), used only over levels informed by at least 10 countries.
 #
 # Inputs: data/inputs/hlo_test_panel.csv, country_inputs.csv
@@ -26,7 +28,6 @@ library(purrr)
 library(ggplot2)
 library(ggrepel)
 library(quantreg)
-library(splines)
 
 source(here("code", "functions", "settings.R"))
 source(here("code", "functions", "plot_functions.R"))
@@ -38,7 +39,7 @@ figure_dir <- here("output", "figures")
 last_round <- 2019
 rounds_per_window <- 3
 min_window_years <- 6
-spline_df <- 4
+curve_formula <- gain ~ level + I(level^2)
 min_countries_support <- 10
 # Spells labelled in Figure 1: extremes (Qatar, Cameroon), large countries
 # and notable outliers among countries of 5 million or more.
@@ -107,11 +108,11 @@ level_grid <- tibble(level = seq(ceiling(support$lower),
                                  floor(support$upper), by = 1))
 
 quantile_curves <- map(pace_quantiles, function(tau) {
-  fit <- rq(gain ~ bs(level, df = spline_df), tau = tau, data = spells)
+  fit <- rq(curve_formula, tau = tau, data = spells)
   predict(fit, newdata = level_grid)
 }) |>
   set_names(pace_names)
-fit_mean <- lm(gain ~ bs(level, df = spline_df), data = spells)
+fit_mean <- lm(curve_formula, data = spells)
 
 growth_curve <- bind_cols(level_grid, as_tibble(quantile_curves)) |>
   mutate(mean = predict(fit_mean, newdata = level_grid))

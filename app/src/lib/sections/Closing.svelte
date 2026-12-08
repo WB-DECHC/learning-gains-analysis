@@ -1,23 +1,18 @@
+<!-- End of the story, with links to the dashboard and the methodology. -->
 <script>
-  import { closing, methodology } from '../copy.js';
+  import { closing } from '../copy.js';
+
+  let { goTo } = $props();
 </script>
 
 <section class="closing">
   <div class="inner">
     <h2>{closing.title}</h2>
     {#each closing.paragraphs as p}<p class="big">{p}</p>{/each}
-  </div>
-</section>
-
-<section class="method" id="methodology">
-  <div class="inner">
-    <h3>{methodology.title}</h3>
-    <p class="intro">{methodology.intro}</p>
-    {#each methodology.sections as [heading, ...paragraphs]}
-      <h4>{heading}</h4>
-      {#each paragraphs as p}<p>{@html p}</p>{/each}
-    {/each}
-    <p class="note">{methodology.note}</p>
+    <div class="next">
+      <button class="primary" onclick={() => goTo('explore')}>Explore your country →</button>
+      <button class="secondary" onclick={() => goTo('methodology')}>Read the methodology</button>
+    </div>
   </div>
 </section>
 
@@ -40,30 +35,28 @@
     line-height: 1.65;
     font-weight: 300;
   }
-  .method {
-    padding: 4rem 2rem 6rem;
-    background: var(--grey-lightest);
-  }
-  h3 {
-    font-size: 1.6rem;
-    margin: 0 0 0.5rem;
-  }
-  h4 {
-    font-size: 1.05rem;
-    margin: 2rem 0 0.4rem;
-    color: var(--navy);
-  }
-  .method p {
-    line-height: 1.65;
-    color: #3c3a55;
-    margin: 0 0 0.8rem;
-  }
-  .intro {
-    font-size: 1.05rem;
-  }
-  .note {
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin-top: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--grey);
+  }
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .primary {
+    background: var(--copper);
+    color: white;
+    border: 2px solid var(--copper);
+  }
+  .secondary {
+    background: none;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.5);
   }
 </style>

@@ -1,8 +1,9 @@
 # compare_curve_forms.R
-# Sensitivity: B-spline (main) against a quadratic in the starting level for
-# the quantile regressions of 02_growth_curve.R. The quadratic is smoother
-# and avoids the spikes of the spline at the ends of the support, where data
-# are thin. Not part of 00_master.R; run after it to compare.
+# Sensitivity: quadratic in the starting level (main, 02_growth_curve.R)
+# against a B-spline (4 degrees of freedom, the earlier specification) for
+# the pace quantile regressions. The quadratic is smoother and avoids the
+# spikes of the spline at the ends of the support, where data are thin. Not
+# part of 00_master.R; run after it to compare.
 #
 # Inputs: output/tables/growth_spells.csv, growth_curve.csv,
 #   growth_curve_support.csv; data/inputs/country_inputs.csv
@@ -16,6 +17,7 @@ library(tidyr)
 library(purrr)
 library(ggplot2)
 library(quantreg)
+library(splines)
 
 source(here("code", "functions", "settings.R"))
 source(here("code", "functions", "cohort_model.R"))
@@ -25,22 +27,23 @@ figure_dir <- here("output", "figures")
 
 spells <- read_csv(file.path(table_dir, "growth_spells.csv"),
                    show_col_types = FALSE)
-spline_curve <- read_csv(file.path(table_dir, "growth_curve.csv"),
-                         show_col_types = FALSE)
+quadratic_curve <- read_csv(file.path(table_dir, "growth_curve.csv"),
+                            show_col_types = FALSE) |>
+  select(level, all_of(pace_names))
 countries <- read_csv(here("data", "inputs", "country_inputs.csv"),
                       show_col_types = FALSE)
 
-# Quadratic quantile regressions on the same support grid.
-grid <- select(spline_curve, level)
-quadratic_curve <- grid |>
+# B-spline quantile regressions on the same support grid.
+grid <- select(quadratic_curve, level)
+spline_curve <- grid |>
   bind_cols(map(set_names(pace_quantiles, pace_names), function(tau) {
-    fit <- rq(gain ~ level + I(level^2), tau = tau, data = spells)
+    fit <- rq(gain ~ bs(level, df = 4), tau = tau, data = spells)
     predict(fit, newdata = grid)
   }) |> as_tibble())
 
 curves <- bind_rows(
-  `B-spline` = select(spline_curve, level, all_of(pace_names)),
-  Quadratic = quadratic_curve,
+  `Quadratic (main)` = quadratic_curve,
+  `B-spline` = spline_curve,
   .id = "form"
 )
 

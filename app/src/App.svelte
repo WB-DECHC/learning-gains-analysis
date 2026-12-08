@@ -9,10 +9,22 @@
   import Story5 from './lib/sections/Story5.svelte';
   import Explore from './lib/sections/Explore.svelte';
   import Closing from './lib/sections/Closing.svelte';
+  import Methodology from './lib/sections/Methodology.svelte';
+  import TabBar from './lib/TabBar.svelte';
+
+  // Three views of the page; the view can be set in the link, e.g. ?tab=explore.
+  const tabs = [
+    { id: 'story', label: 'The story' },
+    { id: 'explore', label: 'Country dashboard' },
+    { id: 'methodology', label: 'Methodology' }
+  ];
+  const params = new URLSearchParams(location.search);
+  let tab = $state(tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'story');
+  const goTo = (id) => (tab = id);
 
   // Selected country and pace, shared by every section. The country can be
   // set in the link, e.g. ?country=BRA.
-  let iso = $state(new URLSearchParams(location.search).get('country')?.toUpperCase() ?? 'IND');
+  let iso = $state(params.get('country')?.toUpperCase() ?? 'IND');
   let pace = $state('q75');
 
   let core = $state(null);
@@ -38,6 +50,14 @@
     history.replaceState(null, '', url);
   });
 
+  // Each view opens at the top, and the link records it.
+  $effect(() => {
+    const url = new URL(location.href);
+    url.searchParams.set('tab', tab);
+    history.replaceState(null, '', url);
+    window.scrollTo(0, 0);
+  });
+
   let ctx = $derived(core && country ? makeContext(country, core, pace) : null);
 </script>
 
@@ -46,15 +66,21 @@
 {:else if !core || !ctx}
   <p class="status">Loading…</p>
 {:else}
+  <TabBar {tabs} bind:value={tab} />
   <main>
-    <Hero countries={core.countries} {ctx} bind:iso />
-    <Story1 {ctx} />
-    <Story2 {core} {ctx} />
-    <Story3 {country} {ctx} />
-    <Story4 {ctx} bind:pace />
-    <Story5 {ctx} />
-    <Explore {core} {country} {ctx} bind:iso bind:pace />
-    <Closing />
+    {#if tab === 'story'}
+      <Hero countries={core.countries} {ctx} bind:iso {goTo} />
+      <Story1 {ctx} />
+      <Story2 {core} {ctx} />
+      <Story3 {country} {ctx} />
+      <Story4 {ctx} bind:pace />
+      <Story5 {ctx} />
+      <Closing {goTo} />
+    {:else if tab === 'explore'}
+      <Explore {core} {country} {ctx} bind:iso bind:pace />
+    {:else}
+      <Methodology />
+    {/if}
   </main>
 {/if}
 
