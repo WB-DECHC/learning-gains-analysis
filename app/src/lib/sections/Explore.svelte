@@ -21,7 +21,7 @@
       value: `${pct(ctx.pace.at(2050, 'gdp_capital'), 1)} / ${pct(ctx.pace.at(2060, 'gdp_capital'), 1)}`,
       sub: 'in 2050 / 2060'
     },
-    { label: 'Long-run gain', value: pct(ctx.pace.long_run_gain), sub: 'once all workers and capital have adjusted' }
+    { label: 'Long-run gain', value: pct(ctx.pace.long_run_gain), sub: 'at every pace, once scores reach 550 and all workers and capital have adjusted' }
   ]);
 
   let pathFrame = $state();

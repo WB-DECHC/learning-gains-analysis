@@ -74,13 +74,15 @@ stopifnot(
 )
 write_csv(results, file.path(table_dir, "wage_gdp_gains.csv"))
 
-# Long-run gain: earnings gain of cohorts educated once the path has reached
-# its plateau. With all workers treated and capital adjusted, GDP per capita
-# rises by the same proportion.
-long_run <- cohort_gains |>
-  group_by(iso3c, pace) |>
-  summarise(hlo_gain = max(hlo_gain), .groups = "drop") |>
-  left_join(select(countries, iso3c, eys_total), by = "iso3c") |>
+# Long-run gain: earnings gain of cohorts educated once scores reach the
+# ceiling. Every pace keeps rising until the ceiling (the typical pace only
+# very slowly), so the pace changes the timing but not the end point. With
+# all workers treated and capital adjusted, GDP per capita rises by the same
+# proportion.
+long_run <- expand_grid(select(countries, iso3c, hlo_2025, eys_total),
+                        pace = pace_names) |>
+  mutate(hlo_gain = pmax(hlo_ceiling - hlo_2025, 0)) |>
+  select(iso3c, pace, hlo_gain, eys_total) |>
   mutate(long_run_gain = earnings_gain(hlo_gain, eys_total)) |>
   select(-eys_total)
 write_csv(long_run, file.path(table_dir, "long_run_gains.csv"))

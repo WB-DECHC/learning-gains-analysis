@@ -156,7 +156,7 @@ export function story5(ctx) {
       lag
         ? `GDP per capita reaches the ${pct(wage)} gain of 2050's new workers only around ${b(lag)}, a lag of about ${b(`${Math.round((lag - 2050) / 5) * 5} years`)}.`
         : `GDP per capita does not reach the ${pct(wage)} gain of 2050's new workers before 2100.`,
-      `The gap closes only once every worker has been exposed and capital has adjusted. The full gain of about ${b(pct(p.long_run_gain))} arrives in the next century.`
+      `The gap closes only once scores reach 550, every worker has been exposed and capital has adjusted. The full gain is about ${b(pct(p.long_run_gain))}, the same at every pace: a faster pace brings it sooner.`
     ]
   };
 }
@@ -209,7 +209,7 @@ export const methodology = {
     [
       'Why scores stop at 550',
       'The paces can only be estimated where enough countries have been observed. The growth curves use starting scores observed in at least 10 countries, which run from about 330 to 552. Above that range, too few countries have sustained test records to say how fast top performers can still improve, and extending the curves would mean extrapolating beyond the data. Paths therefore stop rising at 550, a round number at the top of that range and about the level of Hong Kong SAR today. Only a handful of education systems score higher (Japan, Korea, Macao SAR, Russia and Singapore), and the paths show no further gain for them.',
-      'The limit matters mainly for the long run. Results for 2050 and 2060 depend less on it, because at the typical and rapid paces most countries are still well below 550 by then. The long-run gain, by contrast, rises with the end point: a higher limit would raise it for every country whose path reaches 550.'
+      'The limit matters mainly for the long run. Results for 2050 and 2060 depend less on it, because at the typical and rapid paces most countries are still well below 550 by then. The long-run gain, by contrast, rises with the end point: a higher limit would raise it for every country now below 550.'
     ],
     [
       'Earnings',
@@ -222,7 +222,7 @@ export const methodology = {
     [
       'GDP per capita',
       'GDP follows the World Bank Long-Term Growth Model with human capital (LTGM-HC, v5.74). Relative to no improvement, output is <em>k</em><sup>1−α</sup>(1 + <em>w</em>)<sup>α</sup>, where <em>w</em> is the workforce earnings gain, α the labor share (bounded between 0.45 and 0.70) and <em>k</em> physical capital relative to no improvement. Without a capital response, <em>k</em> stays at 1. With it, capital grows with investment, net of depreciation. Gaps in the LTGM parameters (21 countries) are filled with the income-group average.',
-      'The long-run gain is the level GDP per capita approaches once every worker has been educated under the path and capital has adjusted.'
+      'The long-run gain is the level GDP per capita approaches once scores reach 550, every worker has been educated at that level and capital has adjusted. It is the same at every pace, since all three paces keep rising until 550 (the typical pace very slowly at high scores). The pace determines how soon the gain arrives.'
     ]
   ],
   note: 'Prototype. People Chief Economist Office, World Bank. Figures are preliminary.'
