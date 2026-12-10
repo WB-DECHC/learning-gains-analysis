@@ -35,8 +35,11 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
-      # Copies output/app_data into the site and builds app/dist.
+      # Copies output/app_data into the site and builds app/dist. Google
+      # Analytics (traffic analytics) loads only when its ID is set here.
       - run: npm run build
+        env:
+          VITE_GA_ID: G-1M0V5TBC7M
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

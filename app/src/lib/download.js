@@ -2,6 +2,7 @@
 // charts as PNG images.
 
 import { PACES } from './theme.js';
+import { track } from './analytics.js';
 
 const SOURCE = [
   'Source: Learning gains explorer (prototype), People Chief Economist Office, World Bank.',
@@ -17,6 +18,7 @@ function saveBlob(blob, filename) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+  track('data_download', { file_name: filename });
 }
 
 /** Rows (objects) to CSV text, with the given columns in order. */

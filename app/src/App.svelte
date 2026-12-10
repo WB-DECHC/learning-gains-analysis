@@ -10,6 +10,8 @@
   import Closing from './lib/sections/Closing.svelte';
   import Methodology from './lib/sections/Methodology.svelte';
   import TabBar from './lib/TabBar.svelte';
+  import { track } from './lib/analytics.js';
+  import { paceById } from './lib/theme.js';
 
   // Three views of the page; the view can be set in the link, e.g. ?tab=explore.
   const tabs = [
@@ -55,6 +57,22 @@
     url.searchParams.set('tab', tab);
     history.replaceState(null, '', url);
     window.scrollTo(0, 0);
+    track('tab_view', { tab });
+  });
+
+  // Analytics: country and pace choices after the page has loaded (the
+  // first run of each effect is the starting value, not a choice).
+  let firstCountry = true;
+  $effect(() => {
+    const chosen = iso;
+    if (firstCountry) firstCountry = false;
+    else track('country_select', { country: chosen });
+  });
+  let firstPace = true;
+  $effect(() => {
+    const chosen = paceById[pace].name.toLowerCase();
+    if (firstPace) firstPace = false;
+    else track('pace_select', { pace: chosen });
   });
 
   let ctx = $derived(core && country ? makeContext(country, core, pace) : null);
