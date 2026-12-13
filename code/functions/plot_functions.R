@@ -21,8 +21,12 @@ theme_note <- function() {
 #' @param growth_curve Curve grid (level, one column per pace, mean).
 #' @param label_spells Spells to label (iso3c, test, start_year, name,
 #'   nudge_x, nudge_y).
+#' @param highlight_pace Optional pace name (e.g. "q75"): that curve is
+#'   drawn in navy over the others, which turn light grey, the labelled
+#'   spells are drawn in copper, and labels keep clear of the curve.
 #' @return ggplot.
-plot_growth_curve <- function(spells, growth_curve, label_spells) {
+plot_growth_curve <- function(spells, growth_curve, label_spells,
+                              highlight_pace = NULL) {
   labels <- spells |>
     inner_join(label_spells, by = c("iso3c", "test", "start_year")) |>
     mutate(label = paste0(name, ", ", test, " ", start_year, "-",
@@ -36,20 +40,41 @@ plot_growth_curve <- function(spells, growth_curve, label_spells) {
       if_else(curve == "mean", "Mean", pace_labels[curve]),
       levels = c(rev(pace_labels), "Mean")))
 
+  curve_colours <- c(pace_colours, Mean = "grey30")
+  label_colour <- navy
+  top_curve <- NULL
+  repel_data <- labels
+  if (!is.null(highlight_pace)) {
+    highlight <- pace_labels[highlight_pace]
+    curve_colours[] <- "grey80"
+    curve_colours[highlight] <- navy
+    label_colour <- copper
+    top_curve <- filter(curve_long, curve == highlight)
+    # Unlabelled points every 5 HLO along the curve: labels repel from them.
+    repel_data <- bind_rows(
+      labels,
+      top_curve |>
+        filter(level %% 5 == 0) |>
+        transmute(level, gain, label = "", nudge_x = 0, nudge_y = 0))
+  }
+
   ggplot(spells, aes(level, gain)) +
     geom_hline(yintercept = 0, colour = "grey60") +
     geom_point(colour = "grey70", alpha = 0.6, size = 2) +
     geom_line(data = curve_long, aes(colour = curve, linetype = curve),
               linewidth = 1.3) +
-    geom_point(data = labels, colour = navy, size = 3) +
-    geom_label_repel(data = labels, aes(label = label), colour = "grey10",
-                     size = 4.6, fill = alpha("white", 0.9),
-                     label.size = 0.2, min.segment.length = 0,
-                     box.padding = 0.6, point.padding = 0.3,
-                     nudge_x = labels$nudge_x, nudge_y = labels$nudge_y,
-                     max.overlaps = Inf, seed = 1) +
-    scale_colour_manual(values = c(pace_colours, Mean = "grey30"),
-                        name = NULL) +
+    (if (!is.null(top_curve))
+      geom_line(data = top_curve, aes(colour = curve, linetype = curve),
+                linewidth = 1.6)) +
+    geom_point(data = labels, colour = label_colour, size = 3) +
+    geom_label_repel(data = repel_data, aes(label = label),
+                     colour = "grey10", size = 4.6,
+                     fill = alpha("white", 0.9), label.size = 0.2,
+                     min.segment.length = 0, box.padding = 0.6,
+                     point.padding = 0.3, nudge_x = repel_data$nudge_x,
+                     nudge_y = repel_data$nudge_y, max.overlaps = Inf,
+                     seed = 1) +
+    scale_colour_manual(values = curve_colours, name = NULL) +
     scale_linetype_manual(values = c(pace_linetypes, Mean = "dotted"),
                           name = NULL) +
     labs(x = "Harmonized test score at the start of the period",

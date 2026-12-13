@@ -24,8 +24,11 @@ library(dplyr)
 library(readr)
 library(tidyr)
 library(flextable)
+library(ggplot2)
+library(ggrepel)
 
 source(here("code", "functions", "settings.R"))
+source(here("code", "functions", "plot_functions.R"))
 
 spells <- read_csv(here("output", "tables", "growth_spells.csv"),
                    show_col_types = FALSE)
@@ -66,7 +69,8 @@ note_table <- function(df, numeric_cols) {
 ```
 
 ```{r paces}
-n_spells_all <- nrow(spells)
+spells_all <- spells
+n_spells_all <- nrow(spells_all)
 
 # Pace at each spell's starting level, within the curve's support.
 pace_at <- function(level, pace) approx(curve$level, curve[[pace]], level)$y
@@ -119,6 +123,19 @@ example_table <- function(p) {
               `Starting HLO` = num(level, 0),
               `Gain a year` = num(gain), `Curve pace` = num(curve_pace)) |>
     note_table(numeric_cols = 4:6)
+}
+
+# The spells of one table on the scatter of all spells, with that pace's
+# curve highlighted.
+example_figure <- function(p) {
+  label_spells <- examples |>
+    filter(pace == p) |>
+    transmute(iso3c, test, start_year,
+              name = if_else(iso3c == "MAC", "Macao SAR", country),
+              nudge_x = 0,
+              # Below the curve, clear of the Romania label.
+              nudge_y = if_else(pace == "q50" & iso3c == "GBR", -2.5, 0))
+  plot_growth_curve(spells_all, curve, label_spells, highlight_pace = p)
 }
 ```
 
@@ -217,12 +234,21 @@ knitr::include_graphics(here("output", "figures", "fig1_growth_curve.png"))
 The tables below list spells whose gain was within `r max_gap` points a
 year of each curve at their starting level. "Curve pace" is the curve's
 value at that level. Paces fall as the level rises, so the same percentile
-means a much smaller gain in a high-scoring country.
+means a much smaller gain in a high-scoring country. The figure after each
+table marks its spells (in copper) on the scatter of all spells, with that
+pace's curve highlighted.
 
 **Table 1. Spells at the 50th percentile pace (typical)**
 
 ```{r tab-q50}
 example_table("q50")
+```
+
+```{r fig-q50}
+#| fig-cap: "Spells in Table 1 against all spells, with the 50th percentile curve highlighted"
+#| fig-width: 11
+#| fig-height: 6.6
+example_figure("q50")
 ```
 
 **Table 2. Spells at the 75th percentile pace**
@@ -231,10 +257,24 @@ example_table("q50")
 example_table("q75")
 ```
 
+```{r fig-q75}
+#| fig-cap: "Spells in Table 2 against all spells, with the 75th percentile curve highlighted"
+#| fig-width: 11
+#| fig-height: 6.6
+example_figure("q75")
+```
+
 **Table 3. Spells at the 95th percentile pace (among the fastest)**
 
 ```{r tab-q95}
 example_table("q95")
+```
+
+```{r fig-q95}
+#| fig-cap: "Spells in Table 3 against all spells, with the 95th percentile curve highlighted"
+#| fig-width: 11
+#| fig-height: 6.6
+example_figure("q95")
 ```
 
 Few countries reach the 95th percentile pace. Only `r n_near["q95"]`

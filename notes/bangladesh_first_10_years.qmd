@@ -1,0 +1,101 @@
+---
+title: "Bangladesh: growth in test scores in the first 10 years"
+date: today
+date-format: "D MMMM YYYY"
+format:
+  docx:
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r locale}
+# Quarto can start R in the C locale, which garbles dashes and minus signs.
+if (!l10n_info()$`UTF-8`) invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))
+```
+
+```{r setup}
+library(here)
+library(dplyr)
+library(readr)
+library(flextable)
+
+source(here("code", "functions", "settings.R"))
+
+# flextable needs pandoc: use the copy bundled with Quarto if none is on the
+# path.
+if (!rmarkdown::pandoc_available("2") &&
+    nzchar(Sys.getenv("QUARTO_BIN_PATH"))) {
+  pandoc <- list.files(file.path(Sys.getenv("QUARTO_BIN_PATH"), "tools"),
+                       pattern = "^pandoc(\\.exe)?$", recursive = TRUE,
+                       full.names = TRUE)
+  pandoc <- c(grep(R.version$arch, pandoc, value = TRUE), pandoc)[1]
+  invisible(rmarkdown::find_pandoc(dir = dirname(pandoc)))
+}
+set_flextable_defaults(font.family = "Calibri", font.size = 10, padding = 4)
+
+focus_iso <- "BGD"
+start_year <- 2025
+horizon <- 10
+end_year <- start_year + horizon
+
+paths <- read_csv(here("output", "tables", "learning_paths.csv"),
+                  show_col_types = FALSE) |>
+  filter(iso3c == focus_iso, year <= end_year)
+hlo_at <- function(p, y) paths$hlo[paths$pace == p & paths$year == y]
+
+growth <- tibble(pace = pace_names) |>
+  rowwise() |>
+  mutate(start = hlo_at(pace, start_year), end = hlo_at(pace, end_year),
+         first = hlo_at(pace, start_year + 1) - start,
+         last = end - hlo_at(pace, end_year - 1),
+         average = (end - start) / horizon,
+         total = end - start,
+         pct = 100 * ((end / start)^(1 / horizon) - 1)) |>
+  ungroup()
+g <- split(growth, growth$pace)
+
+one <- function(x) formatC(x, format = "f", digits = 1)
+```
+
+Each path starts from Bangladesh's `r start_year` test score (HLO) of
+`r round(g$q50$start)`. Every year, the score rises by the gain observed at
+the level reached, at the 50th, 75th or 95th percentile of the changes seen
+in other countries.
+
+**Growth in test scores, `r start_year + 1`–`r end_year` (HLO points)**
+
+```{r table}
+growth |>
+  transmute(
+    Pace = c(q50 = "50th percentile (typical)", q75 = "75th percentile (rapid)",
+             q95 = "95th percentile (among the fastest)")[pace],
+    `Gain in year 1` = one(first),
+    `Average gain a year` = one(average),
+    `Gain in year 10` = one(last),
+    `Score in 2035` = as.character(round(end)),
+    `Total gain` = paste0("+", round(total))) |>
+  flextable() |>
+  theme_booktabs() |>
+  bold(j = 3, part = "body") |>
+  align(j = 2:6, align = "right", part = "all") |>
+  width(j = 1, width = 1.9) |>
+  width(j = 2:6, width = 0.85)
+```
+
+- **Growth slows as scores rise.** By year 10, the yearly gain is
+  `r one(g$q50$last)`, `r one(g$q75$last)` and `r one(g$q95$last)` points,
+  against `r one(g$q50$first)`, `r one(g$q75$first)` and
+  `r one(g$q95$first)` in year 1.
+- **In percent,** the average growth is `r one(g$q50$pct)`%,
+  `r one(g$q75$pct)`% and `r one(g$q95$pct)`% a year. The HLO scale has a
+  standard deviation of about 100 points, so the 10-year gains are about
+  `r formatC(g$q50$total / 100, format = "f", digits = 2)`,
+  `r formatC(g$q75$total / 100, format = "f", digits = 2)` and
+  `r formatC(g$q95$total / 100, format = "f", digits = 2)` standard
+  deviations.
+- **Source.** Paths from `output/tables/learning_paths.csv`. Bangladesh's
+  2025 HLO comes from MICS 2019 and its earlier values from EGRA, so there
+  is no comparable past trend to set these paces against.
