@@ -7,7 +7,8 @@
 # and without a capital response.
 #
 # Inputs: output/tables/learning_paths.csv; data/inputs/country_inputs.csv,
-#   working_age_population.csv
+#   region_inputs.csv, working_age_population.csv,
+#   region_working_age_population.csv
 # Outputs: output/tables/wage_gdp_gains.csv, long_run_gains.csv;
 #   output/figures/fig3_wage_gdp_gains_<iso3c>.png
 
@@ -21,14 +22,14 @@ library(scales)
 
 source(here("code", "functions", "settings.R"))
 source(here("code", "functions", "cohort_model.R"))
+source(here("code", "functions", "region_inputs.R"))
 source(here("code", "functions", "plot_functions.R"))
 
 input_dir <- here("data", "inputs")
 table_dir <- here("output", "tables")
 figure_dir <- here("output", "figures")
 
-countries <- read_csv(file.path(input_dir, "country_inputs.csv"),
-                      show_col_types = FALSE)
+countries <- read_economies(input_dir)
 
 # Cohort gains: HLO at age 15 over the 2025 level.
 cohort_gains <- read_csv(file.path(table_dir, "learning_paths.csv"),
@@ -39,8 +40,7 @@ cohort_gains <- read_csv(file.path(table_dir, "learning_paths.csv"),
   filter(year >= reform_start) |>
   select(iso3c, pace, cohort_year = year, hlo_gain)
 
-population <- read_csv(file.path(input_dir, "working_age_population.csv"),
-                       show_col_types = FALSE) |>
+population <- read_working_age_population(input_dir) |>
   pivot_longer(starts_with("age_"), names_to = "age", names_prefix = "age_",
                values_to = "population") |>
   mutate(age = as.integer(age))

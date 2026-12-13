@@ -2,9 +2,11 @@
 # Learning paths when a country improves every year at a given quantile of
 # the change in HLO for its level (02_growth_curve.R), starting from its
 # 2025 HLO in the HCI+. Path rule: L[t + 1] = L[t] + g(L[t]); growth stops at
-# the upper bound of the curve's support (see learning_path()).
+# the upper bound of the curve's support (see learning_path()). Regions and
+# other groups follow the same rule, from their average 2025 HLO.
 #
-# Inputs: output/tables/growth_curve.csv; data/inputs/country_inputs.csv
+# Inputs: output/tables/growth_curve.csv; data/inputs/country_inputs.csv,
+#   region_inputs.csv
 # Outputs: output/tables/learning_paths.csv, learning_path_milestones.csv;
 #   output/figures/fig2_learning_path_<iso3c>.png
 
@@ -17,6 +19,7 @@ library(ggplot2)
 
 source(here("code", "functions", "settings.R"))
 source(here("code", "functions", "cohort_model.R"))
+source(here("code", "functions", "region_inputs.R"))
 source(here("code", "functions", "plot_functions.R"))
 
 input_dir <- here("data", "inputs")
@@ -34,8 +37,7 @@ growth_curve <- read_csv(file.path(table_dir, "growth_curve.csv"),
                          show_col_types = FALSE) |>
   filter(level <= hlo_ceiling)
 stopifnot(max(growth_curve$level) == hlo_ceiling)
-countries <- read_csv(file.path(input_dir, "country_inputs.csv"),
-                      show_col_types = FALSE)
+countries <- read_economies(input_dir)
 oecd_average <- mean(countries$hlo_2025[countries$oecd])
 
 # Paths ---------------------------------------------------------------------

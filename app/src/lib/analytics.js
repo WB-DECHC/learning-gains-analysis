@@ -8,7 +8,7 @@
 // parameters appear in reports once registered as custom dimensions in GA4
 // (Admin > Custom definitions):
 //   tab_view           tab (story, explore, methodology), incl. the first
-//   country_select     country (ISO3 code)
+//   country_select     country (ISO3 code, or World Bank code of a region)
 //   pace_select        pace (typical, rapid, among the fastest)
 //   data_download      file_name
 

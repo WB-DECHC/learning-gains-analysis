@@ -23,7 +23,7 @@ export async function loadCore() {
 
 const cache = new Map();
 
-/** One country's inputs and results, cached after the first request. */
+/** One country's or region's inputs and results, cached after the first request. */
 export function loadCountry(iso) {
   if (!cache.has(iso)) cache.set(iso, getJSON(`countries/${iso}.json`));
   return cache.get(iso);

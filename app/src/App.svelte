@@ -16,15 +16,15 @@
   // Three views of the page; the view can be set in the link, e.g. ?tab=explore.
   const tabs = [
     { id: 'story', label: 'The story' },
-    { id: 'explore', label: 'Country dashboard' },
+    { id: 'explore', label: 'Dashboard' },
     { id: 'methodology', label: 'Methodology' }
   ];
   const params = new URLSearchParams(location.search);
   let tab = $state(tabs.some((t) => t.id === params.get('tab')) ? params.get('tab') : 'story');
   const goTo = (id) => (tab = id);
 
-  // Selected country and pace, shared by every section. The country can be
-  // set in the link, e.g. ?country=BRA.
+  // Selected country (or region) and pace, shared by every section. It can be
+  // set in the link, e.g. ?country=BRA, or ?country=SSF for a region.
   let iso = $state(params.get('country')?.toUpperCase() ?? 'IND');
   let pace = $state('q75');
 

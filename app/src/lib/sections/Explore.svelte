@@ -4,7 +4,7 @@
   import PathChart from '../charts/PathChart.svelte';
   import GainsChart from '../charts/GainsChart.svelte';
   import { downloadScoresCsv, downloadGainsCsv, downloadChartPng } from '../download.js';
-  import { explore, assumptions } from '../copy.js';
+  import { explore, assumptions, Subject, groupLabel, groupNote } from '../copy.js';
   import { pct, num } from '../format.js';
 
   let { core, country, ctx, iso = $bindable(), pace = $bindable() } = $props();
@@ -28,7 +28,12 @@
   let gainsFrame = $state();
   let gainsTitle = $derived(`Wages and GDP per capita at the ${ctx.paceInfo.name.toLowerCase()} pace`);
   const savePng = (frame, name, title) =>
-    downloadChartPng(frame.querySelector('svg'), `${name}_${ctx.iso}.png`, `${ctx.name}: ${title}`);
+    downloadChartPng(
+      frame.querySelector('svg'),
+      `${name}_${ctx.iso}.png`,
+      `${ctx.name}: ${title}`,
+      ctx.isGroup ? groupLabel(ctx) : null
+    );
 </script>
 
 <section class="explore">
@@ -44,9 +49,19 @@
       <PaceToggle bind:value={pace} />
     </div>
 
+    {#if ctx.isGroup}
+      <div class="group">
+        <p>{groupNote(ctx)}</p>
+        <details>
+          <summary>Countries included ({ctx.members.length})</summary>
+          <p>{ctx.members.join('; ')}</p>
+        </details>
+      </div>
+    {/if}
+
     {#if ctx.frontier}
       <p class="frontier">
-        {ctx.name} already scores {num(ctx.hlo)}, at the edge of what fast improvers have been observed to
+        {Subject(ctx)} already scores {num(ctx.hlo)}, at the edge of what fast improvers have been observed to
         achieve, so the paths here show no further gain.
       </p>
     {/if}
@@ -194,6 +209,24 @@
     flex-wrap: wrap;
     align-items: flex-end;
     margin-bottom: 1.5rem;
+  }
+  .group {
+    margin-bottom: 1.5rem;
+    max-width: 860px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #3c3a55;
+  }
+  .group p {
+    margin: 0 0 0.4rem;
+  }
+  .group summary {
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .group details p {
+    margin-top: 0.4rem;
   }
   .frontier {
     background: white;

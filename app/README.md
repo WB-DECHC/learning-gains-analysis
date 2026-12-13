@@ -1,7 +1,8 @@
 # Learning gains explorer (prototype)
 
 A scrollytelling page that walks through how better learning raises wages
-and GDP per capita, for any country with HCI+ data. The design follows the
+and GDP per capita, for any country with HCI+ data, or for a region or other
+World Bank group as one average country. The design follows the
 World Bank Atlas of Sustainable Development Goals ("Measuring progress",
 repository `sdga2025`). It uses Svelte 5, Vite and d3, with hand-drawn SVG
 charts and no other dependencies.
@@ -26,8 +27,8 @@ npm run preview   # serve app/dist
 `code/05_export_app_data.R`) into `public/data`. After rerunning the R code,
 rerun `npm run dev` or `npm run build` to pick up the new numbers.
 
-To open a given country or tab, add it to the link, for example
-`?country=BRA&tab=explore` (tabs: `story`, `explore`, `methodology`).
+To open a given country, region or tab, add it to the link, for example
+`?country=BRA&tab=explore` or `?country=SSF` for Sub-Saharan Africa (tabs: `story`, `explore`, `methodology`).
 
 ## Publish to GitHub Pages
 

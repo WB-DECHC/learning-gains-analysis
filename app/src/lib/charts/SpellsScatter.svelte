@@ -7,6 +7,7 @@
   import { fade, draw } from 'svelte/transition';
   import Axis from './Axis.svelte';
   import { PACES, NAVY, COPPER, dodge } from '../theme.js';
+  import { wrapText } from '../format.js';
 
   let {
     spells,
@@ -58,6 +59,13 @@
     hovered = s && Math.hypot(x(s.level) - px, y(s.gain) - py) < 24 ? s : null;
   }
   const fmtGain = (g) => (g >= 0 ? '+' : '−') + Math.abs(g).toFixed(1);
+  // Names of regions can be long: wrap the label, and place it left of the
+  // line when it would run past the right edge (about 8.5px a character).
+  let markerLines = $derived(wrapText(markerLabel, 38));
+  let markerLeft = $derived(
+    marker !== null &&
+      8 + 8.5 * Math.max(...markerLines.map((l) => l.length)) > iw + m.right - x(marker)
+  );
   let last = $derived(curve[curve.length - 1]);
   let paceLabelY = $derived(
     Object.fromEntries(
@@ -142,7 +150,9 @@
       {#if marker !== null}
         <g transition:fade transform="translate({x(marker)},0)">
           <line class="marker" y1="0" y2={ih} />
-          <text class="halo marker-label" x="8" y="16" fill={COPPER}>{markerLabel}</text>
+          <text class="halo marker-label" y="16" text-anchor={markerLeft ? 'end' : 'start'} fill={COPPER}>
+            {#each markerLines as l, i}<tspan x={markerLeft ? -8 : 8} dy={i === 0 ? 0 : '1.2em'}>{l}</tspan>{/each}
+          </text>
         </g>
       {/if}
     </g>

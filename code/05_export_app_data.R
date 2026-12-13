@@ -6,12 +6,14 @@
 # changes assumptions (pace, return to learning, capital parameters), plus
 # the default results for each country.
 #
-# Inputs: data/inputs/country_inputs.csv, working_age_population.csv;
+# Inputs: data/inputs/country_inputs.csv, working_age_population.csv,
+#   region_members.csv, region_inputs.csv, region_working_age_population.csv;
 #   output/tables/growth_curve.csv, growth_curve_support.csv,
 #   growth_spells.csv, learning_paths.csv, wage_gdp_gains.csv,
 #   long_run_gains.csv
 # Outputs (output/app_data/): parameters.json, growth_curve.json,
-#   growth_spells.json, countries.json, countries/<iso3c>.json
+#   growth_spells.json, countries.json, countries/<iso3c>.json (regions and
+#   other groups included, under their World Bank code)
 
 library(here)
 library(dplyr)
@@ -22,6 +24,7 @@ library(jsonlite)
 
 source(here("code", "functions", "settings.R"))
 source(here("code", "functions", "cohort_model.R"))
+source(here("code", "functions", "region_inputs.R"))
 
 input_dir <- here("data", "inputs")
 table_dir <- here("output", "tables")
@@ -36,8 +39,9 @@ write_app_json <- function(x, file) {
   write_json(x, file, auto_unbox = TRUE, digits = 5, na = "null")
 }
 
-countries <- read_table(input_dir, "country_inputs.csv")
-population <- read_table(input_dir, "working_age_population.csv")
+countries <- read_economies(input_dir)
+members <- read_table(input_dir, "region_members.csv")
+population <- read_working_age_population(input_dir)
 growth_curve <- read_table(table_dir, "growth_curve.csv")
 support <- read_table(table_dir, "growth_curve_support.csv")
 spells <- read_table(table_dir, "growth_spells.csv")
@@ -74,10 +78,11 @@ write_app_json(list(support = as.list(support),
 write_app_json(spells, file.path(app_dir, "growth_spells.json"))
 
 # Country list ----------------------------------------------------------------
+# type: "country", "region", "income" or "other" (other World Bank groups).
 # earnings_gain_10: earnings gain of a cohort whose HLO is 10 points higher.
 write_app_json(countries |>
-                 transmute(iso3c, country, region, income_group, hlo_2025,
-                           eys_total,
+                 transmute(iso3c, country, type, region, income_group,
+                           hlo_2025, eys_total,
                            earnings_gain_10 = earnings_gain(10, eys_total)),
                file.path(app_dir, "countries.json"))
 
@@ -103,9 +108,13 @@ walk(countries$iso3c, function(iso) {
                                     hlo_2100))
     )
   })
-  write_app_json(list(
+  # Regions and other groups also list the countries they average over.
+  group_members <- sort(countries$country[
+    countries$iso3c %in% members$iso3c[members$code == iso]])
+  write_app_json(c(list(
     inputs = as.list(filter(countries, iso3c == iso) |>
-                       select(-hlo_2010, -hlo_2015, -hlo_2020)),
+                       select(-hlo_2010, -hlo_2015, -hlo_2020, -type,
+                              -n_countries)),
     # Past HLO in the HCI+ (2010-2025), for the history on the path chart.
     history = countries |>
       filter(iso3c == iso) |>
@@ -119,7 +128,8 @@ walk(countries$iso3c, function(iso) {
                       ages = work_age_min:work_age_max,
                       values = unname(as.matrix(pop[work_ages]))),
     paces = by_pace
-  ), file.path(country_dir, paste0(iso, ".json")))
+  ), if (length(group_members) > 0) list(members = I(group_members))),
+  file.path(country_dir, paste0(iso, ".json")))
 })
 
 message("App data: ", length(list.files(country_dir)), " country files in ",

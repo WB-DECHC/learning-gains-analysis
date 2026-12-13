@@ -1,5 +1,5 @@
-// Downloads from the dashboard: the selected country's data as CSV and the
-// charts as PNG images.
+// Downloads from the dashboard: the data of the selected country or region as
+// CSV and the charts as PNG images.
 
 import { PACES } from './theme.js';
 import { track } from './analytics.js';
@@ -92,8 +92,10 @@ const STYLE_PROPS = [
  * @param {SVGSVGElement} svg Chart to save.
  * @param {string} filename File name.
  * @param {string} title Title printed above the chart.
+ * @param {string|null} note Extra line below the source (regions and groups).
  */
-export async function downloadChartPng(svg, filename, title) {
+export async function downloadChartPng(svg, filename, title, note = null) {
+  const footer = note ? [...SOURCE, note] : SOURCE;
   const { width, height } = svg.getBoundingClientRect();
   const clone = svg.cloneNode(true);
   const from = [svg, ...svg.querySelectorAll('*')];
@@ -119,7 +121,7 @@ export async function downloadChartPng(svg, filename, title) {
   const scale = 2;
   const pad = 24;
   const top = 56;
-  const bottom = 60;
+  const bottom = 28 + 16 * footer.length;
   const canvas = document.createElement('canvas');
   canvas.width = (width + 2 * pad) * scale;
   canvas.height = (height + top + bottom) * scale;
@@ -129,11 +131,11 @@ export async function downloadChartPng(svg, filename, title) {
   c.fillRect(0, 0, width + 2 * pad, height + top + bottom);
   c.fillStyle = '#100e2b';
   c.font = '700 18px "Open Sans", system-ui, sans-serif';
-  c.fillText(title, pad, 34);
+  c.fillText(title, pad, 34, width);
   c.drawImage(img, pad, top, width, height);
   c.fillStyle = '#8a969f';
   c.font = '11px "Open Sans", system-ui, sans-serif';
-  SOURCE.forEach((line, i) => c.fillText(line, pad, top + height + 24 + 16 * i, width));
+  footer.forEach((line, i) => c.fillText(line, pad, top + height + 24 + 16 * i, width));
   URL.revokeObjectURL(url);
 
   canvas.toBlob((blob) => saveBlob(blob, filename), 'image/png');

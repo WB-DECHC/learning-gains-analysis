@@ -5,7 +5,9 @@
 This package traces how a country's test scores could rise if it improved at
 a given pace for its level of learning, and what that would add to wages and
 GDP per capita. It covers every country with HCI+ data (171 countries) and
-exports the inputs and results as JSON for an interactive tool.
+exports the inputs and results as JSON for an interactive tool. The same
+results are computed for the seven World Bank regions, income groups and other
+country groups, each treated as one average country (see "Regions").
 
 There are three steps.
 
@@ -42,6 +44,41 @@ There are three steps.
 Run `code/00_master.R` to reproduce everything (about 30 seconds).
 
 
+### Regions
+
+As in the HCI+ app, a region is treated as if it were one "average country",
+and the model runs on it unchanged.
+
+- **Inputs.** HLO, expected years of school and the LTGM parameters are means
+  over the group's countries with HCI+ data, weighted by total population in
+  2023. The working-age population is the sum over the same countries.
+- **Reading the results.** They describe the average country. They are not the
+  sum of the countries' gains, which would need GDP weights.
+- **Groups.** 43 groups: 7 regions, 6 income groups and 30 other World Bank
+  groups, close to the list in the HCI+ app. Regions and income groups follow
+  the classification in `hci_plus_index.csv`, where Afghanistan and Pakistan
+  are in the Middle East group. This matched the World Bank API
+  (`wbstats::wb_countries()`) for every country in December 2026.
+- **`CLASS.xlsx` is an older edition** (2023 GNI per capita), from before that
+  move. It is used only for the groups it alone defines (IDA and IBRD lending,
+  fragile situations, small states, and so on). Groups that combine a region or
+  income group with another criterion are rebuilt from the current
+  classification.
+- **Differences from the HCI+ app's own averages.** Its "excluding high
+  income", middle-income and small-state groups use older lists (Russia still
+  counts as middle income there, for example), so those few differ.
+- **Left out.** "Ideal society" (a benchmark), the older "Middle East & North
+  Africa" definition, and OECD members, whose weighted average would sit next
+  to the app's OECD reference line, a simple average of countries.
+- **Past scores.** A past year is kept only if countries with a score hold at
+  least 95 percent of the group's population (`min_history_coverage`). Many
+  countries, China among them, have no score before 2020.
+
+Regions are kept in their own input files, so `country_inputs.csv` holds
+countries only. In `output/`, region rows follow the country rows, with the
+World Bank group code in `iso3c`. Leave them out of any average over
+countries.
+
 ## Data availability
 
 | File (`data/raw/`) | Source | Access | Status |
@@ -51,6 +88,8 @@ Run `code/00_master.R` to reproduce everything (about 30 seconds).
 | `wpp_population_single_age.csv` | UN World Population Prospects 2024, medium variant, single ages 15-70, 2024-2100 (https://population.un.org/wpp/) | 2026 | Public, CC BY 3.0 IGO |
 | `ltgm_country_parameters.csv` | World Bank Long-Term Growth Model v5.74, September 2026 (www.worldbank.org/LTGM), "data" sheet: depreciation and labor share (PWT 11.0), capital-output ratio (PIM 2024), investment rate (IMF WEO forecast, 2025-30 average) | 2026 | Public |
 | `oecd_members.csv` | OECD member list, 38 countries (https://www.oecd.org/en/about/members-partners.html) | 2026 | Public |
+| `population_2023.csv` | Total population in 2023, from the HCI+ app (`app/src/lib/data/data-additional-joins.csv`, `population_2023`); weights of the regions | 2026 | Public |
+| `CLASS.xlsx` | World Bank country classification and groups, edition based on 2023 GNI per capita (https://databankfiles.worldbank.org/public/ddpext_download/site-content/CLASS.xlsx) | 2026 | Public |
 
 The raw files were extracted from the source files above by
 `LAC_Learning_Gaps/code/01_pull_data.R` (OneDrive, `GGHCE/HCI/Analysis`).
@@ -87,8 +126,8 @@ must stay private until the HCI+ is released.
 | Figure 3: wages of new workers and GDP per capita | `output/figures/fig3_wage_gdp_gains_<iso3c>.png` | `04_wage_gdp_gains.R` (Figure 3 block); `plot_cohort_gains()` | `focus_country`, `figure_pace` |
 | Spells | `output/tables/growth_spells.csv` | `02_growth_curve.R` | |
 | Growth curves and support | `output/tables/growth_curve.csv`, `growth_curve_support.csv` | `02_growth_curve.R` | One column per pace, plus the mean |
-| Learning paths, all countries | `output/tables/learning_paths.csv`, `learning_path_milestones.csv` | `03_learning_paths.R` | 2025-2200 |
-| Wage and GDP gains, all countries | `output/tables/wage_gdp_gains.csv`, `long_run_gains.csv` | `04_wage_gdp_gains.R` | 2026-2100 |
+| Learning paths, all countries and regions | `output/tables/learning_paths.csv`, `learning_path_milestones.csv` | `03_learning_paths.R` | 2025-2200 |
+| Wage and GDP gains, all countries and regions | `output/tables/wage_gdp_gains.csv`, `long_run_gains.csv` | `04_wage_gdp_gains.R` | 2026-2100 |
 | App data | `output/app_data/*.json`, `output/app_data/countries/<iso3c>.json` | `05_export_app_data.R` | See below |
 
 ## Toward an app
@@ -104,8 +143,8 @@ here.
 | `parameters.json` | Model constants and the list of paces |
 | `growth_curve.json` | Support bounds and the curve grid (1-point steps) for each pace and the mean |
 | `growth_spells.json` | The scatter points behind the curves |
-| `countries.json` | Country list with HLO and EYS, for the selector |
-| `countries/<iso3c>.json` | Country inputs (HLO, EYS, LTGM parameters), past HLO in the HCI+ (2010-2025, `history`), working-age population (years × ages 20-64), and default paths and results by pace |
+| `countries.json` | Countries and regions with HLO and EYS, for the selector (`type`: country, region, income or other) |
+| `countries/<iso3c>.json` | Country inputs (HLO, EYS, LTGM parameters), past HLO in the HCI+ (2010-2025, `history`), working-age population (years × ages 20-64), and default paths and results by pace. Regions have the same file under their World Bank code (`SSF.json`), plus the countries averaged (`members`) |
 
 These files are enough to rerun the model in the browser when a user
 changes the pace, the return to learning or the capital parameters. The
@@ -121,9 +160,9 @@ note. Three tabs organize the page:
 
 - **The story** walks through four points: years of school, the pace of
   improvement, workforce turnover and capital adjustment.
-- **Country dashboard** offers a country selector and a choice of pace,
-  with downloads of the charts (PNG) and of the country's test score paths
-  and wage and GDP gains for all three paces (CSV).
+- **Dashboard** offers a selector of countries and regions and a choice of
+  pace, with downloads of the charts (PNG) and of the test score paths and
+  wage and GDP gains for all three paces (CSV).
 - **Methodology** describes the data and each step of the model.
 
 - To run it: `cd app`, `npm install`, then `npm run dev`. See
@@ -136,7 +175,7 @@ note. Three tabs organize the page:
 
 - Windows 11; R 4.5.1.
 - R packages: here, dplyr, tidyr, readr, purrr, ggplot2, ggrepel, scales,
-  quantreg, splines (sensitivity only), jsonlite.
+  quantreg, splines (sensitivity only), jsonlite, readxl.
 - No internet access needed. Runtime about 30 seconds. Storage about 35 MB.
 
 ## Code description
@@ -144,7 +183,7 @@ note. Three tabs organize the page:
 | Script | Purpose |
 |---|---|
 | `00_master.R` | Runs all steps |
-| `01_prepare_inputs.R` | Builds country inputs, the HLO panel and working-age population from `data/raw/` |
+| `01_prepare_inputs.R` | Builds country and region inputs, the HLO panel and working-age population from `data/raw/` |
 | `02_growth_curve.R` | Three-round spells, support, quantile and mean growth curves, Figure 1 |
 | `03_learning_paths.R` | Paths for every country and pace, milestones, Figure 2 |
 | `04_wage_gdp_gains.R` | Cohort model for every country and pace, long-run gains, Figure 3 |
@@ -152,6 +191,7 @@ note. Three tabs organize the page:
 | `compare_curve_forms.R` | Sensitivity, not in the master script: quadratic against B-spline growth curves, with India's paths under each |
 | `functions/settings.R` | Paces, focus country, figure pace |
 | `functions/cohort_model.R` | Model constants, path rule, cohort and LTGM model |
+| `functions/region_inputs.R` | Membership and average inputs of regions and other groups |
 | `functions/plot_functions.R` | Figures 1-3 |
 
 ## Folder structure

@@ -8,6 +8,52 @@ import { pct, num } from './format.js';
 
 const b = (x) => `<b>${x}</b>`;
 
+// How sentences refer to the selection: a country by its name, a region or
+// group as its average country. Groups not listed here read "the average
+// country in <name>".
+const GROUP_TEXT = {
+  MEA: 'the average country in the Middle East, North Africa, Afghanistan & Pakistan',
+  MNA: 'the average country in the Middle East, North Africa, Afghanistan & Pakistan (excluding high income)',
+  TMN: 'the average country in the Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)',
+  HIC: 'the average high-income country',
+  UMC: 'the average upper-middle-income country',
+  LMC: 'the average lower-middle-income country',
+  LIC: 'the average low-income country',
+  MIC: 'the average middle-income country',
+  LMY: 'the average low- or middle-income country',
+  ARB: 'the average country in the Arab World',
+  CSS: 'the average Caribbean small state',
+  PSS: 'the average Pacific island small state',
+  OSS: 'the average country among other small states',
+  SST: 'the average small state',
+  EMU: 'the average country in the euro area',
+  EUU: 'the average country in the European Union',
+  FCS: 'the average country in a fragile or conflict-affected situation',
+  HPC: 'the average heavily indebted poor country',
+  IBD: 'the average IBRD-only country',
+  IBT: 'the average IDA or IBRD country',
+  IDA: 'the average IDA country',
+  IDB: 'the average IDA blend country',
+  IDX: 'the average IDA-only country',
+  LDC: 'the average least developed country',
+  WLD: 'the average country in the world'
+};
+export const subject = (ctx) =>
+  ctx.isGroup ? (GROUP_TEXT[ctx.iso] ?? `the average country in ${ctx.name}`) : ctx.name;
+/** The same, to start a sentence. */
+export const Subject = (ctx) => {
+  const s = subject(ctx);
+  return s[0].toUpperCase() + s.slice(1);
+};
+// Later in a passage, once the region or group has been named.
+const again = (ctx) => (ctx.isGroup ? 'the average country' : ctx.name);
+
+// Shown next to the results of a region or group.
+export const groupLabel = (ctx) =>
+  `Population-weighted average of ${ctx.members.length} countries with HCI+ data.`;
+export const groupNote = (ctx) =>
+  `Results describe the average country in this group. Test scores, years of school and the other inputs are averaged over the ${ctx.members.length} countries with HCI+ data, weighted by population. The gains are not the sum of each country's gains.`;
+
 // Hero -----------------------------------------------------------------------
 
 export const hero = {
@@ -25,17 +71,17 @@ export const hero = {
 
 export function heroFinding(ctx) {
   if (ctx.frontier) {
-    return `Students in ${b(ctx.name)} already score ${num(ctx.hlo)}, at the edge of what fast improvers have been observed to achieve, so the paths here show no further gain.`;
+    return `Students in ${b(subject(ctx))} already score ${num(ctx.hlo)}, at the edge of what fast improvers have been observed to achieve, so the paths here show no further gain.`;
   }
   const p = ctx.paces.q75;
   const gdp = b(pct(p.at(2060, 'gdp_capital'), 1));
   if (ctx.aboveOecd) {
-    return `${b(ctx.name)} already sits above the current OECD average. With further improvements, GDP per capita would be ${gdp} higher in 2060.`;
+    return `${b(Subject(ctx))} already sits above the current OECD average. With further improvements, GDP per capita would be ${gdp} higher in 2060.`;
   }
   const reach = p.milestones.year_oecd_average
     ? `its students would reach the current OECD average around ${b(p.milestones.year_oecd_average)}`
     : `its students would approach, but not reach, the current OECD average`;
-  return `If ${b(ctx.name)} improved learning at the pace seen for the top improving countries, ${reach}, and GDP per capita would be ${gdp} higher in 2060.`;
+  return `If ${b(subject(ctx))} improved learning at the pace seen for the top improving countries, ${reach}, and GDP per capita would be ${gdp} higher in 2060.`;
 }
 
 // Story 2: a realistic pace of improvement (point 2) ---------------------------
@@ -43,8 +89,8 @@ export function heroFinding(ctx) {
 export function story2(ctx) {
   const g = ctx.gainAtStart;
   const last = ctx.frontier
-    ? `${b(ctx.name)} starts at ${num(ctx.hlo)}, beyond the range where enough countries have been observed to say what fast progress looks like.`
-    : `${b(ctx.name)} starts at ${b(num(ctx.hlo))}. At that level, typical improvement is ${num(g.q50, 1)} points a year, rapid improvement ${b(num(g.q75, 1))} and the fastest ${num(g.q95, 1)}.`;
+    ? `${b(Subject(ctx))} starts at ${num(ctx.hlo)}, beyond the range where enough countries have been observed to say what fast progress looks like.`
+    : `${b(Subject(ctx))} starts at ${b(num(ctx.hlo))}. At that level, typical improvement is ${num(g.q50, 1)} points a year, rapid improvement ${b(num(g.q75, 1))} and the fastest ${num(g.q95, 1)}.`;
   return {
     eyebrow: 'Second',
     title: 'How fast can learning realistically improve?',
@@ -66,13 +112,13 @@ function pastText(ctx) {
   const first = ctx.history[0];
   const now = `${b(num(ctx.hlo))} in 2025`;
   if (!first || first.year >= 2025) {
-    return `${b(ctx.name)} starts at a harmonized test score of ${now}, from the HCI+.`;
+    return `${b(Subject(ctx))} starts at a harmonized test score of ${now}, from the HCI+.`;
   }
   const rate = (ctx.hlo - first.hlo) / (2025 - first.year);
   const change = Math.abs(rate) < 0.1
     ? 'little change'
     : `${rate > 0 ? 'a gain' : 'a fall'} of about ${num(Math.abs(rate), 1)} points a year`;
-  return `The solid line is the historic trajectory for ${ctx.name}. On the harmonized international test scale used by the HCI+, ${b(ctx.name)} scored ${num(first.hlo)} in ${first.year} and ${now}, ${change}. Note that score changes in some cases can reflect a change of test program.`;
+  return `The solid line is the historic trajectory for ${subject(ctx)}. On the harmonized international test scale used by the HCI+, ${ctx.isGroup ? 'it' : b(ctx.name)} scored ${num(first.hlo)} in ${first.year} and ${now}, ${change}. Note that score changes in some cases can reflect a change of test program.`;
 }
 
 export function story3(ctx) {
@@ -85,20 +131,20 @@ export function story3(ctx) {
   if (ctx.frontier) {
     return {
       eyebrow: 'A path',
-      title: `A learning path for ${ctx.name}`,
+      title: `A learning path for ${subject(ctx)}`,
       steps: [
-        `${b(ctx.name)} scores ${num(ctx.hlo)} in 2025, among the highest in the world.`,
+        `${b(Subject(ctx))} scores ${num(ctx.hlo)} in 2025, among the highest in the world.`,
         `Beyond a score of ${num(ctx.ceiling)}, too few countries have been observed to say what fast progress looks like, so the paths here stay flat. Choose another country to see a path.`
       ]
     };
   }
   return {
     eyebrow: 'A path',
-    title: `A learning path for ${ctx.name}`,
+    title: `A learning path for ${subject(ctx)}`,
     steps: [
       pastText(ctx),
-      `The path is built one year at a time: each year, the score rises by the gain observed at the score reached the year before. Gains start fast and slow as learning improves. At the ${b('typical')} pace, ${ctx.name} would score ${num(p.q50.milestones.hlo_2050)} in 2050.`,
-      `At a ${b('rapid')} pace, ${ctx.name} would score ${b(num(p.q75.milestones.hlo_2050))} in 2050, ${oecdText('q75')}.`,
+      `The path is built one year at a time: each year, the score rises by the gain observed at the score reached the year before. Gains start fast and slow as learning improves. At the ${b('typical')} pace, ${again(ctx)} would score ${num(p.q50.milestones.hlo_2050)} in 2050.`,
+      `At a ${b('rapid')} pace, ${again(ctx)} would score ${b(num(p.q75.milestones.hlo_2050))} in 2050, ${oecdText('q75')}.`,
       `${b('Among the fastest')}, it would score ${num(p.q95.milestones.hlo_2050)} in 2050, ${oecdText('q95')}. This is a very ambitious path: only one in twenty of the changes observed was faster.`,
       `Beyond a score of ${b(num(ctx.ceiling))}, about the level of Hong Kong SAR today, too few countries have been observed to say what fast progress looks like, so the paths stop there. The Methodology tab explains this limit.`
     ]
@@ -141,7 +187,7 @@ export function story5(ctx) {
       ...base,
       steps: [
         ...exposure,
-        `${b(ctx.name)} already scores at the level of top performers globally, so the paths here show no gain in wages or GDP per capita.`
+        `${b(Subject(ctx))} already scores at the level of top performers globally, so the paths here show no gain in wages or GDP per capita.`
       ]
     };
   }
@@ -152,7 +198,7 @@ export function story5(ctx) {
     steps: [
       ...exposure,
       `So in 2050, while new workers earn ${b(pct(wage))} more, average earnings across all workers aged 20-64 rise by only ${b(pct(p.at(2050, 'workforce_gain'), 1))}.`,
-      `GDP per capita rises by less still, ${b(pct(p.at(2050, 'gdp_capital'), 1))} in 2050. Earnings are about ${pct(ctx.laborShare)} of national income in ${ctx.name}, and physical capital adjusts only gradually to a more skilled workforce.`,
+      `GDP per capita rises by less still, ${b(pct(p.at(2050, 'gdp_capital'), 1))} in 2050. Earnings are about ${pct(ctx.laborShare)} of national income in ${again(ctx)}, and physical capital adjusts only gradually to a more skilled workforce.`,
       lag
         ? `GDP per capita reaches the ${pct(wage)} gain of 2050's new workers only around ${b(lag)}, a lag of about ${b(`${Math.round((lag - 2050) / 5) * 5} years`)}.`
         : `GDP per capita does not reach the ${pct(wage)} gain of 2050's new workers before 2100.`,
@@ -165,9 +211,9 @@ export function story5(ctx) {
 
 export const explore = {
   eyebrow: 'Explore',
-  title: 'Choose a country and a pace',
+  title: 'Choose a country or region, and a pace',
   intro:
-    'The paths and gains are computed for every country with HCI+ data. Change the country or the pace of improvement to see how the results move.'
+    'The paths and gains are computed for every country with HCI+ data, and for regions, income groups and other country groups. Change the selection or the pace of improvement to see how the results move.'
 };
 
 export const assumptions = {
@@ -196,6 +242,12 @@ export const methodology = {
     [
       'Test scores',
       'Test scores are Harmonized Learning Outcomes (HLO), which put international and regional assessments on a common scale (400 is the low international benchmark, 625 advanced). Scores for 2010 to 2025 come from the HCI+ (2026).'
+    ],
+    [
+      'Regions and country groups',
+      'A region is treated as one average country, as in the HCI+. Its test score, expected years of school and capital parameters are averages over its countries with HCI+ data, weighted by total population in 2023. Its workforce by age is the sum over the same countries. The model then runs on these inputs as it does for a country. The results describe the average country, not the sum of each country\'s gains, and large countries weigh heavily: India holds 88 percent of the weight in South Asia.',
+      'The seven regions follow the current World Bank classification, which places Afghanistan and Pakistan with the Middle East and North Africa. Income groups follow the classification in the HCI+. Other groups, such as fragile and conflict affected situations, follow the World Bank list of country groups.',
+      'Many countries have no test score before 2020, China among them. Past scores of a region are therefore shown only for years in which countries with a score hold at least 95 percent of its population.'
     ],
     [
       'How fast learning improves',

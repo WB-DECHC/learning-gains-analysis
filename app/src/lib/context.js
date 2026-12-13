@@ -1,4 +1,6 @@
-// Values about the selected country that the text and charts need.
+// Values about the selected country or region that the text and charts need.
+// A region or other group holds the same inputs as a country (averages over
+// its countries), so everything below applies to both.
 
 import { paceById } from './theme.js';
 
@@ -9,6 +11,7 @@ import { paceById } from './theme.js';
  */
 export function makeContext(country, core, pace) {
   const inputs = country.inputs;
+  const { type } = core.countries.find((c) => c.iso3c === inputs.iso3c);
   const { lower } = core.support;
   // Scores stop rising at the ceiling (550 by default, code/functions/settings.R).
   const upper = core.parameters.hlo_ceiling;
@@ -45,6 +48,10 @@ export function makeContext(country, core, pace) {
     laborShare: inputs.labor_share,
     exposedShare,
     name: inputs.country,
+    type,
+    isGroup: type !== 'country',
+    // Names of the countries a region or group averages over.
+    members: country.members ?? [],
     hlo: inputs.hlo_2025,
     eys: inputs.eys_total,
     history: country.history ?? [],

@@ -1,6 +1,6 @@
 <script>
   import CountrySelect from '../CountrySelect.svelte';
-  import { hero, heroFinding } from '../copy.js';
+  import { hero, heroFinding, groupLabel } from '../copy.js';
 
   let { countries, ctx, iso = $bindable(), goTo } = $props();
 </script>
@@ -11,14 +11,17 @@
     <h1>{hero.title}</h1>
     <p class="lede">{hero.lede}</p>
     <div class="pick">
-      <CountrySelect {countries} bind:value={iso} label="Follow a country" />
+      <CountrySelect {countries} bind:value={iso} label="Follow a country or region" />
     </div>
     {#if ctx}
-      <p class="finding">{@html heroFinding(ctx)}</p>
+      <p class="finding">
+        {@html heroFinding(ctx)}
+        {#if ctx.isGroup}<span class="basis">{groupLabel(ctx)}</span>{/if}
+      </p>
     {/if}
     <div class="actions">
       <div class="scroll-cue" aria-hidden="true">Scroll to see how<span>↓</span></div>
-      <button class="jump" onclick={() => goTo('explore')}>Or go straight to the country dashboard →</button>
+      <button class="jump" onclick={() => goTo('explore')}>Or go straight to the dashboard →</button>
     </div>
   </div>
 </section>
@@ -68,6 +71,12 @@
     background: white;
     border-radius: 8px;
     box-shadow: 0 6px 24px rgba(16, 14, 43, 0.06);
+  }
+  .basis {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--grey);
   }
   .actions {
     margin-top: 3rem;

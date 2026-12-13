@@ -10,7 +10,7 @@
     <h2>{closing.title}</h2>
     {#each closing.paragraphs as p}<p class="big">{p}</p>{/each}
     <div class="next">
-      <button class="primary" onclick={() => goTo('explore')}>Explore your country →</button>
+      <button class="primary" onclick={() => goTo('explore')}>Explore your country or region →</button>
       <button class="secondary" onclick={() => goTo('methodology')}>Read the methodology</button>
     </div>
   </div>

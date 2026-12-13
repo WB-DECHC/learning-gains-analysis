@@ -1,0 +1,1535 @@
+code,group,type,iso3c
+EAS,East Asia & Pacific,region,AUS
+EAS,East Asia & Pacific,region,BRN
+EAS,East Asia & Pacific,region,CHN
+EAS,East Asia & Pacific,region,FJI
+EAS,East Asia & Pacific,region,FSM
+EAS,East Asia & Pacific,region,HKG
+EAS,East Asia & Pacific,region,IDN
+EAS,East Asia & Pacific,region,JPN
+EAS,East Asia & Pacific,region,KHM
+EAS,East Asia & Pacific,region,KIR
+EAS,East Asia & Pacific,region,KOR
+EAS,East Asia & Pacific,region,LAO
+EAS,East Asia & Pacific,region,MAC
+EAS,East Asia & Pacific,region,MHL
+EAS,East Asia & Pacific,region,MMR
+EAS,East Asia & Pacific,region,MNG
+EAS,East Asia & Pacific,region,MYS
+EAS,East Asia & Pacific,region,NRU
+EAS,East Asia & Pacific,region,NZL
+EAS,East Asia & Pacific,region,PHL
+EAS,East Asia & Pacific,region,PLW
+EAS,East Asia & Pacific,region,PNG
+EAS,East Asia & Pacific,region,SGP
+EAS,East Asia & Pacific,region,SLB
+EAS,East Asia & Pacific,region,THA
+EAS,East Asia & Pacific,region,TON
+EAS,East Asia & Pacific,region,TUV
+EAS,East Asia & Pacific,region,VNM
+EAS,East Asia & Pacific,region,VUT
+EAS,East Asia & Pacific,region,WSM
+ECS,Europe & Central Asia,region,ALB
+ECS,Europe & Central Asia,region,ARM
+ECS,Europe & Central Asia,region,AUT
+ECS,Europe & Central Asia,region,AZE
+ECS,Europe & Central Asia,region,BEL
+ECS,Europe & Central Asia,region,BGR
+ECS,Europe & Central Asia,region,BIH
+ECS,Europe & Central Asia,region,BLR
+ECS,Europe & Central Asia,region,CHE
+ECS,Europe & Central Asia,region,CYP
+ECS,Europe & Central Asia,region,CZE
+ECS,Europe & Central Asia,region,DEU
+ECS,Europe & Central Asia,region,DNK
+ECS,Europe & Central Asia,region,ESP
+ECS,Europe & Central Asia,region,EST
+ECS,Europe & Central Asia,region,FIN
+ECS,Europe & Central Asia,region,FRA
+ECS,Europe & Central Asia,region,GBR
+ECS,Europe & Central Asia,region,GEO
+ECS,Europe & Central Asia,region,GRC
+ECS,Europe & Central Asia,region,HRV
+ECS,Europe & Central Asia,region,HUN
+ECS,Europe & Central Asia,region,IRL
+ECS,Europe & Central Asia,region,ISL
+ECS,Europe & Central Asia,region,ITA
+ECS,Europe & Central Asia,region,KAZ
+ECS,Europe & Central Asia,region,KGZ
+ECS,Europe & Central Asia,region,LTU
+ECS,Europe & Central Asia,region,LUX
+ECS,Europe & Central Asia,region,LVA
+ECS,Europe & Central Asia,region,MDA
+ECS,Europe & Central Asia,region,MKD
+ECS,Europe & Central Asia,region,MNE
+ECS,Europe & Central Asia,region,NLD
+ECS,Europe & Central Asia,region,NOR
+ECS,Europe & Central Asia,region,POL
+ECS,Europe & Central Asia,region,PRT
+ECS,Europe & Central Asia,region,ROU
+ECS,Europe & Central Asia,region,RUS
+ECS,Europe & Central Asia,region,SRB
+ECS,Europe & Central Asia,region,SVK
+ECS,Europe & Central Asia,region,SVN
+ECS,Europe & Central Asia,region,SWE
+ECS,Europe & Central Asia,region,TJK
+ECS,Europe & Central Asia,region,TKM
+ECS,Europe & Central Asia,region,TUR
+ECS,Europe & Central Asia,region,UKR
+ECS,Europe & Central Asia,region,UZB
+ECS,Europe & Central Asia,region,XKX
+LCN,Latin America & Caribbean,region,ARG
+LCN,Latin America & Caribbean,region,ATG
+LCN,Latin America & Caribbean,region,BRA
+LCN,Latin America & Caribbean,region,CHL
+LCN,Latin America & Caribbean,region,COL
+LCN,Latin America & Caribbean,region,CRI
+LCN,Latin America & Caribbean,region,CUB
+LCN,Latin America & Caribbean,region,DMA
+LCN,Latin America & Caribbean,region,DOM
+LCN,Latin America & Caribbean,region,ECU
+LCN,Latin America & Caribbean,region,GRD
+LCN,Latin America & Caribbean,region,GTM
+LCN,Latin America & Caribbean,region,HND
+LCN,Latin America & Caribbean,region,HTI
+LCN,Latin America & Caribbean,region,JAM
+LCN,Latin America & Caribbean,region,KNA
+LCN,Latin America & Caribbean,region,LCA
+LCN,Latin America & Caribbean,region,MEX
+LCN,Latin America & Caribbean,region,NIC
+LCN,Latin America & Caribbean,region,PAN
+LCN,Latin America & Caribbean,region,PER
+LCN,Latin America & Caribbean,region,PRY
+LCN,Latin America & Caribbean,region,SLV
+LCN,Latin America & Caribbean,region,TCA
+LCN,Latin America & Caribbean,region,TTO
+LCN,Latin America & Caribbean,region,URY
+LCN,Latin America & Caribbean,region,VCT
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,AFG
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,ARE
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,BHR
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,DJI
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,DZA
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,EGY
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,IRN
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,ISR
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,JOR
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,KWT
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,LBN
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,MAR
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,MLT
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,OMN
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,PAK
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,PSE
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,QAT
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,SAU
+MEA,"Middle East, North Africa, Afghanistan & Pakistan",region,TUN
+NAC,North America,region,CAN
+NAC,North America,region,USA
+SAS,South Asia,region,BGD
+SAS,South Asia,region,BTN
+SAS,South Asia,region,IND
+SAS,South Asia,region,NPL
+SSF,Sub-Saharan Africa,region,BDI
+SSF,Sub-Saharan Africa,region,BEN
+SSF,Sub-Saharan Africa,region,BFA
+SSF,Sub-Saharan Africa,region,BWA
+SSF,Sub-Saharan Africa,region,CAF
+SSF,Sub-Saharan Africa,region,CIV
+SSF,Sub-Saharan Africa,region,CMR
+SSF,Sub-Saharan Africa,region,COD
+SSF,Sub-Saharan Africa,region,COG
+SSF,Sub-Saharan Africa,region,COM
+SSF,Sub-Saharan Africa,region,ETH
+SSF,Sub-Saharan Africa,region,GAB
+SSF,Sub-Saharan Africa,region,GHA
+SSF,Sub-Saharan Africa,region,GIN
+SSF,Sub-Saharan Africa,region,GMB
+SSF,Sub-Saharan Africa,region,GNB
+SSF,Sub-Saharan Africa,region,KEN
+SSF,Sub-Saharan Africa,region,LSO
+SSF,Sub-Saharan Africa,region,MDG
+SSF,Sub-Saharan Africa,region,MLI
+SSF,Sub-Saharan Africa,region,MUS
+SSF,Sub-Saharan Africa,region,MWI
+SSF,Sub-Saharan Africa,region,NAM
+SSF,Sub-Saharan Africa,region,NER
+SSF,Sub-Saharan Africa,region,NGA
+SSF,Sub-Saharan Africa,region,RWA
+SSF,Sub-Saharan Africa,region,SDN
+SSF,Sub-Saharan Africa,region,SEN
+SSF,Sub-Saharan Africa,region,SLE
+SSF,Sub-Saharan Africa,region,SSD
+SSF,Sub-Saharan Africa,region,STP
+SSF,Sub-Saharan Africa,region,SWZ
+SSF,Sub-Saharan Africa,region,SYC
+SSF,Sub-Saharan Africa,region,TCD
+SSF,Sub-Saharan Africa,region,TGO
+SSF,Sub-Saharan Africa,region,TZA
+SSF,Sub-Saharan Africa,region,UGA
+SSF,Sub-Saharan Africa,region,ZAF
+SSF,Sub-Saharan Africa,region,ZMB
+SSF,Sub-Saharan Africa,region,ZWE
+HIC,High income,income,ARE
+HIC,High income,income,ATG
+HIC,High income,income,AUS
+HIC,High income,income,AUT
+HIC,High income,income,BEL
+HIC,High income,income,BGR
+HIC,High income,income,BHR
+HIC,High income,income,BRN
+HIC,High income,income,CAN
+HIC,High income,income,CHE
+HIC,High income,income,CHL
+HIC,High income,income,CRI
+HIC,High income,income,CYP
+HIC,High income,income,CZE
+HIC,High income,income,DEU
+HIC,High income,income,DNK
+HIC,High income,income,ESP
+HIC,High income,income,EST
+HIC,High income,income,FIN
+HIC,High income,income,FRA
+HIC,High income,income,GBR
+HIC,High income,income,GRC
+HIC,High income,income,HKG
+HIC,High income,income,HRV
+HIC,High income,income,HUN
+HIC,High income,income,IRL
+HIC,High income,income,ISL
+HIC,High income,income,ISR
+HIC,High income,income,ITA
+HIC,High income,income,JPN
+HIC,High income,income,KNA
+HIC,High income,income,KOR
+HIC,High income,income,KWT
+HIC,High income,income,LTU
+HIC,High income,income,LUX
+HIC,High income,income,LVA
+HIC,High income,income,MAC
+HIC,High income,income,MLT
+HIC,High income,income,NLD
+HIC,High income,income,NOR
+HIC,High income,income,NRU
+HIC,High income,income,NZL
+HIC,High income,income,OMN
+HIC,High income,income,PAN
+HIC,High income,income,PLW
+HIC,High income,income,POL
+HIC,High income,income,PRT
+HIC,High income,income,QAT
+HIC,High income,income,ROU
+HIC,High income,income,RUS
+HIC,High income,income,SAU
+HIC,High income,income,SGP
+HIC,High income,income,SVK
+HIC,High income,income,SVN
+HIC,High income,income,SWE
+HIC,High income,income,SYC
+HIC,High income,income,TCA
+HIC,High income,income,TTO
+HIC,High income,income,URY
+HIC,High income,income,USA
+LIC,Low income,income,AFG
+LIC,Low income,income,BDI
+LIC,Low income,income,BFA
+LIC,Low income,income,CAF
+LIC,Low income,income,COD
+LIC,Low income,income,ETH
+LIC,Low income,income,GMB
+LIC,Low income,income,GNB
+LIC,Low income,income,MDG
+LIC,Low income,income,MLI
+LIC,Low income,income,MWI
+LIC,Low income,income,NER
+LIC,Low income,income,RWA
+LIC,Low income,income,SDN
+LIC,Low income,income,SLE
+LIC,Low income,income,SSD
+LIC,Low income,income,TCD
+LIC,Low income,income,TGO
+LIC,Low income,income,UGA
+LMC,Lower middle income,income,BEN
+LMC,Lower middle income,income,BGD
+LMC,Lower middle income,income,BTN
+LMC,Lower middle income,income,CIV
+LMC,Lower middle income,income,CMR
+LMC,Lower middle income,income,COG
+LMC,Lower middle income,income,COM
+LMC,Lower middle income,income,DJI
+LMC,Lower middle income,income,EGY
+LMC,Lower middle income,income,FSM
+LMC,Lower middle income,income,GHA
+LMC,Lower middle income,income,GIN
+LMC,Lower middle income,income,HND
+LMC,Lower middle income,income,HTI
+LMC,Lower middle income,income,IND
+LMC,Lower middle income,income,JOR
+LMC,Lower middle income,income,KEN
+LMC,Lower middle income,income,KGZ
+LMC,Lower middle income,income,KHM
+LMC,Lower middle income,income,KIR
+LMC,Lower middle income,income,LAO
+LMC,Lower middle income,income,LBN
+LMC,Lower middle income,income,LSO
+LMC,Lower middle income,income,MAR
+LMC,Lower middle income,income,MMR
+LMC,Lower middle income,income,NAM
+LMC,Lower middle income,income,NGA
+LMC,Lower middle income,income,NIC
+LMC,Lower middle income,income,NPL
+LMC,Lower middle income,income,PAK
+LMC,Lower middle income,income,PHL
+LMC,Lower middle income,income,PNG
+LMC,Lower middle income,income,PSE
+LMC,Lower middle income,income,SEN
+LMC,Lower middle income,income,SLB
+LMC,Lower middle income,income,STP
+LMC,Lower middle income,income,SWZ
+LMC,Lower middle income,income,TJK
+LMC,Lower middle income,income,TUN
+LMC,Lower middle income,income,TZA
+LMC,Lower middle income,income,UZB
+LMC,Lower middle income,income,VNM
+LMC,Lower middle income,income,VUT
+LMC,Lower middle income,income,ZMB
+LMC,Lower middle income,income,ZWE
+LMY,Low & middle income,income,AFG
+LMY,Low & middle income,income,ALB
+LMY,Low & middle income,income,ARG
+LMY,Low & middle income,income,ARM
+LMY,Low & middle income,income,AZE
+LMY,Low & middle income,income,BDI
+LMY,Low & middle income,income,BEN
+LMY,Low & middle income,income,BFA
+LMY,Low & middle income,income,BGD
+LMY,Low & middle income,income,BIH
+LMY,Low & middle income,income,BLR
+LMY,Low & middle income,income,BRA
+LMY,Low & middle income,income,BTN
+LMY,Low & middle income,income,BWA
+LMY,Low & middle income,income,CAF
+LMY,Low & middle income,income,CHN
+LMY,Low & middle income,income,CIV
+LMY,Low & middle income,income,CMR
+LMY,Low & middle income,income,COD
+LMY,Low & middle income,income,COG
+LMY,Low & middle income,income,COL
+LMY,Low & middle income,income,COM
+LMY,Low & middle income,income,CUB
+LMY,Low & middle income,income,DJI
+LMY,Low & middle income,income,DMA
+LMY,Low & middle income,income,DOM
+LMY,Low & middle income,income,DZA
+LMY,Low & middle income,income,ECU
+LMY,Low & middle income,income,EGY
+LMY,Low & middle income,income,ETH
+LMY,Low & middle income,income,FJI
+LMY,Low & middle income,income,FSM
+LMY,Low & middle income,income,GAB
+LMY,Low & middle income,income,GEO
+LMY,Low & middle income,income,GHA
+LMY,Low & middle income,income,GIN
+LMY,Low & middle income,income,GMB
+LMY,Low & middle income,income,GNB
+LMY,Low & middle income,income,GRD
+LMY,Low & middle income,income,GTM
+LMY,Low & middle income,income,HND
+LMY,Low & middle income,income,HTI
+LMY,Low & middle income,income,IDN
+LMY,Low & middle income,income,IND
+LMY,Low & middle income,income,IRN
+LMY,Low & middle income,income,JAM
+LMY,Low & middle income,income,JOR
+LMY,Low & middle income,income,KAZ
+LMY,Low & middle income,income,KEN
+LMY,Low & middle income,income,KGZ
+LMY,Low & middle income,income,KHM
+LMY,Low & middle income,income,KIR
+LMY,Low & middle income,income,LAO
+LMY,Low & middle income,income,LBN
+LMY,Low & middle income,income,LCA
+LMY,Low & middle income,income,LSO
+LMY,Low & middle income,income,MAR
+LMY,Low & middle income,income,MDA
+LMY,Low & middle income,income,MDG
+LMY,Low & middle income,income,MEX
+LMY,Low & middle income,income,MHL
+LMY,Low & middle income,income,MKD
+LMY,Low & middle income,income,MLI
+LMY,Low & middle income,income,MMR
+LMY,Low & middle income,income,MNE
+LMY,Low & middle income,income,MNG
+LMY,Low & middle income,income,MUS
+LMY,Low & middle income,income,MWI
+LMY,Low & middle income,income,MYS
+LMY,Low & middle income,income,NAM
+LMY,Low & middle income,income,NER
+LMY,Low & middle income,income,NGA
+LMY,Low & middle income,income,NIC
+LMY,Low & middle income,income,NPL
+LMY,Low & middle income,income,PAK
+LMY,Low & middle income,income,PER
+LMY,Low & middle income,income,PHL
+LMY,Low & middle income,income,PNG
+LMY,Low & middle income,income,PRY
+LMY,Low & middle income,income,PSE
+LMY,Low & middle income,income,RWA
+LMY,Low & middle income,income,SDN
+LMY,Low & middle income,income,SEN
+LMY,Low & middle income,income,SLB
+LMY,Low & middle income,income,SLE
+LMY,Low & middle income,income,SLV
+LMY,Low & middle income,income,SRB
+LMY,Low & middle income,income,SSD
+LMY,Low & middle income,income,STP
+LMY,Low & middle income,income,SWZ
+LMY,Low & middle income,income,TCD
+LMY,Low & middle income,income,TGO
+LMY,Low & middle income,income,THA
+LMY,Low & middle income,income,TJK
+LMY,Low & middle income,income,TKM
+LMY,Low & middle income,income,TON
+LMY,Low & middle income,income,TUN
+LMY,Low & middle income,income,TUR
+LMY,Low & middle income,income,TUV
+LMY,Low & middle income,income,TZA
+LMY,Low & middle income,income,UGA
+LMY,Low & middle income,income,UKR
+LMY,Low & middle income,income,UZB
+LMY,Low & middle income,income,VCT
+LMY,Low & middle income,income,VNM
+LMY,Low & middle income,income,VUT
+LMY,Low & middle income,income,WSM
+LMY,Low & middle income,income,XKX
+LMY,Low & middle income,income,ZAF
+LMY,Low & middle income,income,ZMB
+LMY,Low & middle income,income,ZWE
+MIC,Middle income,income,ALB
+MIC,Middle income,income,ARG
+MIC,Middle income,income,ARM
+MIC,Middle income,income,AZE
+MIC,Middle income,income,BEN
+MIC,Middle income,income,BGD
+MIC,Middle income,income,BIH
+MIC,Middle income,income,BLR
+MIC,Middle income,income,BRA
+MIC,Middle income,income,BTN
+MIC,Middle income,income,BWA
+MIC,Middle income,income,CHN
+MIC,Middle income,income,CIV
+MIC,Middle income,income,CMR
+MIC,Middle income,income,COG
+MIC,Middle income,income,COL
+MIC,Middle income,income,COM
+MIC,Middle income,income,CUB
+MIC,Middle income,income,DJI
+MIC,Middle income,income,DMA
+MIC,Middle income,income,DOM
+MIC,Middle income,income,DZA
+MIC,Middle income,income,ECU
+MIC,Middle income,income,EGY
+MIC,Middle income,income,FJI
+MIC,Middle income,income,FSM
+MIC,Middle income,income,GAB
+MIC,Middle income,income,GEO
+MIC,Middle income,income,GHA
+MIC,Middle income,income,GIN
+MIC,Middle income,income,GRD
+MIC,Middle income,income,GTM
+MIC,Middle income,income,HND
+MIC,Middle income,income,HTI
+MIC,Middle income,income,IDN
+MIC,Middle income,income,IND
+MIC,Middle income,income,IRN
+MIC,Middle income,income,JAM
+MIC,Middle income,income,JOR
+MIC,Middle income,income,KAZ
+MIC,Middle income,income,KEN
+MIC,Middle income,income,KGZ
+MIC,Middle income,income,KHM
+MIC,Middle income,income,KIR
+MIC,Middle income,income,LAO
+MIC,Middle income,income,LBN
+MIC,Middle income,income,LCA
+MIC,Middle income,income,LSO
+MIC,Middle income,income,MAR
+MIC,Middle income,income,MDA
+MIC,Middle income,income,MEX
+MIC,Middle income,income,MHL
+MIC,Middle income,income,MKD
+MIC,Middle income,income,MMR
+MIC,Middle income,income,MNE
+MIC,Middle income,income,MNG
+MIC,Middle income,income,MUS
+MIC,Middle income,income,MYS
+MIC,Middle income,income,NAM
+MIC,Middle income,income,NGA
+MIC,Middle income,income,NIC
+MIC,Middle income,income,NPL
+MIC,Middle income,income,PAK
+MIC,Middle income,income,PER
+MIC,Middle income,income,PHL
+MIC,Middle income,income,PNG
+MIC,Middle income,income,PRY
+MIC,Middle income,income,PSE
+MIC,Middle income,income,SEN
+MIC,Middle income,income,SLB
+MIC,Middle income,income,SLV
+MIC,Middle income,income,SRB
+MIC,Middle income,income,STP
+MIC,Middle income,income,SWZ
+MIC,Middle income,income,THA
+MIC,Middle income,income,TJK
+MIC,Middle income,income,TKM
+MIC,Middle income,income,TON
+MIC,Middle income,income,TUN
+MIC,Middle income,income,TUR
+MIC,Middle income,income,TUV
+MIC,Middle income,income,TZA
+MIC,Middle income,income,UKR
+MIC,Middle income,income,UZB
+MIC,Middle income,income,VCT
+MIC,Middle income,income,VNM
+MIC,Middle income,income,VUT
+MIC,Middle income,income,WSM
+MIC,Middle income,income,XKX
+MIC,Middle income,income,ZAF
+MIC,Middle income,income,ZMB
+MIC,Middle income,income,ZWE
+UMC,Upper middle income,income,ALB
+UMC,Upper middle income,income,ARG
+UMC,Upper middle income,income,ARM
+UMC,Upper middle income,income,AZE
+UMC,Upper middle income,income,BIH
+UMC,Upper middle income,income,BLR
+UMC,Upper middle income,income,BRA
+UMC,Upper middle income,income,BWA
+UMC,Upper middle income,income,CHN
+UMC,Upper middle income,income,COL
+UMC,Upper middle income,income,CUB
+UMC,Upper middle income,income,DMA
+UMC,Upper middle income,income,DOM
+UMC,Upper middle income,income,DZA
+UMC,Upper middle income,income,ECU
+UMC,Upper middle income,income,FJI
+UMC,Upper middle income,income,GAB
+UMC,Upper middle income,income,GEO
+UMC,Upper middle income,income,GRD
+UMC,Upper middle income,income,GTM
+UMC,Upper middle income,income,IDN
+UMC,Upper middle income,income,IRN
+UMC,Upper middle income,income,JAM
+UMC,Upper middle income,income,KAZ
+UMC,Upper middle income,income,LCA
+UMC,Upper middle income,income,MDA
+UMC,Upper middle income,income,MEX
+UMC,Upper middle income,income,MHL
+UMC,Upper middle income,income,MKD
+UMC,Upper middle income,income,MNE
+UMC,Upper middle income,income,MNG
+UMC,Upper middle income,income,MUS
+UMC,Upper middle income,income,MYS
+UMC,Upper middle income,income,PER
+UMC,Upper middle income,income,PRY
+UMC,Upper middle income,income,SLV
+UMC,Upper middle income,income,SRB
+UMC,Upper middle income,income,THA
+UMC,Upper middle income,income,TKM
+UMC,Upper middle income,income,TON
+UMC,Upper middle income,income,TUR
+UMC,Upper middle income,income,TUV
+UMC,Upper middle income,income,UKR
+UMC,Upper middle income,income,VCT
+UMC,Upper middle income,income,WSM
+UMC,Upper middle income,income,XKX
+UMC,Upper middle income,income,ZAF
+AFE,Africa Eastern and Southern,other,BDI
+AFE,Africa Eastern and Southern,other,BWA
+AFE,Africa Eastern and Southern,other,COD
+AFE,Africa Eastern and Southern,other,COM
+AFE,Africa Eastern and Southern,other,ETH
+AFE,Africa Eastern and Southern,other,KEN
+AFE,Africa Eastern and Southern,other,LSO
+AFE,Africa Eastern and Southern,other,MDG
+AFE,Africa Eastern and Southern,other,MUS
+AFE,Africa Eastern and Southern,other,MWI
+AFE,Africa Eastern and Southern,other,NAM
+AFE,Africa Eastern and Southern,other,RWA
+AFE,Africa Eastern and Southern,other,SDN
+AFE,Africa Eastern and Southern,other,SSD
+AFE,Africa Eastern and Southern,other,STP
+AFE,Africa Eastern and Southern,other,SWZ
+AFE,Africa Eastern and Southern,other,SYC
+AFE,Africa Eastern and Southern,other,TZA
+AFE,Africa Eastern and Southern,other,UGA
+AFE,Africa Eastern and Southern,other,ZAF
+AFE,Africa Eastern and Southern,other,ZMB
+AFE,Africa Eastern and Southern,other,ZWE
+AFW,Africa Western and Central,other,BEN
+AFW,Africa Western and Central,other,BFA
+AFW,Africa Western and Central,other,CAF
+AFW,Africa Western and Central,other,CIV
+AFW,Africa Western and Central,other,CMR
+AFW,Africa Western and Central,other,COG
+AFW,Africa Western and Central,other,GAB
+AFW,Africa Western and Central,other,GHA
+AFW,Africa Western and Central,other,GIN
+AFW,Africa Western and Central,other,GMB
+AFW,Africa Western and Central,other,GNB
+AFW,Africa Western and Central,other,MLI
+AFW,Africa Western and Central,other,NER
+AFW,Africa Western and Central,other,NGA
+AFW,Africa Western and Central,other,SEN
+AFW,Africa Western and Central,other,SLE
+AFW,Africa Western and Central,other,TCD
+AFW,Africa Western and Central,other,TGO
+ARB,Arab World,other,ARE
+ARB,Arab World,other,BHR
+ARB,Arab World,other,COM
+ARB,Arab World,other,DJI
+ARB,Arab World,other,DZA
+ARB,Arab World,other,EGY
+ARB,Arab World,other,JOR
+ARB,Arab World,other,KWT
+ARB,Arab World,other,LBN
+ARB,Arab World,other,MAR
+ARB,Arab World,other,OMN
+ARB,Arab World,other,PSE
+ARB,Arab World,other,QAT
+ARB,Arab World,other,SAU
+ARB,Arab World,other,SDN
+ARB,Arab World,other,TUN
+CEB,Central Europe and the Baltics,other,BGR
+CEB,Central Europe and the Baltics,other,CZE
+CEB,Central Europe and the Baltics,other,EST
+CEB,Central Europe and the Baltics,other,HRV
+CEB,Central Europe and the Baltics,other,HUN
+CEB,Central Europe and the Baltics,other,LTU
+CEB,Central Europe and the Baltics,other,LVA
+CEB,Central Europe and the Baltics,other,POL
+CEB,Central Europe and the Baltics,other,ROU
+CEB,Central Europe and the Baltics,other,SVK
+CEB,Central Europe and the Baltics,other,SVN
+CSS,Caribbean small states,other,ATG
+CSS,Caribbean small states,other,DMA
+CSS,Caribbean small states,other,GRD
+CSS,Caribbean small states,other,KNA
+CSS,Caribbean small states,other,LCA
+CSS,Caribbean small states,other,VCT
+EAP,East Asia & Pacific (excluding high income),other,CHN
+EAP,East Asia & Pacific (excluding high income),other,FJI
+EAP,East Asia & Pacific (excluding high income),other,FSM
+EAP,East Asia & Pacific (excluding high income),other,IDN
+EAP,East Asia & Pacific (excluding high income),other,KHM
+EAP,East Asia & Pacific (excluding high income),other,KIR
+EAP,East Asia & Pacific (excluding high income),other,LAO
+EAP,East Asia & Pacific (excluding high income),other,MHL
+EAP,East Asia & Pacific (excluding high income),other,MMR
+EAP,East Asia & Pacific (excluding high income),other,MNG
+EAP,East Asia & Pacific (excluding high income),other,MYS
+EAP,East Asia & Pacific (excluding high income),other,PHL
+EAP,East Asia & Pacific (excluding high income),other,PNG
+EAP,East Asia & Pacific (excluding high income),other,SLB
+EAP,East Asia & Pacific (excluding high income),other,THA
+EAP,East Asia & Pacific (excluding high income),other,TON
+EAP,East Asia & Pacific (excluding high income),other,TUV
+EAP,East Asia & Pacific (excluding high income),other,VNM
+EAP,East Asia & Pacific (excluding high income),other,VUT
+EAP,East Asia & Pacific (excluding high income),other,WSM
+ECA,Europe & Central Asia (excluding high income),other,ALB
+ECA,Europe & Central Asia (excluding high income),other,ARM
+ECA,Europe & Central Asia (excluding high income),other,AZE
+ECA,Europe & Central Asia (excluding high income),other,BIH
+ECA,Europe & Central Asia (excluding high income),other,BLR
+ECA,Europe & Central Asia (excluding high income),other,GEO
+ECA,Europe & Central Asia (excluding high income),other,KAZ
+ECA,Europe & Central Asia (excluding high income),other,KGZ
+ECA,Europe & Central Asia (excluding high income),other,MDA
+ECA,Europe & Central Asia (excluding high income),other,MKD
+ECA,Europe & Central Asia (excluding high income),other,MNE
+ECA,Europe & Central Asia (excluding high income),other,SRB
+ECA,Europe & Central Asia (excluding high income),other,TJK
+ECA,Europe & Central Asia (excluding high income),other,TKM
+ECA,Europe & Central Asia (excluding high income),other,TUR
+ECA,Europe & Central Asia (excluding high income),other,UKR
+ECA,Europe & Central Asia (excluding high income),other,UZB
+ECA,Europe & Central Asia (excluding high income),other,XKX
+EMU,Euro area,other,AUT
+EMU,Euro area,other,BEL
+EMU,Euro area,other,CYP
+EMU,Euro area,other,DEU
+EMU,Euro area,other,ESP
+EMU,Euro area,other,EST
+EMU,Euro area,other,FIN
+EMU,Euro area,other,FRA
+EMU,Euro area,other,GRC
+EMU,Euro area,other,HRV
+EMU,Euro area,other,IRL
+EMU,Euro area,other,ITA
+EMU,Euro area,other,LTU
+EMU,Euro area,other,LUX
+EMU,Euro area,other,LVA
+EMU,Euro area,other,MLT
+EMU,Euro area,other,NLD
+EMU,Euro area,other,PRT
+EMU,Euro area,other,SVK
+EMU,Euro area,other,SVN
+EUU,European Union,other,AUT
+EUU,European Union,other,BEL
+EUU,European Union,other,BGR
+EUU,European Union,other,CYP
+EUU,European Union,other,CZE
+EUU,European Union,other,DEU
+EUU,European Union,other,DNK
+EUU,European Union,other,ESP
+EUU,European Union,other,EST
+EUU,European Union,other,FIN
+EUU,European Union,other,FRA
+EUU,European Union,other,GRC
+EUU,European Union,other,HRV
+EUU,European Union,other,HUN
+EUU,European Union,other,IRL
+EUU,European Union,other,ITA
+EUU,European Union,other,LTU
+EUU,European Union,other,LUX
+EUU,European Union,other,LVA
+EUU,European Union,other,MLT
+EUU,European Union,other,NLD
+EUU,European Union,other,POL
+EUU,European Union,other,PRT
+EUU,European Union,other,ROU
+EUU,European Union,other,SVK
+EUU,European Union,other,SVN
+EUU,European Union,other,SWE
+FCS,Fragile and conflict affected situations,other,AFG
+FCS,Fragile and conflict affected situations,other,BDI
+FCS,Fragile and conflict affected situations,other,BFA
+FCS,Fragile and conflict affected situations,other,CAF
+FCS,Fragile and conflict affected situations,other,CMR
+FCS,Fragile and conflict affected situations,other,COD
+FCS,Fragile and conflict affected situations,other,COG
+FCS,Fragile and conflict affected situations,other,COM
+FCS,Fragile and conflict affected situations,other,ETH
+FCS,Fragile and conflict affected situations,other,FSM
+FCS,Fragile and conflict affected situations,other,GNB
+FCS,Fragile and conflict affected situations,other,HTI
+FCS,Fragile and conflict affected situations,other,KIR
+FCS,Fragile and conflict affected situations,other,LBN
+FCS,Fragile and conflict affected situations,other,MHL
+FCS,Fragile and conflict affected situations,other,MLI
+FCS,Fragile and conflict affected situations,other,MMR
+FCS,Fragile and conflict affected situations,other,NER
+FCS,Fragile and conflict affected situations,other,NGA
+FCS,Fragile and conflict affected situations,other,PNG
+FCS,Fragile and conflict affected situations,other,PSE
+FCS,Fragile and conflict affected situations,other,SDN
+FCS,Fragile and conflict affected situations,other,SLB
+FCS,Fragile and conflict affected situations,other,SSD
+FCS,Fragile and conflict affected situations,other,STP
+FCS,Fragile and conflict affected situations,other,TCD
+FCS,Fragile and conflict affected situations,other,TUV
+FCS,Fragile and conflict affected situations,other,UKR
+FCS,Fragile and conflict affected situations,other,XKX
+FCS,Fragile and conflict affected situations,other,ZWE
+HPC,Heavily indebted poor countries (HIPC),other,AFG
+HPC,Heavily indebted poor countries (HIPC),other,BDI
+HPC,Heavily indebted poor countries (HIPC),other,BEN
+HPC,Heavily indebted poor countries (HIPC),other,BFA
+HPC,Heavily indebted poor countries (HIPC),other,CAF
+HPC,Heavily indebted poor countries (HIPC),other,CIV
+HPC,Heavily indebted poor countries (HIPC),other,CMR
+HPC,Heavily indebted poor countries (HIPC),other,COD
+HPC,Heavily indebted poor countries (HIPC),other,COG
+HPC,Heavily indebted poor countries (HIPC),other,COM
+HPC,Heavily indebted poor countries (HIPC),other,ETH
+HPC,Heavily indebted poor countries (HIPC),other,GHA
+HPC,Heavily indebted poor countries (HIPC),other,GIN
+HPC,Heavily indebted poor countries (HIPC),other,GMB
+HPC,Heavily indebted poor countries (HIPC),other,GNB
+HPC,Heavily indebted poor countries (HIPC),other,HND
+HPC,Heavily indebted poor countries (HIPC),other,HTI
+HPC,Heavily indebted poor countries (HIPC),other,MDG
+HPC,Heavily indebted poor countries (HIPC),other,MLI
+HPC,Heavily indebted poor countries (HIPC),other,MWI
+HPC,Heavily indebted poor countries (HIPC),other,NER
+HPC,Heavily indebted poor countries (HIPC),other,NIC
+HPC,Heavily indebted poor countries (HIPC),other,RWA
+HPC,Heavily indebted poor countries (HIPC),other,SDN
+HPC,Heavily indebted poor countries (HIPC),other,SEN
+HPC,Heavily indebted poor countries (HIPC),other,SLE
+HPC,Heavily indebted poor countries (HIPC),other,STP
+HPC,Heavily indebted poor countries (HIPC),other,TCD
+HPC,Heavily indebted poor countries (HIPC),other,TGO
+HPC,Heavily indebted poor countries (HIPC),other,TZA
+HPC,Heavily indebted poor countries (HIPC),other,UGA
+HPC,Heavily indebted poor countries (HIPC),other,ZMB
+IBD,IBRD only,other,ALB
+IBD,IBRD only,other,ARG
+IBD,IBRD only,other,ARM
+IBD,IBRD only,other,ATG
+IBD,IBRD only,other,AZE
+IBD,IBRD only,other,BGR
+IBD,IBRD only,other,BIH
+IBD,IBRD only,other,BLR
+IBD,IBRD only,other,BRA
+IBD,IBRD only,other,BWA
+IBD,IBRD only,other,CHL
+IBD,IBRD only,other,CHN
+IBD,IBRD only,other,COL
+IBD,IBRD only,other,CRI
+IBD,IBRD only,other,DOM
+IBD,IBRD only,other,DZA
+IBD,IBRD only,other,ECU
+IBD,IBRD only,other,EGY
+IBD,IBRD only,other,GAB
+IBD,IBRD only,other,GEO
+IBD,IBRD only,other,GTM
+IBD,IBRD only,other,HRV
+IBD,IBRD only,other,IDN
+IBD,IBRD only,other,IND
+IBD,IBRD only,other,IRN
+IBD,IBRD only,other,JAM
+IBD,IBRD only,other,JOR
+IBD,IBRD only,other,KAZ
+IBD,IBRD only,other,KNA
+IBD,IBRD only,other,LBN
+IBD,IBRD only,other,MAR
+IBD,IBRD only,other,MDA
+IBD,IBRD only,other,MEX
+IBD,IBRD only,other,MKD
+IBD,IBRD only,other,MNE
+IBD,IBRD only,other,MNG
+IBD,IBRD only,other,MUS
+IBD,IBRD only,other,MYS
+IBD,IBRD only,other,NAM
+IBD,IBRD only,other,NRU
+IBD,IBRD only,other,PAN
+IBD,IBRD only,other,PER
+IBD,IBRD only,other,PHL
+IBD,IBRD only,other,PLW
+IBD,IBRD only,other,POL
+IBD,IBRD only,other,PRY
+IBD,IBRD only,other,ROU
+IBD,IBRD only,other,RUS
+IBD,IBRD only,other,SLV
+IBD,IBRD only,other,SRB
+IBD,IBRD only,other,SYC
+IBD,IBRD only,other,THA
+IBD,IBRD only,other,TKM
+IBD,IBRD only,other,TTO
+IBD,IBRD only,other,TUN
+IBD,IBRD only,other,TUR
+IBD,IBRD only,other,UKR
+IBD,IBRD only,other,URY
+IBD,IBRD only,other,VNM
+IBD,IBRD only,other,ZAF
+IBT,IDA & IBRD total,other,AFG
+IBT,IDA & IBRD total,other,ALB
+IBT,IDA & IBRD total,other,ARG
+IBT,IDA & IBRD total,other,ARM
+IBT,IDA & IBRD total,other,ATG
+IBT,IDA & IBRD total,other,AZE
+IBT,IDA & IBRD total,other,BDI
+IBT,IDA & IBRD total,other,BEN
+IBT,IDA & IBRD total,other,BFA
+IBT,IDA & IBRD total,other,BGD
+IBT,IDA & IBRD total,other,BGR
+IBT,IDA & IBRD total,other,BIH
+IBT,IDA & IBRD total,other,BLR
+IBT,IDA & IBRD total,other,BRA
+IBT,IDA & IBRD total,other,BTN
+IBT,IDA & IBRD total,other,BWA
+IBT,IDA & IBRD total,other,CAF
+IBT,IDA & IBRD total,other,CHL
+IBT,IDA & IBRD total,other,CHN
+IBT,IDA & IBRD total,other,CIV
+IBT,IDA & IBRD total,other,CMR
+IBT,IDA & IBRD total,other,COD
+IBT,IDA & IBRD total,other,COG
+IBT,IDA & IBRD total,other,COL
+IBT,IDA & IBRD total,other,COM
+IBT,IDA & IBRD total,other,CRI
+IBT,IDA & IBRD total,other,DJI
+IBT,IDA & IBRD total,other,DMA
+IBT,IDA & IBRD total,other,DOM
+IBT,IDA & IBRD total,other,DZA
+IBT,IDA & IBRD total,other,ECU
+IBT,IDA & IBRD total,other,EGY
+IBT,IDA & IBRD total,other,ETH
+IBT,IDA & IBRD total,other,FJI
+IBT,IDA & IBRD total,other,FSM
+IBT,IDA & IBRD total,other,GAB
+IBT,IDA & IBRD total,other,GEO
+IBT,IDA & IBRD total,other,GHA
+IBT,IDA & IBRD total,other,GIN
+IBT,IDA & IBRD total,other,GMB
+IBT,IDA & IBRD total,other,GNB
+IBT,IDA & IBRD total,other,GRD
+IBT,IDA & IBRD total,other,GTM
+IBT,IDA & IBRD total,other,HND
+IBT,IDA & IBRD total,other,HRV
+IBT,IDA & IBRD total,other,HTI
+IBT,IDA & IBRD total,other,IDN
+IBT,IDA & IBRD total,other,IND
+IBT,IDA & IBRD total,other,IRN
+IBT,IDA & IBRD total,other,JAM
+IBT,IDA & IBRD total,other,JOR
+IBT,IDA & IBRD total,other,KAZ
+IBT,IDA & IBRD total,other,KEN
+IBT,IDA & IBRD total,other,KGZ
+IBT,IDA & IBRD total,other,KHM
+IBT,IDA & IBRD total,other,KIR
+IBT,IDA & IBRD total,other,KNA
+IBT,IDA & IBRD total,other,LAO
+IBT,IDA & IBRD total,other,LBN
+IBT,IDA & IBRD total,other,LCA
+IBT,IDA & IBRD total,other,LSO
+IBT,IDA & IBRD total,other,MAR
+IBT,IDA & IBRD total,other,MDA
+IBT,IDA & IBRD total,other,MDG
+IBT,IDA & IBRD total,other,MEX
+IBT,IDA & IBRD total,other,MHL
+IBT,IDA & IBRD total,other,MKD
+IBT,IDA & IBRD total,other,MLI
+IBT,IDA & IBRD total,other,MMR
+IBT,IDA & IBRD total,other,MNE
+IBT,IDA & IBRD total,other,MNG
+IBT,IDA & IBRD total,other,MUS
+IBT,IDA & IBRD total,other,MWI
+IBT,IDA & IBRD total,other,MYS
+IBT,IDA & IBRD total,other,NAM
+IBT,IDA & IBRD total,other,NER
+IBT,IDA & IBRD total,other,NGA
+IBT,IDA & IBRD total,other,NIC
+IBT,IDA & IBRD total,other,NPL
+IBT,IDA & IBRD total,other,NRU
+IBT,IDA & IBRD total,other,PAK
+IBT,IDA & IBRD total,other,PAN
+IBT,IDA & IBRD total,other,PER
+IBT,IDA & IBRD total,other,PHL
+IBT,IDA & IBRD total,other,PLW
+IBT,IDA & IBRD total,other,PNG
+IBT,IDA & IBRD total,other,POL
+IBT,IDA & IBRD total,other,PRY
+IBT,IDA & IBRD total,other,ROU
+IBT,IDA & IBRD total,other,RUS
+IBT,IDA & IBRD total,other,RWA
+IBT,IDA & IBRD total,other,SDN
+IBT,IDA & IBRD total,other,SEN
+IBT,IDA & IBRD total,other,SLB
+IBT,IDA & IBRD total,other,SLE
+IBT,IDA & IBRD total,other,SLV
+IBT,IDA & IBRD total,other,SRB
+IBT,IDA & IBRD total,other,SSD
+IBT,IDA & IBRD total,other,STP
+IBT,IDA & IBRD total,other,SWZ
+IBT,IDA & IBRD total,other,SYC
+IBT,IDA & IBRD total,other,TCD
+IBT,IDA & IBRD total,other,TGO
+IBT,IDA & IBRD total,other,THA
+IBT,IDA & IBRD total,other,TJK
+IBT,IDA & IBRD total,other,TKM
+IBT,IDA & IBRD total,other,TON
+IBT,IDA & IBRD total,other,TTO
+IBT,IDA & IBRD total,other,TUN
+IBT,IDA & IBRD total,other,TUR
+IBT,IDA & IBRD total,other,TUV
+IBT,IDA & IBRD total,other,TZA
+IBT,IDA & IBRD total,other,UGA
+IBT,IDA & IBRD total,other,UKR
+IBT,IDA & IBRD total,other,URY
+IBT,IDA & IBRD total,other,UZB
+IBT,IDA & IBRD total,other,VCT
+IBT,IDA & IBRD total,other,VNM
+IBT,IDA & IBRD total,other,VUT
+IBT,IDA & IBRD total,other,WSM
+IBT,IDA & IBRD total,other,XKX
+IBT,IDA & IBRD total,other,ZAF
+IBT,IDA & IBRD total,other,ZMB
+IBT,IDA & IBRD total,other,ZWE
+IDA,IDA total,other,AFG
+IDA,IDA total,other,BDI
+IDA,IDA total,other,BEN
+IDA,IDA total,other,BFA
+IDA,IDA total,other,BGD
+IDA,IDA total,other,BTN
+IDA,IDA total,other,CAF
+IDA,IDA total,other,CIV
+IDA,IDA total,other,CMR
+IDA,IDA total,other,COD
+IDA,IDA total,other,COG
+IDA,IDA total,other,COM
+IDA,IDA total,other,DJI
+IDA,IDA total,other,DMA
+IDA,IDA total,other,ETH
+IDA,IDA total,other,FJI
+IDA,IDA total,other,FSM
+IDA,IDA total,other,GHA
+IDA,IDA total,other,GIN
+IDA,IDA total,other,GMB
+IDA,IDA total,other,GNB
+IDA,IDA total,other,GRD
+IDA,IDA total,other,HND
+IDA,IDA total,other,HTI
+IDA,IDA total,other,KEN
+IDA,IDA total,other,KGZ
+IDA,IDA total,other,KHM
+IDA,IDA total,other,KIR
+IDA,IDA total,other,LAO
+IDA,IDA total,other,LCA
+IDA,IDA total,other,LSO
+IDA,IDA total,other,MDG
+IDA,IDA total,other,MHL
+IDA,IDA total,other,MLI
+IDA,IDA total,other,MMR
+IDA,IDA total,other,MWI
+IDA,IDA total,other,NER
+IDA,IDA total,other,NGA
+IDA,IDA total,other,NIC
+IDA,IDA total,other,NPL
+IDA,IDA total,other,PAK
+IDA,IDA total,other,PNG
+IDA,IDA total,other,RWA
+IDA,IDA total,other,SDN
+IDA,IDA total,other,SEN
+IDA,IDA total,other,SLB
+IDA,IDA total,other,SLE
+IDA,IDA total,other,SSD
+IDA,IDA total,other,STP
+IDA,IDA total,other,SWZ
+IDA,IDA total,other,TCD
+IDA,IDA total,other,TGO
+IDA,IDA total,other,TJK
+IDA,IDA total,other,TON
+IDA,IDA total,other,TUV
+IDA,IDA total,other,TZA
+IDA,IDA total,other,UGA
+IDA,IDA total,other,UZB
+IDA,IDA total,other,VCT
+IDA,IDA total,other,VUT
+IDA,IDA total,other,WSM
+IDA,IDA total,other,XKX
+IDA,IDA total,other,ZMB
+IDA,IDA total,other,ZWE
+IDB,IDA blend,other,CMR
+IDB,IDA blend,other,COG
+IDB,IDA blend,other,DMA
+IDB,IDA blend,other,FJI
+IDB,IDA blend,other,GRD
+IDB,IDA blend,other,KEN
+IDB,IDA blend,other,LCA
+IDB,IDA blend,other,NGA
+IDB,IDA blend,other,PAK
+IDB,IDA blend,other,PNG
+IDB,IDA blend,other,SWZ
+IDB,IDA blend,other,UZB
+IDB,IDA blend,other,VCT
+IDB,IDA blend,other,ZWE
+IDX,IDA only,other,AFG
+IDX,IDA only,other,BDI
+IDX,IDA only,other,BEN
+IDX,IDA only,other,BFA
+IDX,IDA only,other,BGD
+IDX,IDA only,other,BTN
+IDX,IDA only,other,CAF
+IDX,IDA only,other,CIV
+IDX,IDA only,other,COD
+IDX,IDA only,other,COM
+IDX,IDA only,other,DJI
+IDX,IDA only,other,ETH
+IDX,IDA only,other,FSM
+IDX,IDA only,other,GHA
+IDX,IDA only,other,GIN
+IDX,IDA only,other,GMB
+IDX,IDA only,other,GNB
+IDX,IDA only,other,HND
+IDX,IDA only,other,HTI
+IDX,IDA only,other,KGZ
+IDX,IDA only,other,KHM
+IDX,IDA only,other,KIR
+IDX,IDA only,other,LAO
+IDX,IDA only,other,LSO
+IDX,IDA only,other,MDG
+IDX,IDA only,other,MHL
+IDX,IDA only,other,MLI
+IDX,IDA only,other,MMR
+IDX,IDA only,other,MWI
+IDX,IDA only,other,NER
+IDX,IDA only,other,NIC
+IDX,IDA only,other,NPL
+IDX,IDA only,other,RWA
+IDX,IDA only,other,SDN
+IDX,IDA only,other,SEN
+IDX,IDA only,other,SLB
+IDX,IDA only,other,SLE
+IDX,IDA only,other,SSD
+IDX,IDA only,other,STP
+IDX,IDA only,other,TCD
+IDX,IDA only,other,TGO
+IDX,IDA only,other,TJK
+IDX,IDA only,other,TON
+IDX,IDA only,other,TUV
+IDX,IDA only,other,TZA
+IDX,IDA only,other,UGA
+IDX,IDA only,other,VUT
+IDX,IDA only,other,WSM
+IDX,IDA only,other,XKX
+IDX,IDA only,other,ZMB
+LAC,Latin America & Caribbean (excluding high income),other,ARG
+LAC,Latin America & Caribbean (excluding high income),other,BRA
+LAC,Latin America & Caribbean (excluding high income),other,COL
+LAC,Latin America & Caribbean (excluding high income),other,CUB
+LAC,Latin America & Caribbean (excluding high income),other,DMA
+LAC,Latin America & Caribbean (excluding high income),other,DOM
+LAC,Latin America & Caribbean (excluding high income),other,ECU
+LAC,Latin America & Caribbean (excluding high income),other,GRD
+LAC,Latin America & Caribbean (excluding high income),other,GTM
+LAC,Latin America & Caribbean (excluding high income),other,HND
+LAC,Latin America & Caribbean (excluding high income),other,HTI
+LAC,Latin America & Caribbean (excluding high income),other,JAM
+LAC,Latin America & Caribbean (excluding high income),other,LCA
+LAC,Latin America & Caribbean (excluding high income),other,MEX
+LAC,Latin America & Caribbean (excluding high income),other,NIC
+LAC,Latin America & Caribbean (excluding high income),other,PER
+LAC,Latin America & Caribbean (excluding high income),other,PRY
+LAC,Latin America & Caribbean (excluding high income),other,SLV
+LAC,Latin America & Caribbean (excluding high income),other,VCT
+LDC,Least developed countries: UN classification,other,AFG
+LDC,Least developed countries: UN classification,other,BDI
+LDC,Least developed countries: UN classification,other,BEN
+LDC,Least developed countries: UN classification,other,BFA
+LDC,Least developed countries: UN classification,other,BGD
+LDC,Least developed countries: UN classification,other,CAF
+LDC,Least developed countries: UN classification,other,COD
+LDC,Least developed countries: UN classification,other,COM
+LDC,Least developed countries: UN classification,other,DJI
+LDC,Least developed countries: UN classification,other,ETH
+LDC,Least developed countries: UN classification,other,GIN
+LDC,Least developed countries: UN classification,other,GMB
+LDC,Least developed countries: UN classification,other,GNB
+LDC,Least developed countries: UN classification,other,HTI
+LDC,Least developed countries: UN classification,other,KHM
+LDC,Least developed countries: UN classification,other,KIR
+LDC,Least developed countries: UN classification,other,LAO
+LDC,Least developed countries: UN classification,other,LSO
+LDC,Least developed countries: UN classification,other,MDG
+LDC,Least developed countries: UN classification,other,MLI
+LDC,Least developed countries: UN classification,other,MMR
+LDC,Least developed countries: UN classification,other,MWI
+LDC,Least developed countries: UN classification,other,NER
+LDC,Least developed countries: UN classification,other,NPL
+LDC,Least developed countries: UN classification,other,RWA
+LDC,Least developed countries: UN classification,other,SDN
+LDC,Least developed countries: UN classification,other,SEN
+LDC,Least developed countries: UN classification,other,SLB
+LDC,Least developed countries: UN classification,other,SLE
+LDC,Least developed countries: UN classification,other,SSD
+LDC,Least developed countries: UN classification,other,STP
+LDC,Least developed countries: UN classification,other,TCD
+LDC,Least developed countries: UN classification,other,TGO
+LDC,Least developed countries: UN classification,other,TUV
+LDC,Least developed countries: UN classification,other,TZA
+LDC,Least developed countries: UN classification,other,UGA
+LDC,Least developed countries: UN classification,other,ZMB
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,AFG
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,DJI
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,DZA
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,EGY
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,IRN
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,JOR
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,LBN
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,MAR
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,PAK
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,PSE
+MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",other,TUN
+OSS,Other small states,other,BHR
+OSS,Other small states,other,BRN
+OSS,Other small states,other,BTN
+OSS,Other small states,other,COM
+OSS,Other small states,other,CYP
+OSS,Other small states,other,DJI
+OSS,Other small states,other,EST
+OSS,Other small states,other,ISL
+OSS,Other small states,other,MLT
+OSS,Other small states,other,MNE
+OSS,Other small states,other,MUS
+OSS,Other small states,other,STP
+OSS,Other small states,other,SWZ
+OSS,Other small states,other,SYC
+PSS,Pacific island small states,other,FJI
+PSS,Pacific island small states,other,FSM
+PSS,Pacific island small states,other,KIR
+PSS,Pacific island small states,other,MHL
+PSS,Pacific island small states,other,NRU
+PSS,Pacific island small states,other,PLW
+PSS,Pacific island small states,other,SLB
+PSS,Pacific island small states,other,TON
+PSS,Pacific island small states,other,TUV
+PSS,Pacific island small states,other,VUT
+PSS,Pacific island small states,other,WSM
+SSA,Sub-Saharan Africa (excluding high income),other,BDI
+SSA,Sub-Saharan Africa (excluding high income),other,BEN
+SSA,Sub-Saharan Africa (excluding high income),other,BFA
+SSA,Sub-Saharan Africa (excluding high income),other,BWA
+SSA,Sub-Saharan Africa (excluding high income),other,CAF
+SSA,Sub-Saharan Africa (excluding high income),other,CIV
+SSA,Sub-Saharan Africa (excluding high income),other,CMR
+SSA,Sub-Saharan Africa (excluding high income),other,COD
+SSA,Sub-Saharan Africa (excluding high income),other,COG
+SSA,Sub-Saharan Africa (excluding high income),other,COM
+SSA,Sub-Saharan Africa (excluding high income),other,ETH
+SSA,Sub-Saharan Africa (excluding high income),other,GAB
+SSA,Sub-Saharan Africa (excluding high income),other,GHA
+SSA,Sub-Saharan Africa (excluding high income),other,GIN
+SSA,Sub-Saharan Africa (excluding high income),other,GMB
+SSA,Sub-Saharan Africa (excluding high income),other,GNB
+SSA,Sub-Saharan Africa (excluding high income),other,KEN
+SSA,Sub-Saharan Africa (excluding high income),other,LSO
+SSA,Sub-Saharan Africa (excluding high income),other,MDG
+SSA,Sub-Saharan Africa (excluding high income),other,MLI
+SSA,Sub-Saharan Africa (excluding high income),other,MUS
+SSA,Sub-Saharan Africa (excluding high income),other,MWI
+SSA,Sub-Saharan Africa (excluding high income),other,NAM
+SSA,Sub-Saharan Africa (excluding high income),other,NER
+SSA,Sub-Saharan Africa (excluding high income),other,NGA
+SSA,Sub-Saharan Africa (excluding high income),other,RWA
+SSA,Sub-Saharan Africa (excluding high income),other,SDN
+SSA,Sub-Saharan Africa (excluding high income),other,SEN
+SSA,Sub-Saharan Africa (excluding high income),other,SLE
+SSA,Sub-Saharan Africa (excluding high income),other,SSD
+SSA,Sub-Saharan Africa (excluding high income),other,STP
+SSA,Sub-Saharan Africa (excluding high income),other,SWZ
+SSA,Sub-Saharan Africa (excluding high income),other,TCD
+SSA,Sub-Saharan Africa (excluding high income),other,TGO
+SSA,Sub-Saharan Africa (excluding high income),other,TZA
+SSA,Sub-Saharan Africa (excluding high income),other,UGA
+SSA,Sub-Saharan Africa (excluding high income),other,ZAF
+SSA,Sub-Saharan Africa (excluding high income),other,ZMB
+SSA,Sub-Saharan Africa (excluding high income),other,ZWE
+SST,Small states,other,ATG
+SST,Small states,other,BHR
+SST,Small states,other,BRN
+SST,Small states,other,BTN
+SST,Small states,other,COM
+SST,Small states,other,CYP
+SST,Small states,other,DJI
+SST,Small states,other,DMA
+SST,Small states,other,EST
+SST,Small states,other,FJI
+SST,Small states,other,FSM
+SST,Small states,other,GRD
+SST,Small states,other,ISL
+SST,Small states,other,KIR
+SST,Small states,other,KNA
+SST,Small states,other,LCA
+SST,Small states,other,MHL
+SST,Small states,other,MLT
+SST,Small states,other,MNE
+SST,Small states,other,MUS
+SST,Small states,other,NRU
+SST,Small states,other,PLW
+SST,Small states,other,SLB
+SST,Small states,other,STP
+SST,Small states,other,SWZ
+SST,Small states,other,SYC
+SST,Small states,other,TON
+SST,Small states,other,TUV
+SST,Small states,other,VCT
+SST,Small states,other,VUT
+SST,Small states,other,WSM
+TEA,East Asia & Pacific (IDA & IBRD),other,CHN
+TEA,East Asia & Pacific (IDA & IBRD),other,FJI
+TEA,East Asia & Pacific (IDA & IBRD),other,FSM
+TEA,East Asia & Pacific (IDA & IBRD),other,IDN
+TEA,East Asia & Pacific (IDA & IBRD),other,KHM
+TEA,East Asia & Pacific (IDA & IBRD),other,KIR
+TEA,East Asia & Pacific (IDA & IBRD),other,LAO
+TEA,East Asia & Pacific (IDA & IBRD),other,MHL
+TEA,East Asia & Pacific (IDA & IBRD),other,MMR
+TEA,East Asia & Pacific (IDA & IBRD),other,MNG
+TEA,East Asia & Pacific (IDA & IBRD),other,MYS
+TEA,East Asia & Pacific (IDA & IBRD),other,NRU
+TEA,East Asia & Pacific (IDA & IBRD),other,PHL
+TEA,East Asia & Pacific (IDA & IBRD),other,PLW
+TEA,East Asia & Pacific (IDA & IBRD),other,PNG
+TEA,East Asia & Pacific (IDA & IBRD),other,SLB
+TEA,East Asia & Pacific (IDA & IBRD),other,THA
+TEA,East Asia & Pacific (IDA & IBRD),other,TON
+TEA,East Asia & Pacific (IDA & IBRD),other,TUV
+TEA,East Asia & Pacific (IDA & IBRD),other,VNM
+TEA,East Asia & Pacific (IDA & IBRD),other,VUT
+TEA,East Asia & Pacific (IDA & IBRD),other,WSM
+TEC,Europe & Central Asia (IDA & IBRD),other,ALB
+TEC,Europe & Central Asia (IDA & IBRD),other,ARM
+TEC,Europe & Central Asia (IDA & IBRD),other,AZE
+TEC,Europe & Central Asia (IDA & IBRD),other,BGR
+TEC,Europe & Central Asia (IDA & IBRD),other,BIH
+TEC,Europe & Central Asia (IDA & IBRD),other,BLR
+TEC,Europe & Central Asia (IDA & IBRD),other,GEO
+TEC,Europe & Central Asia (IDA & IBRD),other,HRV
+TEC,Europe & Central Asia (IDA & IBRD),other,KAZ
+TEC,Europe & Central Asia (IDA & IBRD),other,KGZ
+TEC,Europe & Central Asia (IDA & IBRD),other,MDA
+TEC,Europe & Central Asia (IDA & IBRD),other,MKD
+TEC,Europe & Central Asia (IDA & IBRD),other,MNE
+TEC,Europe & Central Asia (IDA & IBRD),other,POL
+TEC,Europe & Central Asia (IDA & IBRD),other,ROU
+TEC,Europe & Central Asia (IDA & IBRD),other,RUS
+TEC,Europe & Central Asia (IDA & IBRD),other,SRB
+TEC,Europe & Central Asia (IDA & IBRD),other,TJK
+TEC,Europe & Central Asia (IDA & IBRD),other,TKM
+TEC,Europe & Central Asia (IDA & IBRD),other,TUR
+TEC,Europe & Central Asia (IDA & IBRD),other,UKR
+TEC,Europe & Central Asia (IDA & IBRD),other,UZB
+TEC,Europe & Central Asia (IDA & IBRD),other,XKX
+TLA,Latin America & Caribbean (IDA & IBRD),other,ARG
+TLA,Latin America & Caribbean (IDA & IBRD),other,ATG
+TLA,Latin America & Caribbean (IDA & IBRD),other,BRA
+TLA,Latin America & Caribbean (IDA & IBRD),other,CHL
+TLA,Latin America & Caribbean (IDA & IBRD),other,COL
+TLA,Latin America & Caribbean (IDA & IBRD),other,CRI
+TLA,Latin America & Caribbean (IDA & IBRD),other,DMA
+TLA,Latin America & Caribbean (IDA & IBRD),other,DOM
+TLA,Latin America & Caribbean (IDA & IBRD),other,ECU
+TLA,Latin America & Caribbean (IDA & IBRD),other,GRD
+TLA,Latin America & Caribbean (IDA & IBRD),other,GTM
+TLA,Latin America & Caribbean (IDA & IBRD),other,HND
+TLA,Latin America & Caribbean (IDA & IBRD),other,HTI
+TLA,Latin America & Caribbean (IDA & IBRD),other,JAM
+TLA,Latin America & Caribbean (IDA & IBRD),other,KNA
+TLA,Latin America & Caribbean (IDA & IBRD),other,LCA
+TLA,Latin America & Caribbean (IDA & IBRD),other,MEX
+TLA,Latin America & Caribbean (IDA & IBRD),other,NIC
+TLA,Latin America & Caribbean (IDA & IBRD),other,PAN
+TLA,Latin America & Caribbean (IDA & IBRD),other,PER
+TLA,Latin America & Caribbean (IDA & IBRD),other,PRY
+TLA,Latin America & Caribbean (IDA & IBRD),other,SLV
+TLA,Latin America & Caribbean (IDA & IBRD),other,TTO
+TLA,Latin America & Caribbean (IDA & IBRD),other,URY
+TLA,Latin America & Caribbean (IDA & IBRD),other,VCT
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,AFG
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,DJI
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,DZA
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,EGY
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,IRN
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,JOR
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,LBN
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,MAR
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,PAK
+TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",other,TUN
+TSA,South Asia (IDA & IBRD),other,BGD
+TSA,South Asia (IDA & IBRD),other,BTN
+TSA,South Asia (IDA & IBRD),other,IND
+TSA,South Asia (IDA & IBRD),other,NPL
+TSS,Sub-Saharan Africa (IDA & IBRD),other,BDI
+TSS,Sub-Saharan Africa (IDA & IBRD),other,BEN
+TSS,Sub-Saharan Africa (IDA & IBRD),other,BFA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,BWA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,CAF
+TSS,Sub-Saharan Africa (IDA & IBRD),other,CIV
+TSS,Sub-Saharan Africa (IDA & IBRD),other,CMR
+TSS,Sub-Saharan Africa (IDA & IBRD),other,COD
+TSS,Sub-Saharan Africa (IDA & IBRD),other,COG
+TSS,Sub-Saharan Africa (IDA & IBRD),other,COM
+TSS,Sub-Saharan Africa (IDA & IBRD),other,ETH
+TSS,Sub-Saharan Africa (IDA & IBRD),other,GAB
+TSS,Sub-Saharan Africa (IDA & IBRD),other,GHA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,GIN
+TSS,Sub-Saharan Africa (IDA & IBRD),other,GMB
+TSS,Sub-Saharan Africa (IDA & IBRD),other,GNB
+TSS,Sub-Saharan Africa (IDA & IBRD),other,KEN
+TSS,Sub-Saharan Africa (IDA & IBRD),other,LSO
+TSS,Sub-Saharan Africa (IDA & IBRD),other,MDG
+TSS,Sub-Saharan Africa (IDA & IBRD),other,MLI
+TSS,Sub-Saharan Africa (IDA & IBRD),other,MUS
+TSS,Sub-Saharan Africa (IDA & IBRD),other,MWI
+TSS,Sub-Saharan Africa (IDA & IBRD),other,NAM
+TSS,Sub-Saharan Africa (IDA & IBRD),other,NER
+TSS,Sub-Saharan Africa (IDA & IBRD),other,NGA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,RWA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SDN
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SEN
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SLE
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SSD
+TSS,Sub-Saharan Africa (IDA & IBRD),other,STP
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SWZ
+TSS,Sub-Saharan Africa (IDA & IBRD),other,SYC
+TSS,Sub-Saharan Africa (IDA & IBRD),other,TCD
+TSS,Sub-Saharan Africa (IDA & IBRD),other,TGO
+TSS,Sub-Saharan Africa (IDA & IBRD),other,TZA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,UGA
+TSS,Sub-Saharan Africa (IDA & IBRD),other,ZAF
+TSS,Sub-Saharan Africa (IDA & IBRD),other,ZMB
+TSS,Sub-Saharan Africa (IDA & IBRD),other,ZWE
+WLD,World,other,AFG
+WLD,World,other,ALB
+WLD,World,other,ARE
+WLD,World,other,ARG
+WLD,World,other,ARM
+WLD,World,other,ATG
+WLD,World,other,AUS
+WLD,World,other,AUT
+WLD,World,other,AZE
+WLD,World,other,BDI
+WLD,World,other,BEL
+WLD,World,other,BEN
+WLD,World,other,BFA
+WLD,World,other,BGD
+WLD,World,other,BGR
+WLD,World,other,BHR
+WLD,World,other,BIH
+WLD,World,other,BLR
+WLD,World,other,BRA
+WLD,World,other,BRN
+WLD,World,other,BTN
+WLD,World,other,BWA
+WLD,World,other,CAF
+WLD,World,other,CAN
+WLD,World,other,CHE
+WLD,World,other,CHL
+WLD,World,other,CHN
+WLD,World,other,CIV
+WLD,World,other,CMR
+WLD,World,other,COD
+WLD,World,other,COG
+WLD,World,other,COL
+WLD,World,other,COM
+WLD,World,other,CRI
+WLD,World,other,CUB
+WLD,World,other,CYP
+WLD,World,other,CZE
+WLD,World,other,DEU
+WLD,World,other,DJI
+WLD,World,other,DMA
+WLD,World,other,DNK
+WLD,World,other,DOM
+WLD,World,other,DZA
+WLD,World,other,ECU
+WLD,World,other,EGY
+WLD,World,other,ESP
+WLD,World,other,EST
+WLD,World,other,ETH
+WLD,World,other,FIN
+WLD,World,other,FJI
+WLD,World,other,FRA
+WLD,World,other,FSM
+WLD,World,other,GAB
+WLD,World,other,GBR
+WLD,World,other,GEO
+WLD,World,other,GHA
+WLD,World,other,GIN
+WLD,World,other,GMB
+WLD,World,other,GNB
+WLD,World,other,GRC
+WLD,World,other,GRD
+WLD,World,other,GTM
+WLD,World,other,HKG
+WLD,World,other,HND
+WLD,World,other,HRV
+WLD,World,other,HTI
+WLD,World,other,HUN
+WLD,World,other,IDN
+WLD,World,other,IND
+WLD,World,other,IRL
+WLD,World,other,IRN
+WLD,World,other,ISL
+WLD,World,other,ISR
+WLD,World,other,ITA
+WLD,World,other,JAM
+WLD,World,other,JOR
+WLD,World,other,JPN
+WLD,World,other,KAZ
+WLD,World,other,KEN
+WLD,World,other,KGZ
+WLD,World,other,KHM
+WLD,World,other,KIR
+WLD,World,other,KNA
+WLD,World,other,KOR
+WLD,World,other,KWT
+WLD,World,other,LAO
+WLD,World,other,LBN
+WLD,World,other,LCA
+WLD,World,other,LSO
+WLD,World,other,LTU
+WLD,World,other,LUX
+WLD,World,other,LVA
+WLD,World,other,MAC
+WLD,World,other,MAR
+WLD,World,other,MDA
+WLD,World,other,MDG
+WLD,World,other,MEX
+WLD,World,other,MHL
+WLD,World,other,MKD
+WLD,World,other,MLI
+WLD,World,other,MLT
+WLD,World,other,MMR
+WLD,World,other,MNE
+WLD,World,other,MNG
+WLD,World,other,MUS
+WLD,World,other,MWI
+WLD,World,other,MYS
+WLD,World,other,NAM
+WLD,World,other,NER
+WLD,World,other,NGA
+WLD,World,other,NIC
+WLD,World,other,NLD
+WLD,World,other,NOR
+WLD,World,other,NPL
+WLD,World,other,NRU
+WLD,World,other,NZL
+WLD,World,other,OMN
+WLD,World,other,PAK
+WLD,World,other,PAN
+WLD,World,other,PER
+WLD,World,other,PHL
+WLD,World,other,PLW
+WLD,World,other,PNG
+WLD,World,other,POL
+WLD,World,other,PRT
+WLD,World,other,PRY
+WLD,World,other,PSE
+WLD,World,other,QAT
+WLD,World,other,ROU
+WLD,World,other,RUS
+WLD,World,other,RWA
+WLD,World,other,SAU
+WLD,World,other,SDN
+WLD,World,other,SEN
+WLD,World,other,SGP
+WLD,World,other,SLB
+WLD,World,other,SLE
+WLD,World,other,SLV
+WLD,World,other,SRB
+WLD,World,other,SSD
+WLD,World,other,STP
+WLD,World,other,SVK
+WLD,World,other,SVN
+WLD,World,other,SWE
+WLD,World,other,SWZ
+WLD,World,other,SYC
+WLD,World,other,TCA
+WLD,World,other,TCD
+WLD,World,other,TGO
+WLD,World,other,THA
+WLD,World,other,TJK
+WLD,World,other,TKM
+WLD,World,other,TON
+WLD,World,other,TTO
+WLD,World,other,TUN
+WLD,World,other,TUR
+WLD,World,other,TUV
+WLD,World,other,TZA
+WLD,World,other,UGA
+WLD,World,other,UKR
+WLD,World,other,URY
+WLD,World,other,USA
+WLD,World,other,UZB
+WLD,World,other,VCT
+WLD,World,other,VNM
+WLD,World,other,VUT
+WLD,World,other,WSM
+WLD,World,other,XKX
+WLD,World,other,ZAF
+WLD,World,other,ZMB
+WLD,World,other,ZWE
