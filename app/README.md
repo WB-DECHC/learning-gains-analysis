@@ -41,7 +41,7 @@ One-time setup on GitHub:
 1. Push the repository to GitHub.
 2. Go to Settings > Pages and set **Source** to **GitHub Actions**.
 
-The site appears at `https://<owner>.github.io/learning-gains-analysis/`.
+The site is at <https://wb-dechc.github.io/learning-gains-analysis/>.
 The build uses relative paths, so it works from any subpath.
 
 **Caution.** A Pages site is public, even when the repository is private.
