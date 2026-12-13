@@ -1,20 +1,17 @@
 <!--
   Searchable picker of a country or a region (pattern from the Atlas
-  CountrySearch). As in the HCI+ app, countries and groups scroll separately,
-  so the regions stay in view below the long country list.
+  CountrySearch). One list: countries, then regions, income groups and other
+  groups, under a heading that stays at the top while its section scrolls.
 -->
 <script>
   let { countries, value = $bindable(), label = 'Country or region' } = $props();
 
-  // Entries by type (countries.json), in the order shown: one box of
-  // countries, one of regions and other groups.
-  const BOXES = [
-    [{ type: 'country', heading: 'Countries' }],
-    [
-      { type: 'region', heading: 'Regions' },
-      { type: 'income', heading: 'Income groups' },
-      { type: 'other', heading: 'Other country groups' }
-    ]
+  // Sections of the list, by type of entry (countries.json), in order.
+  const SECTIONS = [
+    { type: 'country', heading: 'Countries' },
+    { type: 'region', heading: 'Regions' },
+    { type: 'income', heading: 'Income groups' },
+    { type: 'other', heading: 'Other country groups' }
   ];
 
   let input = $state();
@@ -28,21 +25,26 @@
   let found = $derived(
     countries.filter((c) => c.country.toLowerCase().includes(query.trim().toLowerCase()))
   );
-  let boxes = $derived(
-    BOXES.map((sections) =>
-      sections
-        .map((s) => ({ ...s, items: found.filter((c) => c.type === s.type) }))
-        .filter((s) => s.items.length)
-    ).filter((sections) => sections.length)
+  let sections = $derived(
+    SECTIONS.map((s) => ({ ...s, items: found.filter((c) => c.type === s.type) })).filter(
+      (s) => s.items.length
+    )
   );
   // Same order as on screen, so the arrow keys step through it.
-  let matches = $derived(boxes.flat().flatMap((s) => s.items));
+  let matches = $derived(sections.flatMap((s) => s.items));
   let activeCode = $derived(matches[active]?.iso3c);
 
   // Keep the entry reached with the arrow keys in view.
   function move(step) {
     active = Math.max(0, Math.min(active + step, matches.length - 1));
     list?.querySelector(`[data-code="${matches[active]?.iso3c}"]`)?.scrollIntoView({ block: 'nearest' });
+  }
+
+  // A new search starts from the top of the list.
+  function search() {
+    open = true;
+    active = 0;
+    list?.scrollTo(0, 0);
   }
 
   function pick(country) {
@@ -78,7 +80,7 @@
       aria-label="Choose a country or region"
       bind:value={query}
       onfocus={() => ((open = true), (active = 0))}
-      oninput={() => ((open = true), (active = 0))}
+      oninput={search}
       onblur={() => setTimeout(() => (open = false), 150)}
       {onkeydown}
     />
@@ -94,24 +96,22 @@
         bind:this={list}
         onmousedown={(event) => event.preventDefault()}
       >
-        {#each boxes as sections (sections[0].type)}
-          <div class="box" class:only={boxes.length === 1}>
-            {#each sections as section (section.type)}
-              <div class="heading" id="heading-{section.type}">{section.heading}</div>
-              <ul role="group" aria-labelledby="heading-{section.type}">
-                {#each section.items as country (country.iso3c)}
-                  <li
-                    role="option"
-                    aria-selected={country.iso3c === value}
-                    class:active={country.iso3c === activeCode}
-                    data-code={country.iso3c}
-                    onmousedown={() => pick(country)}
-                  >
-                    {country.country}
-                  </li>
-                {/each}
-              </ul>
-            {/each}
+        {#each sections as section (section.type)}
+          <div class="section">
+            <div class="heading" id="heading-{section.type}">{section.heading}</div>
+            <ul role="group" aria-labelledby="heading-{section.type}">
+              {#each section.items as country (country.iso3c)}
+                <li
+                  role="option"
+                  aria-selected={country.iso3c === value}
+                  class:active={country.iso3c === activeCode}
+                  data-code={country.iso3c}
+                  onmousedown={() => pick(country)}
+                >
+                  {country.country}
+                </li>
+              {/each}
+            </ul>
           </div>
         {:else}
           <div class="empty">No match</div>
@@ -179,24 +179,18 @@
     z-index: 10;
     left: 0;
     right: 0;
+    max-height: 340px;
+    overflow-y: auto;
     margin: 0.3rem 0 0;
     background: white;
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(16, 14, 43, 0.15);
-    overflow: hidden;
   }
-  .box {
-    max-height: 200px;
-    overflow-y: auto;
-    padding-bottom: 0.3rem;
-  }
-  .box.only {
-    max-height: 340px;
-  }
-  .box + .box {
+  .section + .section {
     border-top: 1px solid var(--grey-light);
   }
   .heading {
+    /* Stays at the top until the next section pushes it away. */
     position: sticky;
     top: 0;
     padding: 0.5rem 1rem 0.3rem;
