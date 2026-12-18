@@ -27,12 +27,13 @@ table_dir <- here("output", "tables")
 figure_dir <- here("output", "figures")
 
 # World Bank Western and Central Africa region (AFW), 22 economies
-# (https://www.worldbank.org/en/region/afr/western-and-central-africa,
-# accessed 2026). Cabo Verde, Equatorial Guinea, Liberia and Mauritania have
-# no HCI+ HLO for 2025 and drop out.
+# (https://www.worldbank.org/ext/en/region/afr/western-and-central-africa,
+# accessed December 2026). Cabo Verde, Equatorial Guinea, Liberia and
+# Mauritania have no HCI+ HLO for 2025 and drop out.
 afw_iso3c <- c("BEN", "BFA", "CPV", "CMR", "CAF", "TCD", "COG", "CIV",
                "GNQ", "GAB", "GMB", "GHA", "GIN", "GNB", "LBR", "MLI",
-               "MRT", "NER", "NGA", "STP", "SEN", "SLE", "TGO")
+               "MRT", "NER", "NGA", "SEN", "SLE", "TGO")
+stopifnot(length(afw_iso3c) == 22)
 summary_years <- c(2040, 2050, 2060)
 pace_short <- c(q50 = "Typical", q75 = "Rapid", q95 = "Among the fastest")
 scenario_labels <- c(learning = "Learning only", schooling = "Schooling only",
