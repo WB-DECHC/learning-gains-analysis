@@ -83,6 +83,40 @@ plot_growth_curve <- function(spells, growth_curve, label_spells,
     theme(legend.key.width = unit(1.5, "cm"))
 }
 
+#' Annual change in school-age EYS against level, with the pace curves.
+#'
+#' Labels the fastest spell of each AFW country with one.
+#'
+#' @param spells Spells (iso3c, country, start_year, end_year, gain, level).
+#' @param schooling_curve Curve grid (level, one column per pace, mean).
+#' @param highlight ISO3 codes whose spells are drawn in copper.
+#' @return ggplot.
+plot_schooling_curve <- function(spells, schooling_curve, highlight = NULL) {
+  curve_long <- schooling_curve |>
+    select(level, all_of(pace_names), mean) |>
+    pivot_longer(-level, names_to = "curve", values_to = "gain") |>
+    mutate(curve = factor(
+      if_else(curve == "mean", "Mean", pace_labels[curve]),
+      levels = c(rev(pace_labels), "Mean")))
+  marked <- filter(spells, iso3c %in% highlight)
+
+  ggplot(spells, aes(level, gain)) +
+    geom_hline(yintercept = 0, colour = "grey60") +
+    geom_point(colour = "grey70", alpha = 0.6, size = 2) +
+    geom_point(data = marked, colour = copper, alpha = 0.8, size = 2.4) +
+    geom_line(data = curve_long, aes(colour = curve, linetype = curve),
+              linewidth = 1.3) +
+    scale_colour_manual(values = c(pace_colours, Mean = "grey30"),
+                        name = NULL) +
+    scale_linetype_manual(values = c(pace_linetypes, Mean = "dotted"),
+                          name = NULL) +
+    scale_x_continuous(breaks = seq(0, 12, by = 2)) +
+    labs(x = "Expected years of school (ages 6-17) at the start of the period",
+         y = "Change in expected years of school\n(years a year)") +
+    theme_note() +
+    theme(legend.key.width = unit(1.5, "cm"))
+}
+
 #' A country's learning paths at each pace, to 2100.
 #'
 #' @param country_paths Paths for one country (pace, year, hlo).

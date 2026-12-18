@@ -45,6 +45,25 @@ There are three steps.
 
 Run `code/00_master.R` to reproduce everything (about 30 seconds).
 
+**Schooling extension (AFW, December 2026).** Scripts 06-08 add a second
+dimension for Western and Central Africa: expected years of school (EYS)
+rise along with test scores, at the same pace.
+
+- Schooling paces come from the annual HCI+ EYS panel (1999-2019): eight-year
+  windows estimated with one method (with or without the repetition
+  adjustment), OLS slope, and the same quadratic quantile regressions. They
+  apply to school-age EYS (ages 6-17) and stop at 11.5 years; pre-primary EYS
+  is held at 2025.
+- A cohort's EYS gain is the mean path gain over the years it is aged 6-17.
+  Earnings rise by exp(0.12 × (EYS1·HLO1 − EYS0·HLO0) / 625) − 1, so raising
+  both gives an interaction gain.
+- Each country and pace has three scenarios (learning only, schooling only,
+  both). The learning-only scenario reproduces `wage_gdp_gains.csv` exactly
+  (checked in `07_schooling_scenarios.R`), and the app data are unchanged.
+- `reports/afw_learning_schooling.qmd` renders the AFW note (docx); the
+  workbook `output/afw_learning_schooling_data.xlsx` is a copy for sharing of
+  the AFW tables.
+
 
 ### Regions
 
@@ -92,6 +111,7 @@ countries.
 | `oecd_members.csv` | OECD member list, 38 countries (https://www.oecd.org/en/about/members-partners.html) | 2026 | Public |
 | `population_2023.csv` | Total population in 2023, from the HCI+ app (`app/src/lib/data/data-additional-joins.csv`, `population_2023`); weights of the regions | 2026 | Public |
 | `CLASS.xlsx` | World Bank country classification and groups, edition based on 2023 GNI per capita (https://databankfiles.worldbank.org/public/ddpext_download/site-content/CLASS.xlsx) | 2026 | Public |
+| `eys_panel.csv` | World Bank Education Analytics EYS panel used for the HCI+ (`HCI-Plus/01_raw_data/hci_education/eys_data_for_HCI_Team_Dec_11_2025_v2.dta`), 1999-2024. Used: `eys_sa_mf_fill`, `eys_sa_mf_type`, `eys_pp_mf_fill`. Extracted by `code/pull_eys_panel.R` | 2026 | Internal |
 
 The raw files were extracted from the source files above by
 `LAC_Learning_Gaps/code/01_pull_data.R` (OneDrive, `GGHCE/HCI/Analysis`).
@@ -131,6 +151,15 @@ must stay private until the HCI+ is released.
 | Learning paths, all countries and regions | `output/tables/learning_paths.csv`, `learning_path_milestones.csv` | `03_learning_paths.R` | 2025-2200 |
 | Wage and GDP gains, all countries and regions | `output/tables/wage_gdp_gains.csv`, `long_run_gains.csv` | `04_wage_gdp_gains.R` | 2026-2100 |
 | App data | `output/app_data/*.json`, `output/app_data/countries/<iso3c>.json` | `05_export_app_data.R` | See below |
+| Figure 4: change in school-age EYS against level, pace curves | `output/figures/fig4_schooling_curve.png` | `06_schooling_curve.R` (Figure 4 block); `plot_schooling_curve()` | |
+| Schooling spells, curves and support | `output/tables/schooling_spells.csv`, `schooling_curve.csv`, `schooling_curve_support.csv` | `06_schooling_curve.R` | |
+| Schooling paths and scenarios, all countries | `output/tables/schooling_paths.csv`, `schooling_scenarios.csv`, `schooling_long_run.csv` | `07_schooling_scenarios.R` | Scenarios: learning, schooling, both; 2026-2100 |
+| AFW note, Figure 1 | `output/figures/fig5_afw_starting_point.png` | `08_afw_outputs.R` (Figure 5 block) | |
+| AFW note, Figure 2 | `output/figures/fig6_afw_schooling_curve.png` | `08_afw_outputs.R` (Figure 6 block) | |
+| AFW note, Figure 3 | `output/figures/fig7_afw_gdp_gains.png` | `08_afw_outputs.R` (Figure 7 block) | `figure_pace` |
+| AFW note, Tables 1-2 | `output/tables/afw_summary.csv` | `08_afw_outputs.R`; formatted in `reports/afw_learning_schooling.qmd` | |
+| AFW data for sharing | `output/afw_learning_schooling_data.xlsx`; `output/tables/afw_summary.csv`, `afw_paths.csv`, `afw_gains.csv` | `08_afw_outputs.R` | Workbook is a copy of the CSVs, with a "Read me" sheet |
+| AFW note | `reports/afw_learning_schooling.docx` | `reports/afw_learning_schooling.qmd` | Render with Quarto after `00_master.R` |
 
 ## Toward an app
 
@@ -177,7 +206,8 @@ note. Three tabs organize the page:
 
 - Windows 11; R 4.5.1.
 - R packages: here, dplyr, tidyr, readr, purrr, ggplot2, ggrepel, scales,
-  quantreg, splines (sensitivity only), jsonlite, readxl.
+  quantreg, splines (sensitivity only), jsonlite, readxl, haven (EYS extract
+  only), writexl, flextable, knitr; Quarto 1.5+ for the AFW note.
 - No internet access needed. Runtime about 30 seconds. Storage about 35 MB.
 
 ## Code description
@@ -190,6 +220,10 @@ note. Three tabs organize the page:
 | `03_learning_paths.R` | Paths for every country and pace, milestones, Figure 2 |
 | `04_wage_gdp_gains.R` | Cohort model for every country and pace, long-run gains, Figure 3 |
 | `05_export_app_data.R` | JSON for an interactive tool |
+| `06_schooling_curve.R` | Eight-year EYS spells, support, schooling pace curves, Figure 4 |
+| `07_schooling_scenarios.R` | EYS paths, cohort gains and the three scenarios for every country and pace, long-run gains |
+| `08_afw_outputs.R` | AFW tables, workbook and Figures 5-7 |
+| `pull_eys_panel.R` | Not in the master script: extracts `data/raw/eys_panel.csv` from the HCI-Plus repository |
 | `compare_curve_forms.R` | Sensitivity, not in the master script: quadratic against B-spline growth curves, with India's paths under each |
 | `functions/settings.R` | Paces, focus country, figure pace |
 | `functions/cohort_model.R` | Model constants, path rule, cohort and LTGM model |
@@ -207,8 +241,9 @@ learning-gains-analysis
   │   ├── src
   │   └── scripts
   ├── code
-  │   ├── 00_master.R ... 05_export_app_data.R
+  │   ├── 00_master.R ... 08_afw_outputs.R
   │   └── functions
+  ├── reports             AFW note (qmd, docx)
   ├── data
   │   ├── raw        source extracts (committed)
   │   └── inputs     trimmed model inputs

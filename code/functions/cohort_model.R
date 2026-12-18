@@ -51,21 +51,54 @@ earnings_gain <- function(hlo_gain, eys) {
   exp(return_per_lays * eys * hlo_gain / hlo_max) - 1
 }
 
+#' Earnings gain when both schooling and learning change (HCI+ return).
+#'
+#' Learning-adjusted years of school are EYS x HLO / 625; earnings rise by
+#' 12 percent for each additional learning-adjusted year. With eys_gain = 0
+#' this equals earnings_gain(hlo_gain, eys0).
+#'
+#' @param eys0,hlo0 EYS (pre-primary included) and HLO in 2025.
+#' @param eys_gain,hlo_gain Gains over the 2025 values.
+#' @return Proportional earnings gain.
+earnings_gain_lays <- function(eys0, hlo0, eys_gain, hlo_gain) {
+  exp(return_per_lays * ((eys0 + eys_gain) * (hlo0 + hlo_gain) -
+                           eys0 * hlo0) / hlo_max) - 1
+}
+
+#' A cohort's gain in EYS from a path of school-age EYS.
+#'
+#' The cohort aged 15 in year c is of school age from c - 15 + 6 to
+#' c - 15 + 17. Its gain is the mean of the path gain over those years, with
+#' no gain before the reform (2026). Beyond the end of the path, the last
+#' value is kept.
+#'
+#' @param cohort_years Years each cohort is aged 15.
+#' @param path_years,path_gain EYS path gain over 2025, by year.
+#' @return Numeric vector of EYS gains by cohort.
+cohort_eys_gain <- function(cohort_years, path_years, path_gain) {
+  gain_at <- function(yrs) {
+    g <- approx(path_years, path_gain, xout = yrs, rule = 2)$y
+    if_else(yrs < reform_start, 0, g)
+  }
+  ages <- school_age_min:school_age_max
+  vapply(cohort_years,
+         function(c) mean(gain_at(c - age_at_test + ages)), numeric(1))
+}
+
 #' Workforce earnings gain by year for one country.
 #'
-#' @param gain_by_cohort Tibble of cohort_year (year aged 15) and hlo_gain.
-#' @param eys Expected years of school (pre-primary included).
+#' @param earn_by_cohort Tibble of cohort_year (year aged 15) and
+#'   earnings_gain.
 #' @param pop WPP rows for the country (year, age, population), ages 20-64.
 #' @return Tibble of year, workforce_gain and treated_share.
-simulate_workforce <- function(gain_by_cohort, eys, pop) {
+simulate_workforce <- function(earn_by_cohort, pop) {
   pop |>
     mutate(cohort_year = year - age + age_at_test) |>
-    left_join(gain_by_cohort, by = "cohort_year") |>
-    mutate(hlo_gain = coalesce(hlo_gain, 0),
-           earnings_gain = earnings_gain(hlo_gain, eys)) |>
+    left_join(earn_by_cohort, by = "cohort_year") |>
+    mutate(earnings_gain = coalesce(earnings_gain, 0)) |>
     group_by(year) |>
     summarise(workforce_gain = weighted.mean(earnings_gain, population),
-              treated_share = weighted.mean(hlo_gain > 0, population),
+              treated_share = weighted.mean(earnings_gain > 0, population),
               .groups = "drop")
 }
 
@@ -112,31 +145,45 @@ gdp_gains <- function(workforce_gain, years, b, d, ky, s0) {
        quick_capital = (1 + workforce_gain)^b * (1 + lagged)^(1 - b) - 1)
 }
 
-#' Full cohort simulation for one country.
+#' Full cohort simulation for one country, learning only.
 #'
 #' @param gain_by_cohort Tibble of cohort_year and hlo_gain.
 #' @param eys Expected years of school.
 #' @param pop WPP rows (year, age, population), ages 20-64, to 2100.
 #' @param b,d,ky,s0 Capital parameters (see gdp_gains).
+#' @return See simulate_earnings().
+simulate_country <- function(gain_by_cohort, eys, pop, b, d, ky, s0) {
+  earn_by_cohort <- transmute(
+    gain_by_cohort, cohort_year,
+    earnings_gain = earnings_gain(hlo_gain, eys))
+  simulate_earnings(earn_by_cohort, pop, b, d, ky, s0)
+}
+
+#' Full cohort simulation for one country, from each cohort's earnings gain.
+#'
+#' @param earn_by_cohort Tibble of cohort_year and earnings_gain, covering
+#'   every cohort at work to extended_end (cohorts missing gain nothing).
+#' @param pop WPP rows (year, age, population), ages 20-64, to 2100.
+#' @param b,d,ky,s0 Capital parameters (see gdp_gains).
 #' @return Tibble by year to extended_end: workforce_gain, treated_share,
 #'   entrant_wage_gain, gdp_no_capital, gdp_capital, gdp_quick_capital.
-simulate_country <- function(gain_by_cohort, eys, pop, b, d, ky, s0) {
-  out <- simulate_workforce(gain_by_cohort, eys, pop) |> arrange(year)
+simulate_earnings <- function(earn_by_cohort, pop, b, d, ky, s0) {
+  out <- simulate_workforce(earn_by_cohort, pop) |> arrange(year)
   # Beyond 2100 (end of the UN projections) the workforce gain is the
   # average over a cohort's working life, as all workers are treated.
-  steady <- earnings_gain(gain_by_cohort$hlo_gain, eys)
   later <- tibble(year = (max(out$year) + 1):extended_end) |>
     rowwise() |>
-    mutate(workforce_gain = mean(steady[match(
-      year - (work_age_min:work_age_max) + age_at_test,
-      gain_by_cohort$cohort_year)]),
+    mutate(workforce_gain = mean(coalesce(
+      earn_by_cohort$earnings_gain[match(
+        year - (work_age_min:work_age_max) + age_at_test,
+        earn_by_cohort$cohort_year)], 0)),
       treated_share = 1) |>
     ungroup()
   out <- bind_rows(out, later)
   gdp <- gdp_gains(out$workforce_gain, out$year, b, d, ky, s0)
-  entrants <- gain_by_cohort |>
+  entrants <- earn_by_cohort |>
     transmute(year = cohort_year + work_age_min - age_at_test,
-              entrant_wage_gain = earnings_gain(hlo_gain, eys))
+              entrant_wage_gain = earnings_gain)
   out |>
     mutate(gdp_no_capital = gdp$no_capital, gdp_capital = gdp$capital,
            gdp_quick_capital = gdp$quick_capital) |>

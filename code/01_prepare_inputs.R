@@ -12,9 +12,11 @@
 #   oecd_members.csv              OECD members (38)
 #   population_2023.csv           total population, weights of the HCI+ app
 #   CLASS.xlsx                    World Bank country groups
+#   eys_panel.csv                 Annual EYS, 1999-2024 (pull_eys_panel.R)
 # Outputs (data/inputs/):
 #   country_inputs.csv, hlo_test_panel.csv, working_age_population.csv
 #   region_members.csv, region_inputs.csv, region_working_age_population.csv
+#   eys_2025.csv, eys_panel.csv
 
 library(here)
 library(dplyr)
@@ -122,6 +124,24 @@ region_population <- members |>
 stopifnot(setequal(region_population$iso3c, regions$iso3c))
 write_csv(region_population,
           file.path(input_dir, "region_working_age_population.csv"))
+
+# Schooling inputs --------------------------------------------------------------
+# 2025 school-age and pre-primary EYS (HCI+), and the annual EYS panel for the
+# schooling paces. Values equal to the year before are carried forward, not
+# new estimates, and are dropped.
+eys_2025 <- read_raw("hci_plus_index.csv") |>
+  transmute(iso3c, eys_sa_2025 = eys_mf_2025, eys_pp_2025 = eys_pp_mf_2025) |>
+  filter(iso3c %in% countries$iso3c)
+stopifnot(nrow(eys_2025) == nrow(countries), !anyNA(eys_2025))
+write_csv(eys_2025, file.path(input_dir, "eys_2025.csv"))
+
+eys_panel <- read_raw("eys_panel.csv") |>
+  arrange(iso3c, year) |>
+  group_by(iso3c) |>
+  filter(is.na(lag(eys_sa_mf)) | eys_sa_mf != lag(eys_sa_mf)) |>
+  ungroup() |>
+  select(iso3c, year, eys_sa_mf, eys_sa_type)
+write_csv(eys_panel, file.path(input_dir, "eys_panel.csv"))
 
 message("Country inputs: ", nrow(countries), " countries (",
         sum(countries$ltgm_imputed), " with imputed LTGM parameters); ",
