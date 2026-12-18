@@ -53,15 +53,14 @@ scenarios <- read_table("schooling_scenarios.csv") |>
 long_run <- read_table("schooling_long_run.csv") |>
   filter(iso3c %in% afw$iso3c)
 
-# Paths: HLO and school-age EYS by year ---------------------------------------
+# Paths: HLO and EYS (pre-primary included) by year -------------------------
 paths <- read_table("learning_paths.csv") |>
   filter(iso3c %in% afw$iso3c, year <= 2100) |>
   left_join(read_table("schooling_paths.csv"),
             by = c("iso3c", "pace", "year")) |>
-  left_join(select(afw, iso3c, country, eys_pp_2025), by = "iso3c") |>
+  left_join(select(afw, iso3c, country), by = "iso3c") |>
   transmute(iso3c, country, pace, pace_label = pace_short[pace], year,
-            hlo, eys_school_age = eys_sa,
-            eys_total = eys_sa + eys_pp_2025)
+            hlo, eys)
 stopifnot(!anyNA(paths))
 write_csv(paths, file.path(table_dir, "afw_paths.csv"))
 
@@ -81,12 +80,11 @@ write_csv(gains, file.path(table_dir, "afw_gains.csv"))
 
 # Summary: one row per country and pace ----------------------------------------
 summary_table <- afw |>
-  select(iso3c, country, hlo_2025, eys_sa_2025, eys_pp_2025, eys_total) |>
+  select(iso3c, country, hlo_2025, eys_2025 = eys_total) |>
   expand_grid(pace = pace_names) |>
   left_join(paths |>
               filter(year == 2050) |>
-              select(iso3c, pace, hlo_2050 = hlo,
-                     eys_sa_2050 = eys_school_age),
+              select(iso3c, pace, hlo_2050 = hlo, eys_2050 = eys),
             by = c("iso3c", "pace")) |>
   left_join(gains |>
               filter(year %in% summary_years) |>
@@ -107,11 +105,9 @@ write_csv(summary_table, file.path(table_dir, "afw_summary.csv"))
 # Workbook for sharing ----------------------------------------------------------
 read_me <- tribble(
   ~sheet, ~column, ~description,
-  "All", "pace", "q50, q75, q95: test scores and school-age EYS both rise at the 50th (typical), 75th (rapid) or 95th (among the fastest) percentile of historical progress at the same level",
+  "All", "pace", "q50, q75, q95: test scores and EYS both rise at the 50th (typical), 75th (rapid) or 95th (among the fastest) percentile of historical progress at the same level",
   "All", "hlo", "Harmonized learning outcome (test score, 15-year-olds); HCI+ 2025 starting point; stops rising at 550",
-  "All", "eys_school_age / eys_sa", "Expected years of school, ages 6-17 (at most 12); HCI+ 2025 starting point; stops rising at 11.5",
-  "All", "eys_pp", "Expected years of pre-primary school, held at its 2025 value",
-  "All", "eys_total", "School-age plus pre-primary EYS, as in the HCI+",
+  "All", "eys", "Expected years of school, pre-primary included, as in the HCI+ (at most 13); HCI+ 2025 starting point; stops rising at 12.5",
   "Gains", "entrant_wage_gain_*", "Earnings gain of the cohort starting work that year, over no improvement",
   "Gains", "workforce_gain_*", "Average earnings gain of all workers aged 20-64",
   "Gains", "gdp_capital_*", "GDP per capita gain over no improvement, with gradual capital accumulation (LTGM)",
@@ -119,8 +115,8 @@ read_me <- tribble(
   "Gains, Summary", "*_schooling", "Years of school rise; test scores held at 2025",
   "Gains, Summary", "*_both", "Both rise",
   "Gains, Summary", "*_interaction", "Both minus learning only minus schooling only: more years are worth more when learning is higher",
-  "Summary", "long_run_*", "GDP per capita gain once scores reach 550, school-age EYS reaches 11.5, every worker has been educated at those levels and capital has adjusted",
-  "Schooling spells", "gain, level", "Historical trends in school-age EYS: OLS slope over 8 years (years a year) and fitted level at the start; used to estimate the paces",
+  "Summary", "long_run_*", "GDP per capita gain once scores reach 550, EYS reaches 12.5, every worker has been educated at those levels and capital has adjusted",
+  "Schooling spells", "gain, level", "Historical trends in EYS (pre-primary included, gaps in pre-primary interpolated): OLS slope over 8 years (years a year) and fitted level at the start; used to estimate the paces",
   "Source", "", "People Chief Economist Office, World Bank. HCI+ (2026), HLO, Education Analytics EYS panel, UN WPP 2024, LTGM v5.74. Preliminary; for internal discussion."
 )
 afw_spells <- read_table("schooling_spells.csv") |>

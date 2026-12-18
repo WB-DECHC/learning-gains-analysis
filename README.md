@@ -52,9 +52,9 @@ rise along with test scores, at the same pace.
 - Schooling paces come from the annual HCI+ EYS panel (1999-2019): eight-year
   windows estimated with one method (with or without the repetition
   adjustment), OLS slope, and the same quadratic quantile regressions. They
-  apply to school-age EYS (ages 6-17) and stop at 11.5 years; pre-primary EYS
-  is held at 2025.
-- A cohort's EYS gain is the mean path gain over the years it is aged 6-17.
+  apply to EYS with pre-primary, as in the HCI+ (gaps in pre-primary are
+  interpolated within each country), and stop at 12.5 years.
+- A cohort's EYS gain is the mean path gain over the years it is aged 5-17.
   Earnings rise by exp(0.12 × (EYS1·HLO1 − EYS0·HLO0) / 625) − 1, so raising
   both gives an interaction gain.
 - Each country and pace has three scenarios (learning only, schooling only,
@@ -111,7 +111,7 @@ countries.
 | `oecd_members.csv` | OECD member list, 38 countries (https://www.oecd.org/en/about/members-partners.html) | 2026 | Public |
 | `population_2023.csv` | Total population in 2023, from the HCI+ app (`app/src/lib/data/data-additional-joins.csv`, `population_2023`); weights of the regions | 2026 | Public |
 | `CLASS.xlsx` | World Bank country classification and groups, edition based on 2023 GNI per capita (https://databankfiles.worldbank.org/public/ddpext_download/site-content/CLASS.xlsx) | 2026 | Public |
-| `eys_panel.csv` | World Bank Education Analytics EYS panel used for the HCI+ (`HCI-Plus/01_raw_data/hci_education/eys_data_for_HCI_Team_Dec_11_2025_v2.dta`), 1999-2024. Used: `eys_sa_mf_fill`, `eys_sa_mf_type`, `eys_pp_mf_fill`. Extracted by `code/pull_eys_panel.R` | 2026 | Internal |
+| `eys_panel.csv` | World Bank Education Analytics EYS panel used for the HCI+ (`HCI-Plus/01_raw_data/hci_education/eys_data_for_HCI_Team_Dec_11_2025_v2.dta`), 1999-2024. Used: `eys_sa_mf_fill`, `eys_sa_mf_type`, `eys_pp_mf_fill` (pre-primary gaps interpolated in `01_prepare_inputs.R`). Extracted by `code/pull_eys_panel.R` | 2026 | Internal |
 
 The raw files were extracted from the source files above by
 `LAC_Learning_Gaps/code/01_pull_data.R` (OneDrive, `GGHCE/HCI/Analysis`).
@@ -151,7 +151,7 @@ must stay private until the HCI+ is released.
 | Learning paths, all countries and regions | `output/tables/learning_paths.csv`, `learning_path_milestones.csv` | `03_learning_paths.R` | 2025-2200 |
 | Wage and GDP gains, all countries and regions | `output/tables/wage_gdp_gains.csv`, `long_run_gains.csv` | `04_wage_gdp_gains.R` | 2026-2100 |
 | App data | `output/app_data/*.json`, `output/app_data/countries/<iso3c>.json` | `05_export_app_data.R` | See below |
-| Figure 4: change in school-age EYS against level, pace curves | `output/figures/fig4_schooling_curve.png` | `06_schooling_curve.R` (Figure 4 block); `plot_schooling_curve()` | |
+| Figure 4: change in EYS (pre-primary included) against level, pace curves | `output/figures/fig4_schooling_curve.png` | `06_schooling_curve.R` (Figure 4 block); `plot_schooling_curve()` | |
 | Schooling spells, curves and support | `output/tables/schooling_spells.csv`, `schooling_curve.csv`, `schooling_curve_support.csv` | `06_schooling_curve.R` | |
 | Schooling paths and scenarios, all countries | `output/tables/schooling_paths.csv`, `schooling_scenarios.csv`, `schooling_long_run.csv` | `07_schooling_scenarios.R` | Scenarios: learning, schooling, both; 2026-2100 |
 | AFW note, Figure 1 | `output/figures/fig5_afw_starting_point.png` | `08_afw_outputs.R` (Figure 5 block) | |

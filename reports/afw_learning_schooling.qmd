@@ -50,7 +50,7 @@ by_pace <- summary_table |>
     interaction_share = median(gdp_capital_interaction_2060 /
                                  gdp_capital_both_2060),
     ratio = median(gdp_capital_both_2060 / gdp_capital_learning_2060),
-    eys_gain_2050 = median(eys_sa_2050 - eys_sa_2025),
+    eys_gain_2050 = median(eys_2050 - eys_2025),
     .groups = "drop")
 bp <- function(p, col) by_pace[[col]][by_pace$pace == p]
 rapid <- filter(summary_table, pace == "q75")
@@ -82,9 +82,16 @@ eys_2025 <- read_csv(here("data", "inputs", "eys_2025.csv"),
                      show_col_types = FALSE)
 lac_eys <- inputs |>
   filter(region == "Latin America & Caribbean") |>
-  inner_join(eys_2025, by = "iso3c") |>
-  pull(eys_sa_2025) |>
+  pull(eys_total) |>
   median()
+support <- read_table("schooling_curve_support.csv")
+# Fastest AFW periods, one per country.
+afw_fastest <- spells |>
+  filter(iso3c %in% summary_table$iso3c) |>
+  group_by(iso3c) |>
+  slice_max(gain, n = 1) |>
+  ungroup() |>
+  slice_max(gain, n = 3)
 e10 <- function(iso) {
   eys <- inputs$eys_total[inputs$iso3c == iso]
   exp(return_per_lays * eys * 10 / hlo_max) - 1
@@ -99,7 +106,7 @@ ner_gain <- function(yr, col) {
 }
 ner_ratio <- ner_gain(2060, "gdp_capital_both") /
   ner_gain(2060, "gdp_capital_learning")
-nga_eys <- eys_2025$eys_sa_2025[eys_2025$iso3c == "NGA"]
+nga_eys <- inputs$eys_total[inputs$iso3c == "NGA"]
 nga_gain <- function(col) {
   gains[[col]][gains$iso3c == "NGA" & gains$pace == "q75" &
                  gains$year == 2060]
@@ -116,9 +123,9 @@ colleagues in AFW asked whether we could do a similar exercise for Western
 and Central Africa, with one important change. In the earlier estimates, we
 held years of schooling constant and only changed learning. That made sense
 in Latin America, where a child in the median country can expect
-`r num(lac_eys)` years of school between ages 6 and 17 (out of a possible
-12). It makes much less sense in AFW, where the median is
-`r num(median(rapid$eys_sa_2025))` years and in some countries (Mali, Niger)
+`r num(lac_eys)` years of school, pre-primary included (out of a possible
+13). It makes much less sense in AFW, where the median is
+`r num(median(rapid$eys_2025))` years and in some countries (Mali, Niger)
 it is below 5. There is also a lively discussion in the region about whether
 low quality is one of the reasons children drop out. So we have extended the
 calculations to let learning and schooling improve together.
@@ -130,7 +137,7 @@ Now, there are a few points that are worth making.
    effect of higher test scores on earnings depends on expected years of
    schooling: if children attend school for only a few years, raising what
    they learn in each year does much less for the average worker than if
-   everyone attends school for 12 years. Put differently, raising test scores
+   everyone attends school for 13 years. Put differently, raising test scores
    by 10 points would raise earnings by about `r pct(e10("NER"), 1)` in
    Niger, but by about `r pct(e10("GHA"), 1)` in Ghana. AFW countries
    combine few years of school with low learning (Figure 1): in
@@ -163,8 +170,10 @@ Source: HCI+ (2026).
    year and a rapidly improving one `r num(curve_at(6, "q75"), 2)`; at 10
    years, the same paces are `r num(curve_at(10, "q50"), 2)` and
    `r num(curve_at(10, "q75"), 2)`. AFW countries account for several of the
-   fastest increases on record, for example `r spell_label("SEN", 2000)`,
-   `r spell_label("BEN", 2004)` and `r spell_label("NER", 2004)`. In the
+   fastest increases on record, for example
+   `r spell_label(afw_fastest$iso3c[1], afw_fastest$start_year[1])`,
+   `r spell_label(afw_fastest$iso3c[2], afw_fastest$start_year[2])` and
+   `r spell_label(afw_fastest$iso3c[3], afw_fastest$start_year[3])`. In the
    scenarios, test scores and years of school both rise at the same
    percentile.
 
@@ -191,8 +200,9 @@ panel (used for the HCI+).
    gain in GDP per capita in 2060 at the rapid pace.
 
 4. **The fourth point is that the gains from schooling arrive even more
-   slowly than the gains from learning.** A child who is 6 in 2026 benefits
-   from all 12 years of better access to school; a child who is 15 benefits
+   slowly than the gains from learning.** A child who is 5 in 2026 benefits
+   from all 13 years of better access to school (one year of pre-primary
+   and twelve of primary and secondary); a child who is 15 benefits
    only from the last three. The first cohort with the full benefit starts
    work around `r first_full_cohort_work`. And, as before, these workers
    then have to replace the workers already in the labor force, which takes
@@ -201,10 +211,10 @@ panel (used for the HCI+).
 
 Once this is done, it is reasonably straightforward to estimate the
 trajectories of wages and GDP for each country. Take Niger, where a child
-can expect `r num(ner_path(2025, "eys_school_age"))` years of school between
-6 and 17 and test scores are `r round(ner_path(2025, "hlo"))`. Under the
+can expect `r num(ner_path(2025, "eys"))` years of school (pre-primary
+included) and test scores are `r round(ner_path(2025, "hlo"))`. Under the
 rapid trajectory, Niger would raise expected years of school to
-`r num(ner_path(2050, "eys_school_age"))` by 2050 and test scores to
+`r num(ner_path(2050, "eys"))` by 2050 and test scores to
 `r round(ner_path(2050, "hlo"))` (Table 1). Workers entering the labor force
 in 2050 would earn `r pct(ner_gain(2050, "entrant_wage_gain_both"))` more
 than without these improvements, and those starting in 2060,
@@ -213,7 +223,7 @@ be `r pct(ner_gain(2050, "gdp_capital_both"), 1)` higher in 2050 and
 `r pct(ner_gain(2060, "gdp_capital_both"), 1)` higher in 2060. If only
 learning improved, the 2060 gain would be
 `r pct(ner_gain(2060, "gdp_capital_learning"), 1)`, so adding schooling
-multiplies the gain by about `r round(ner_ratio)`.
+multiplies the gain by about `r num(ner_ratio)`.
 
 **Table 1. Niger: schooling, test scores, wages and GDP per capita along the rapid (75th percentile) path**
 
@@ -223,7 +233,7 @@ tab1 <- paths |>
   left_join(filter(gains, iso3c == "NER", pace == "q75"),
             by = c("iso3c", "pace", "year")) |>
   transmute(Year = as.character(year),
-            `Years of school (ages 6-17)` = num(eys_school_age),
+            `Years of school` = num(eys),
             `Test score (age 15)` = as.character(round(hlo)),
             `Wages of new workers` = pct(entrant_wage_gain_both),
             `GDP per capita` = pct(gdp_capital_both, 1),
@@ -235,7 +245,7 @@ flextable(tab1) |>
 
 *Note:* Wages and GDP per capita are increases over a path with no
 improvement in schooling or learning; GDP with capital accumulating as in
-the Long-Term Growth Model. Pre-primary years are held at their 2025 level.
+the Long-Term Growth Model. Years of school include pre-primary.
 
 Countries that already have more years of school gain less from schooling
 and relatively more from learning. In Nigeria, where a child can already
@@ -247,7 +257,8 @@ Across AFW, at the rapid pace, more years of school would raise GDP per
 capita by more than better learning by 2060 in
 `r bp("q75", "n_schooling_larger")` of `r n_afw` countries (Figure 3).
 Schooling contributes most where children now spend the fewest years in
-school (Mali, Niger, Chad, Central African Republic); learning contributes
+school (Mali, the Central African Republic, Chad and Niger are all among the
+top five); learning contributes
 most where years of school are higher but learning is very low (Sierra Leone,
 The Gambia, Togo). Combining both, GDP per capita in the median country would
 be `r pct(bp("q75", "both_2050"), 1)` higher in 2050 and
@@ -265,17 +276,17 @@ knitr::include_graphics(file.path(figure_dir, "fig7_afw_gdp_gains.png"))
 accumulation. Interaction: combined gain minus the gains from learning only
 and schooling only.
 
-**Table 2. Expected years of school (ages 6-17) and test scores, 2025 and 2050**
+**Table 2. Expected years of school (pre-primary included) and test scores, 2025 and 2050**
 
 ```{r tab2}
 tab2 <- summary_table |>
-  select(country, pace, eys_sa_2025, eys_sa_2050, hlo_2025, hlo_2050) |>
-  pivot_wider(names_from = pace, values_from = c(eys_sa_2050, hlo_2050)) |>
+  select(country, pace, eys_2025, eys_2050, hlo_2025, hlo_2050) |>
+  pivot_wider(names_from = pace, values_from = c(eys_2050, hlo_2050)) |>
   transmute(Country = country,
-            `EYS 2025` = eys_sa_2025,
-            `EYS 2050 typical` = eys_sa_2050_q50,
-            `EYS 2050 rapid` = eys_sa_2050_q75,
-            `EYS 2050 fastest` = eys_sa_2050_q95,
+            `EYS 2025` = eys_2025,
+            `EYS 2050 typical` = eys_2050_q50,
+            `EYS 2050 rapid` = eys_2050_q75,
+            `EYS 2050 fastest` = eys_2050_q95,
             `HLO 2025` = hlo_2025,
             `HLO 2050 typical` = hlo_2050_q50,
             `HLO 2050 rapid` = hlo_2050_q75,
@@ -287,8 +298,7 @@ flextable(tab2) |>
   autofit()
 ```
 
-*Note:* School-age EYS stops rising at 11.5 years and test scores at 550.
-Pre-primary EYS is held at its 2025 level.
+*Note:* EYS stops rising at 12.5 years and test scores at 550.
 
 **Table 3. GDP per capita gain when learning and schooling both improve**
 
@@ -314,8 +324,8 @@ flextable(tab3) |>
   autofit()
 ```
 
-*Note:* The long run is the gain once test scores reach 550, school-age EYS
-reaches 11.5, every worker has been educated at those levels and capital has
+*Note:* The long run is the gain once test scores reach 550, EYS reaches
+12.5, every worker has been educated at those levels and capital has
 adjusted. It is the same at every pace; the pace only sets how soon it
 arrives.
 
@@ -360,28 +370,29 @@ sustained change, as in the learning gains explorer.
 - *Test scores.* `r format(nrow(read_table("growth_spells.csv")))` periods
   of change in international and regional assessments (three consecutive
   rounds spanning at least six years, ending by 2019).
-- *Schooling.* `r nrow(spells)` periods of change in school-age expected
-  years of school (ages 6-17) in `r n_distinct(spells$iso3c)` countries:
+- *Schooling.* `r nrow(spells)` periods of change in expected years of
+  school, pre-primary included, in `r n_distinct(spells$iso3c)` countries:
   eight consecutive years estimated with the same method, starting every four
   years, 1999-2019. Values carried forward from the previous year are
-  dropped.
+  dropped. Pre-primary estimates are missing in about 40 percent of
+  country-years; as they change slowly, gaps are filled by linear
+  interpolation within each country.
 
 For each, the annual change is the OLS slope over the period and the level is
 the fitted value at its start. Quantile regressions of the change on a
 quadratic in the level give the 50th (typical), 75th (rapid) and 95th
 (fastest) percentile paces. The curves are used over levels observed in at
-least 10 countries (`r num(min(curve$level))` to 11.7 years for schooling);
-below that range the pace is held at its value at the lower bound. Paths
-stop rising at 11.5 years and at a test score of 550.
+least 10 countries (`r num(support$lower)` to `r num(support$upper)` years
+for schooling); below that range the pace is held at its value at the lower
+bound. Paths stop rising at 12.5 years and at a test score of 550.
 
 **Paths.** Starting from HCI+ 2025 values, each year's level is the previous
-year's level plus the pace at that level. Test scores and school-age EYS
-both follow the same percentile in each scenario. Pre-primary EYS is held at
-its 2025 value.
+year's level plus the pace at that level. Test scores and EYS both follow
+the same percentile in each scenario.
 
 **Cohorts.** The cohort aged 15 in year *c* has the test score of year *c*.
-Its school-age EYS is the average of the EYS path over the years it is aged
-6 to 17, so children already in school in 2026 benefit only for their
+Its EYS is the average of the EYS path over the years it is aged 5 (the
+pre-primary year) to 17, so children already in school in 2026 benefit only for their
 remaining years. Workers are aged 20 to 64 (UN World Population Prospects
 2024).
 

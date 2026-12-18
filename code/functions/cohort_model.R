@@ -65,10 +65,10 @@ earnings_gain_lays <- function(eys0, hlo0, eys_gain, hlo_gain) {
                            eys0 * hlo0) / hlo_max) - 1
 }
 
-#' A cohort's gain in EYS from a path of school-age EYS.
+#' A cohort's gain in EYS from a path of EYS.
 #'
-#' The cohort aged 15 in year c is of school age from c - 15 + 6 to
-#' c - 15 + 17. Its gain is the mean of the path gain over those years, with
+#' The cohort aged 15 in year c is of school age from c - 15 + 5 to
+#' c - 15 + 17 (school_age_min, school_age_max in settings.R). Its gain is the mean of the path gain over those years, with
 #' no gain before the reform (2026). Beyond the end of the path, the last
 #' value is kept.
 #'

@@ -1,8 +1,7 @@
 # 07_schooling_scenarios.R
-# Earnings and GDP gains when schooling and learning both rise. School-age
-# EYS follows the schooling curve (06_schooling_curve.R) and HLO the
-# learning paths (03_learning_paths.R), at the same pace. Pre-primary EYS is
-# held at its 2025 level.
+# Earnings and GDP gains when schooling and learning both rise. EYS
+# (pre-primary included) follows the schooling curve (06_schooling_curve.R)
+# and HLO the learning paths (03_learning_paths.R), at the same pace.
 #
 # Three scenarios for each country and pace:
 #   learning:  HLO rises, EYS held at 2025 (equals 04_wage_gdp_gains.R)
@@ -10,7 +9,7 @@
 #   both:      both rise; the gain over the sum of the two is the
 #              interaction (an extra year is worth more with more learning)
 # A cohort's HLO gain is the path gain in the year it is aged 15; its EYS gain
-# is the mean path gain over the years it is aged 6 to 17
+# is the mean path gain over the years it is aged 5 to 17
 # (cohort_eys_gain()). Earnings follow learning-adjusted years of school
 # (earnings_gain_lays()); GDP follows the LTGM with gradual capital
 # accumulation (functions/cohort_model.R).
@@ -46,20 +45,20 @@ hlo_paths <- read_csv(file.path(table_dir, "learning_paths.csv"),
                       show_col_types = FALSE)
 
 # Schooling paths ---------------------------------------------------------------
-eys_paths <- expand_grid(select(countries, iso3c, eys_sa_2025),
+eys_paths <- expand_grid(select(countries, iso3c, eys_total),
                          pace = pace_names) |>
-  mutate(path = map2(eys_sa_2025, pace, function(e0, p) {
+  mutate(path = map2(eys_total, pace, function(e0, p) {
     tibble(year = path_years,
-           eys_sa = learning_path(e0, schooling_curve$level,
-                                  schooling_curve[[p]], path_years))
+           eys = learning_path(e0, schooling_curve$level,
+                               schooling_curve[[p]], path_years))
   })) |>
-  select(-eys_sa_2025) |>
+  select(-eys_total) |>
   unnest(path)
 stopifnot(all(eys_paths |>
                 group_by(iso3c, pace) |>
-                summarise(ok = all(diff(eys_sa) >= 0), .groups = "drop") |>
+                summarise(ok = all(diff(eys) >= 0), .groups = "drop") |>
                 pull(ok)),
-          max(eys_paths$eys_sa) <= max(eys_ceiling, countries$eys_sa_2025))
+          max(eys_paths$eys) <= max(eys_ceiling, countries$eys_total))
 write_csv(filter(eys_paths, year <= 2100),
           file.path(table_dir, "schooling_paths.csv"))
 
@@ -76,7 +75,7 @@ cohort_gains <- function(iso, p) {
          hlo_gain = if_else(cohort_years < reform_start, 0,
                             coalesce(hlo_gain, last(hlo$hlo) - hlo$hlo[1])),
          eys_gain = cohort_eys_gain(cohort_years, eys$year,
-                                    eys$eys_sa - eys$eys_sa[1]))
+                                    eys$eys - eys$eys[1]))
 }
 
 population <- read_csv(file.path(input_dir, "working_age_population.csv"),
@@ -125,12 +124,12 @@ stopifnot(nrow(check) == nrow(filter(results, scenario == "learning")),
 write_csv(results, file.path(table_dir, "schooling_scenarios.csv"))
 
 # Long-run gains ----------------------------------------------------------------
-# Once HLO reaches 550 and school-age EYS reaches 11.5, every worker has been
-# educated at those levels and capital has adjusted.
+# Once HLO reaches 550 and EYS reaches 12.5, every worker has been educated
+# at those levels and capital has adjusted.
 long_run <- countries |>
   transmute(iso3c,
             hlo_gain = pmax(hlo_ceiling - hlo_2025, 0),
-            eys_gain = pmax(eys_ceiling - eys_sa_2025, 0),
+            eys_gain = pmax(eys_ceiling - eys_total, 0),
             learning = earnings_gain_lays(eys_total, hlo_2025, 0, hlo_gain),
             schooling = earnings_gain_lays(eys_total, hlo_2025, eys_gain, 0),
             both = earnings_gain_lays(eys_total, hlo_2025, eys_gain,

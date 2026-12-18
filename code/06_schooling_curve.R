@@ -1,11 +1,11 @@
 # 06_schooling_curve.R
 # How fast does schooling rise at each level? The same method as the test
-# score curve (02_growth_curve.R), applied to school-age expected years of
-# school (EYS, ages 6-17, at most 12 years).
+# score curve (02_growth_curve.R), applied to expected years of school (EYS)
+# with pre-primary, as in the HCI+ (at most 13 years).
 #
 # 1. Sample: the annual HCI+ EYS panel, 1999-2019 (before COVID-19 school
 #    closures). Values carried forward from the year before are dropped
-#    (01_prepare_inputs.R).
+#    (01_prepare_inputs.R). Gaps in pre-primary EYS are interpolated.
 # 2. Sustained trends: windows of eight consecutive years, starting every
 #    four years, in which every year has an estimate made with the same
 #    method (with or without the adjustment for repetition). Switches in
@@ -46,7 +46,7 @@ panel <- read_csv(file.path(input_dir, "eys_panel.csv"),
 
 #' OLS trends over windows of consecutive years with one estimation method.
 #'
-#' @param df One country's panel (year, eys_sa_mf, eys_sa_type), sorted.
+#' @param df One country's panel (year, eys_total, eys_sa_type), sorted.
 #' @return Tibble with one row per window: start and end year, gain (years
 #'   a year), level (fitted EYS at window start) and method.
 eys_trends <- function(df) {
@@ -58,7 +58,7 @@ eys_trends <- function(df) {
     if (nrow(w) < eys_window_years || n_distinct(w$eys_sa_type) > 1) {
       return(tibble())
     }
-    fit <- lm(eys_sa_mf ~ year, data = w)
+    fit <- lm(eys_total ~ year, data = w)
     tibble(start_year = y0, end_year = y0 + eys_window_years - 1,
            gain = unname(coef(fit)[2]),
            level = unname(coef(fit)[1] + coef(fit)[2] * y0),

@@ -127,20 +127,38 @@ write_csv(region_population,
 
 # Schooling inputs --------------------------------------------------------------
 # 2025 school-age and pre-primary EYS (HCI+), and the annual EYS panel for the
-# schooling paces. Values equal to the year before are carried forward, not
-# new estimates, and are dropped.
+# schooling paces. Pre-primary EYS is missing in about 40 percent of
+# country-years; it changes slowly, so gaps are filled by linear
+# interpolation within each country, holding the first and last observed
+# values at the ends. Values of total EYS equal to the year before are
+# carried forward, not new estimates, and are dropped.
 eys_2025 <- read_raw("hci_plus_index.csv") |>
   transmute(iso3c, eys_sa_2025 = eys_mf_2025, eys_pp_2025 = eys_pp_mf_2025) |>
   filter(iso3c %in% countries$iso3c)
 stopifnot(nrow(eys_2025) == nrow(countries), !anyNA(eys_2025))
 write_csv(eys_2025, file.path(input_dir, "eys_2025.csv"))
 
+#' Linear interpolation within a series, constant beyond the observed range.
+#'
+#' @param years Years of the series.
+#' @param values Values with gaps (NA).
+#' @return Values with gaps filled (all NA if none observed).
+fill_gaps <- function(years, values) {
+  ok <- !is.na(values)
+  if (sum(ok) == 0) return(rep(NA_real_, length(values)))
+  if (sum(ok) == 1) return(rep(values[ok], length(values)))
+  approx(years[ok], values[ok], xout = years, rule = 2)$y
+}
+
 eys_panel <- read_raw("eys_panel.csv") |>
   arrange(iso3c, year) |>
   group_by(iso3c) |>
-  filter(is.na(lag(eys_sa_mf)) | eys_sa_mf != lag(eys_sa_mf)) |>
+  mutate(eys_pp_filled = fill_gaps(year, eys_pp_mf),
+         eys_total = eys_sa_mf + eys_pp_filled) |>
+  filter(!is.na(eys_total),
+         is.na(lag(eys_total)) | eys_total != lag(eys_total)) |>
   ungroup() |>
-  select(iso3c, year, eys_sa_mf, eys_sa_type)
+  select(iso3c, year, eys_total, eys_sa_mf, eys_pp_mf, eys_sa_type)
 write_csv(eys_panel, file.path(input_dir, "eys_panel.csv"))
 
 message("Country inputs: ", nrow(countries), " countries (",

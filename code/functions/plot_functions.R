@@ -83,9 +83,7 @@ plot_growth_curve <- function(spells, growth_curve, label_spells,
     theme(legend.key.width = unit(1.5, "cm"))
 }
 
-#' Annual change in school-age EYS against level, with the pace curves.
-#'
-#' Labels the fastest spell of each AFW country with one.
+#' Annual change in EYS against level, with the pace curves.
 #'
 #' @param spells Spells (iso3c, country, start_year, end_year, gain, level).
 #' @param schooling_curve Curve grid (level, one column per pace, mean).
@@ -110,8 +108,8 @@ plot_schooling_curve <- function(spells, schooling_curve, highlight = NULL) {
                         name = NULL) +
     scale_linetype_manual(values = c(pace_linetypes, Mean = "dotted"),
                           name = NULL) +
-    scale_x_continuous(breaks = seq(0, 12, by = 2)) +
-    labs(x = "Expected years of school (ages 6-17) at the start of the period",
+    scale_x_continuous(breaks = seq(0, 14, by = 2)) +
+    labs(x = "Expected years of school (pre-primary included) at the start of the period",
          y = "Change in expected years of school\n(years a year)") +
     theme_note() +
     theme(legend.key.width = unit(1.5, "cm"))
